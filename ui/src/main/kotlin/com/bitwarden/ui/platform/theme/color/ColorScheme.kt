@@ -316,32 +316,35 @@ internal fun BitwardenColorScheme.toMaterialColorScheme(
 
 /**
  * The raw colors that support the [BitwardenColorScheme].
+ *
+ * Multiwarden: the greys are the zinc scale and the "blue" steps are the Multiwarden indigo
+ * (built around #5E5FEB), matching multiwarden.com and the desktop, browser and web clients.
  */
 private data object PrimitiveColors {
     val gray100: Color = Color(color = 0xFFFFFFFF)
-    val gray200: Color = Color(color = 0xFFF3F6F9)
-    val gray300: Color = Color(color = 0xFFE6E9EF)
-    val gray400: Color = Color(color = 0xFFD3D9E3)
-    val gray500: Color = Color(color = 0xFF96A3BB)
-    val gray600: Color = Color(color = 0xFF7F8FAD)
-    val gray700: Color = Color(color = 0xFF5A6D91)
-    val gray800: Color = Color(color = 0xFF79808E)
-    val gray900: Color = Color(color = 0xFF657185)
-    val gray1000: Color = Color(color = 0xFF303946)
-    val gray1100: Color = Color(color = 0xFF202733)
-    val gray1200: Color = Color(color = 0xFF121A27)
-    val gray1300: Color = Color(color = 0xFF1B2029)
+    val gray200: Color = Color(color = 0xFFF4F4F5)
+    val gray300: Color = Color(color = 0xFFE4E4E7)
+    val gray400: Color = Color(color = 0xFFD4D4D8)
+    val gray500: Color = Color(color = 0xFFA1A1AA)
+    val gray600: Color = Color(color = 0xFF8E8E96)
+    val gray700: Color = Color(color = 0xFF63636B)
+    val gray800: Color = Color(color = 0xFF71717A)
+    val gray900: Color = Color(color = 0xFF52525B)
+    val gray1000: Color = Color(color = 0xFF3F3F46)
+    val gray1100: Color = Color(color = 0xFF27272A)
+    val gray1200: Color = Color(color = 0xFF18181B)
+    val gray1300: Color = Color(color = 0xFF18181B)
     val gray1400: Color = Color(color = 0xFF000000)
 
-    val blue050: Color = Color(color = 0xFFEEF6FF)
-    val blue100: Color = Color(color = 0xFFDBE5F6)
-    val blue150: Color = Color(color = 0xFFBEDBFF)
-    val blue200: Color = Color(color = 0xFFAAC3EF)
-    val blue300: Color = Color(color = 0xFF79A1E9)
-    val blue400: Color = Color(color = 0xFF65ABFF)
-    val blue500: Color = Color(color = 0xFF175DDC)
-    val blue600: Color = Color(color = 0xFF1A41AC)
-    val blue700: Color = Color(color = 0xFF020F66)
+    val blue050: Color = Color(color = 0xFFF0F0FE)
+    val blue100: Color = Color(color = 0xFFE2E2FD)
+    val blue150: Color = Color(color = 0xFFCACAFB)
+    val blue200: Color = Color(color = 0xFFA9A8F7)
+    val blue300: Color = Color(color = 0xFF7472EE)
+    val blue400: Color = Color(color = 0xFF9A97F4)
+    val blue500: Color = Color(color = 0xFF4C46DD)
+    val blue600: Color = Color(color = 0xFF3F38C2)
+    val blue700: Color = Color(color = 0xFF1C1A48)
 
     val teal400: Color = Color(color = 0xFF2CDDE9)
 
