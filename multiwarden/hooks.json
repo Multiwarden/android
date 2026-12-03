@@ -11,6 +11,10 @@
     "markers": 2,
     "references": 3
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/accessibility/util/AccessibilityNodeInfoExtensions.kt": {
+    "markers": 1,
+    "references": 5
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/di/AutofillModule.kt": {
     "markers": 3,
     "references": 4
@@ -22,6 +26,10 @@
   "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/manager/AutofillTotpManagerImpl.kt": {
     "markers": 2,
     "references": 3
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/parser/AutofillParserImpl.kt": {
+    "markers": 1,
+    "references": 5
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/provider/AutofillCipherProviderImpl.kt": {
     "markers": 10,
