@@ -25,6 +25,7 @@ import com.x8bit.bitwarden.data.autofill.util.toAutofillView
 import com.x8bit.bitwarden.data.autofill.util.website
 import com.x8bit.bitwarden.data.platform.manager.FeatureFlagManager
 import com.x8bit.bitwarden.data.platform.repository.SettingsRepository
+import com.x8bit.bitwarden.multiwarden.isMultiwardenAppUri
 import timber.log.Timber
 
 /**
@@ -174,7 +175,10 @@ internal class AutofillParserImpl(
         val uri = focusedView.buildUriOrNull(packageName = packageName)
 
         // The view is unfillable if the URI is block listed.
-        if ((settingsRepository.blockedAutofillUris + BLOCK_LISTED_URIS).contains(uri)) {
+        // Multiwarden: never fill Multiwarden's own screens either.
+        if ((settingsRepository.blockedAutofillUris + BLOCK_LISTED_URIS).contains(uri) ||
+            isMultiwardenAppUri(uri = uri)
+        ) {
             return AutofillRequest.Unfillable
         }
 
