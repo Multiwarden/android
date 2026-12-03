@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Multiwarden: window background in dark mode, zinc like the app (upstream #FF202733). -->
+    <color name="windowBackground">#FF27272A</color>
+</resources>

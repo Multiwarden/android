@@ -74,5 +74,9 @@
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt": {
     "markers": 3,
     "references": 12
+  },
+  "ui/src/main/kotlin/com/bitwarden/ui/platform/theme/color/ColorScheme.kt": {
+    "markers": 1,
+    "references": 3
   }
 }

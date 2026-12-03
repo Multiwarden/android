@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Multiwarden: the Multiwarden icon (upstream: the Bitwarden shield). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="1024dp"
+    android:height="1024dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="#5E5FEB"
+        android:pathData="M225.3,0H798.7A225.3,225.3 0,0 1,1024 225.3V798.7A225.3,225.3 0,0 1,798.7 1024H225.3A225.3,225.3 0,0 1,0 798.7V225.3A225.3,225.3 0,0 1,225.3 0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M512,276.5A153.6,153.6 0,1 1,512 583.7A153.6,153.6 0,1 1,512 276.5Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M435.2,512H588.8L640,819.2H384Z" />
+</vector>
