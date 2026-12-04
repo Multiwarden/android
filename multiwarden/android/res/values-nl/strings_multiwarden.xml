@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Multiwarden: Dutch translations of strings_multiwarden.xml. -->
+    <string name="multiwarden_all_accounts">Alle accounts</string>
+    <string name="multiwarden_switch_account_to_edit">Dit item hoort bij %1$s. Wissel naar dat account om het te wijzigen.</string>
+    <string name="multiwarden_settings_interface">Interface</string>
+    <string name="multiwarden_hide_premium_notices">Premium-meldingen verbergen</string>
+    <string name="multiwarden_hide_premium_notices_hint">Verbergt de kaarten om naar Premium te upgraden en de rij Abonnement. Functies die Premium nodig hebben, zeggen dat nog steeds wanneer je ze gebruikt.</string>
+    <string name="multiwarden_settings_about">Over Multiwarden</string>
+    <string name="multiwarden_settings_version">Versie</string>
+    <string name="multiwarden_settings_based_on">Gebaseerd op Bitwarden</string>
+    <string name="multiwarden_settings_view_on_github">Bekijken op GitHub</string>
+    <string name="multiwarden_settings_release_notes">Release notes</string>
+    <string name="multiwarden_settings_report_issue">Probleem melden</string>
+</resources>

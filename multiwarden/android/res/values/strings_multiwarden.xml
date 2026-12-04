@@ -4,4 +4,15 @@
     <string name="multiwarden_all_accounts">All accounts</string>
     <!-- Multiwarden: shown when editing an item that belongs to another unlocked account. -->
     <string name="multiwarden_switch_account_to_edit">This item belongs to %1$s. Switch to that account to change it.</string>
+    <!-- Multiwarden: Settings → Multiwarden. -->
+    <string name="multiwarden_settings_title" translatable="false">Multiwarden</string>
+    <string name="multiwarden_settings_interface">Interface</string>
+    <string name="multiwarden_hide_premium_notices">Hide Premium notices</string>
+    <string name="multiwarden_hide_premium_notices_hint">Hides the Upgrade to Premium cards and the Plan row. Features that need Premium still say so when you use them.</string>
+    <string name="multiwarden_settings_about">About Multiwarden</string>
+    <string name="multiwarden_settings_version">Version</string>
+    <string name="multiwarden_settings_based_on">Based on Bitwarden</string>
+    <string name="multiwarden_settings_view_on_github">View on GitHub</string>
+    <string name="multiwarden_settings_release_notes">Release notes</string>
+    <string name="multiwarden_settings_report_issue">Report an issue</string>
 </resources>

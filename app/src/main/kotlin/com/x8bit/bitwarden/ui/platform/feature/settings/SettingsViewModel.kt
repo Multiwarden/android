@@ -190,6 +190,11 @@ class SettingsViewModel @Inject constructor(
             Settings.ABOUT -> {
                 sendEvent(SettingsEvent.NavigateAbout)
             }
+
+            // Multiwarden: Settings → Multiwarden.
+            Settings.MULTIWARDEN -> {
+                sendEvent(SettingsEvent.NavigateMultiwarden)
+            }
         }
     }
 }
@@ -234,6 +239,8 @@ data class SettingsState(
                 Settings.PLAN -> shouldShowPlanRow
                 Settings.OTHER -> true
                 Settings.ABOUT -> true
+                // Multiwarden: Settings → Multiwarden, once logged in.
+                Settings.MULTIWARDEN -> !isPreAuth
             }
         }
         .toImmutableList()
@@ -258,6 +265,11 @@ sealed class SettingsEvent {
      * Navigate to the about screen.
      */
     data object NavigateAbout : SettingsEvent()
+
+    /**
+     * Multiwarden: navigate to Settings → Multiwarden.
+     */
+    data object NavigateMultiwarden : SettingsEvent()
 
     /**
      * Navigate to the account security screen.
@@ -410,5 +422,12 @@ enum class Settings(
         text = BitwardenString.about.asText(),
         vectorIconRes = BitwardenDrawable.ic_info_circle,
         testTag = "AboutSettingsButton",
+    ),
+
+    // Multiwarden: Settings → Multiwarden, below About.
+    MULTIWARDEN(
+        text = "Multiwarden".asText(),
+        vectorIconRes = BitwardenDrawable.ic_cog,
+        testTag = "MultiwardenSettingsButton",
     ),
 }

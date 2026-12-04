@@ -15,11 +15,14 @@ import com.x8bit.bitwarden.data.platform.manager.FeatureFlagManager
 import com.x8bit.bitwarden.data.platform.manager.PushManager
 import com.x8bit.bitwarden.data.platform.repository.EnvironmentRepository
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.multiwarden.MultiwardenPremiumStateManager
+import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.CoroutineScope
 import java.time.Clock
 import javax.inject.Singleton
 
@@ -62,15 +65,21 @@ object BillingModule {
         pushManager: PushManager,
         clock: Clock,
         dispatcherManager: DispatcherManager,
-    ): PremiumStateManager = PremiumStateManagerImpl(
-        authDiskSource = authDiskSource,
-        billingRepository = billingRepository,
-        settingsDiskSource = settingsDiskSource,
-        vaultRepository = vaultRepository,
-        featureFlagManager = featureFlagManager,
-        environmentRepository = environmentRepository,
-        pushManager = pushManager,
-        clock = clock,
-        dispatcherManager = dispatcherManager,
+        // Multiwarden: "Hide Premium notices" wraps Bitwarden's premium state.
+        multiwardenSettings: MultiwardenSettings,
+    ): PremiumStateManager = MultiwardenPremiumStateManager(
+        delegate = PremiumStateManagerImpl(
+            authDiskSource = authDiskSource,
+            billingRepository = billingRepository,
+            settingsDiskSource = settingsDiskSource,
+            vaultRepository = vaultRepository,
+            featureFlagManager = featureFlagManager,
+            environmentRepository = environmentRepository,
+            pushManager = pushManager,
+            clock = clock,
+            dispatcherManager = dispatcherManager,
+        ),
+        multiwardenSettings = multiwardenSettings,
+        scope = CoroutineScope(dispatcherManager.unconfined),
     )
 }

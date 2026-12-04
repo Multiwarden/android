@@ -4,7 +4,8 @@
  *
  * - Own application ID, so Multiwarden installs next to the official Bitwarden app.
  * - Version: the Bitwarden version plus Multiwarden's release number, both from
- *   multiwarden/version.json (2026.11.1 release 2 -> versionName 2026.11.1.2).
+ *   multiwarden/version.json (2026.11.1 release 2 -> versionName 2026.11.1.2). The Bitwarden
+ *   version and multiwarden/upstream-commit are also BuildConfig fields for the About section.
  * - App name and launcher icon from multiwarden/android/, added as each variant's
  *   highest-priority resources so they win over Bitwarden's build-type resources.
  * - Only the F-Droid flavor is built: the standard flavor's Firebase setup belongs to
@@ -21,6 +22,7 @@ def multiwardenVersion = new JsonSlurper().parse(rootProject.file("multiwarden/v
 def (bitwardenYear, bitwardenMonth, bitwardenPatch) =
     multiwardenVersion.bitwarden.tokenize(".").collect { it as int }
 def multiwardenRelease = multiwardenVersion.release as int
+def multiwardenUpstreamCommit = rootProject.file("multiwarden/upstream-commit").text.trim()
 def multiwardenAbi = findProperty("multiwardenAbi")
 
 android {
@@ -30,6 +32,9 @@ android {
         // 2026.11.1 release 2 -> 2026110102; always higher than the previous release.
         versionCode = bitwardenYear * 1000000 + bitwardenMonth * 10000 +
             bitwardenPatch * 100 + multiwardenRelease
+        // Shown in Settings -> Multiwarden -> About.
+        buildConfigField("String", "MULTIWARDEN_BITWARDEN_VERSION", "\"${multiwardenVersion.bitwarden}\"")
+        buildConfigField("String", "MULTIWARDEN_UPSTREAM_COMMIT", "\"${multiwardenUpstreamCommit}\"")
     }
     // Compressed native libraries: a smaller download, at the cost of Android extracting them
     // on install.

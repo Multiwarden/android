@@ -35,6 +35,10 @@
     "markers": 10,
     "references": 12
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/data/billing/di/BillingModule.kt": {
+    "markers": 1,
+    "references": 10
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/repository/VaultRepositoryImpl.kt": {
     "markers": 3,
     "references": 6
@@ -46,6 +50,18 @@
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/search/SearchViewModel.kt": {
     "markers": 2,
     "references": 13
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsNavigation.kt": {
+    "markers": 2,
+    "references": 11
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsScreen.kt": {
+    "markers": 3,
+    "references": 7
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsViewModel.kt": {
+    "markers": 4,
+    "references": 15
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/item/VaultItemViewModel.kt": {
     "markers": 2,
