@@ -104,7 +104,7 @@ private const val MAXIMUM_ACCOUNT_LIMIT = 5
  * present.
  * @param modifier A [Modifier] for the composable.
  * @param multiwardenTopItem Multiwarden: an extra row shown above the accounts (the combined
- * vault's "All accounts"), or `null` for none. The switcher closes when it is clicked.
+ * vault's "Combined"), or `null` for none. The switcher closes when it is clicked.
  * @param topAppBarScrollBehavior Used to derive the background color of the content and keep it in
  * sync with the associated app bar.
  */

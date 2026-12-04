@@ -222,7 +222,7 @@ class VaultViewModel @Inject constructor(
             .onEach(::sendAction)
             .launchIn(viewModelScope)
 
-        // Multiwarden: whether the account switcher offers and checks "All accounts".
+        // Multiwarden: whether the account switcher offers and checks "Combined".
         combine(
             multiwardenCombinedVault.isCombinedModeOnFlow,
             multiwardenCombinedVault.isCombinedModeAvailableFlow,
@@ -383,7 +383,7 @@ class VaultViewModel @Inject constructor(
             is VaultAction.LogoutAccountClick -> handleLogoutAccountClick(action)
             is VaultAction.SwitchAccountClick -> handleSwitchAccountClick(action)
             is VaultAction.AddAccountClick -> handleAddAccountClick()
-            // Multiwarden: "All accounts" in the account switcher.
+            // Multiwarden: "Combined" in the account switcher.
             is VaultAction.MultiwardenCombinedClick -> {
                 multiwardenCombinedVault.setCombinedModeOn(isOn = true)
             }
@@ -2715,7 +2715,7 @@ sealed class VaultAction {
     data object AddAccountClick : VaultAction()
 
     /**
-     * Multiwarden: user clicked "All accounts" in the account switcher.
+     * Multiwarden: user clicked "Combined" in the account switcher.
      */
     data object MultiwardenCombinedClick : VaultAction()
 

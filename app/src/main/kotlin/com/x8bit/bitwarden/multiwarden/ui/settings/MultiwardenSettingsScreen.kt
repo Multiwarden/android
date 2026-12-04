@@ -110,6 +110,16 @@ private fun MultiwardenSettingsContent(
 
         Spacer(modifier = Modifier.height(height = 16.dp))
         SectionHeader(label = stringResource(id = R.string.multiwarden_settings_about))
+        Text(
+            text = stringResource(id = R.string.multiwarden_about_android),
+            style = BitwardenTheme.typography.bodyMedium,
+            color = BitwardenTheme.colorScheme.text.secondary,
+            modifier = Modifier
+                .fillMaxWidth()
+                .standardHorizontalMargin()
+                .padding(horizontal = 16.dp),
+        )
+        Spacer(modifier = Modifier.height(height = 8.dp))
         ValueRow(
             label = stringResource(id = R.string.multiwarden_settings_version),
             value = state.version,
