@@ -178,8 +178,10 @@ internal class AutofillParserImpl(
         // The view is unfillable if the URI is block listed.
         // Multiwarden: never fill Multiwarden's own screens either. Blocked entries also match
         // subdomains and `*` wildcards (isBlockedAutofillUri).
-        if (BLOCK_LISTED_URIS.contains(uri) ||
-            isBlockedAutofillUri(uri = uri, entries = settingsRepository.blockedAutofillUris) ||
+        if (isBlockedAutofillUri(
+                uri = uri,
+                entries = settingsRepository.blockedAutofillUris + BLOCK_LISTED_URIS,
+            ) ||
             isMultiwardenAppUri(uri = uri)
         ) {
             return AutofillRequest.Unfillable

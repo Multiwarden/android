@@ -9,8 +9,8 @@ package com.x8bit.bitwarden.multiwarden
  *
  * - a website entry against the site's host and its subdomains, whatever the scheme (http or
  *   https). An entry with a path still has to match exactly;
- * - `*` as a wildcard in a website host or an app's package name, for example
- *   `https://*.internal.example.com`, `https://192.168.*` or `androidapp://com.example.*`.
+ * - `*` as a wildcard in a website host or an app's package name, for example the host
+ *   `*.internal.example.com` or `192.168.*`, or the package `com.example.*`.
  */
 fun isBlockedAutofillUri(uri: String?, entries: List<String>): Boolean {
     if (uri == null) return false
