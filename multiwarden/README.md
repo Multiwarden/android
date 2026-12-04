@@ -36,8 +36,11 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiAccountVault*`        | Lists the unlocked accounts other than the active one, decrypts their ciphers, finds which account owns an item and generates its TOTP code.                                                                         |
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenAutofill.kt`    | Loads autofill items from every unlocked account (active account first) and adds the account's email to each item's subtitle.                                                                                        |
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenCombinedVault*` | The combined vault: every unlocked account's items and folders together, each labelled with its account ("account · folder", item subtitles end with the account).                                                   |
-| `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/ui/`                       | The "All accounts" row in the account switcher.                                                                                                                                                                      |
-| `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/di/`                       | Hilt module that provides `MultiAccountVault` and `MultiwardenCombinedVault`.                                                                                                                                        |
+| `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/ui/`                       | The "Combined" row in the account switcher, and Settings → Multiwarden (`ui/settings/`).                                                                                                                         |
+| `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenSettings.kt`    | Multiwarden's own settings, the same for every account (Hide Premium notices).                                                                                                                                       |
+| `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenPremiumStateManager.kt` | Hide Premium notices: wraps Bitwarden's `PremiumStateManager` so the upgrade cards and Plan row are not offered.                                                                                                     |
+| `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenBlockedUris.kt` | Block autofill entries match subdomains on either scheme and accept `*` wildcards. |
+| `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/di/`                       | Hilt module that provides `MultiAccountVault`, `MultiwardenCombinedVault` and `MultiwardenSettings`.                                                                                                                 |
 | `app/src/test/kotlin/com/x8bit/bitwarden/multiwarden/`                          | Tests for the above, and for the autofill provider with a second unlocked account.                                                                                                                                   |
 | `multiwarden/multiwarden.gradle`                                                | Build settings: application ID `com.multiwarden.android`, version, app name and icon, F-Droid flavor only, release signing.                                                                                          |
 | `multiwarden/android/`                                                          | Resources that replace Bitwarden's: app name per build type, launcher icon and colour, splash icon, the logos on the sign-in screens and in autofill, and indigo copies of Bitwarden's blue illustrations and icons. |
@@ -58,11 +61,14 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/manager/AutofillTotpManagerImpl.kt`                                                                                                   | TOTP auto-copy uses the owning account's premium status and code.                                                                           |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/manager/AutofillCompletionManagerImpl.kt`                                                                                             | Organization events are only recorded for the active account's items.                                                                       |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/di/AutofillModule.kt`                                                                                                                 | Passes `MultiAccountVault` to the classes above.                                                                                            |
-| `app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt`, `VaultScreen.kt`                                                                                         | Reads the vault through `MultiwardenCombinedVault`; "All accounts" turns the combined vault on, picking an account turns it off.            |
+| `app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt`, `VaultScreen.kt`                                                                                         | Reads the vault through `MultiwardenCombinedVault`; "Combined" turns the combined vault on, picking an account turns it off.            |
 | `app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModel.kt`, `app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/search/SearchViewModel.kt` | Folder, type and search lists read the combined vault (not in autofill, TOTP or passkey selection, which stay single-account).              |
 | `app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/item/VaultItemViewModel.kt`                                                                                                        | Another account's item is view-only: edit, delete, archive and restore say which account to switch to.                                      |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/vault/repository/VaultRepositoryImpl.kt`, `di/VaultRepositoryModule.kt`                                                                        | Opening an item falls back to the other unlocked account that owns it.                                                                      |
 | `ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt`                                                                                                | An optional extra row above the accounts.                                                                                                   |
+| `app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsViewModel.kt`, `SettingsScreen.kt`, `SettingsNavigation.kt`                                                    | A **Multiwarden** row below About (after login) that opens Settings → Multiwarden.                                                          |
+| `app/src/main/kotlin/com/x8bit/bitwarden/data/billing/di/BillingModule.kt`                                                                                                                   | Wraps the `PremiumStateManager` in `MultiwardenPremiumStateManager` (Hide Premium notices).                                                 |
+| `app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/parser/AutofillParserImpl.kt`, `.../blockautofill/util/StringExtensions.kt` | Blocked URIs go through `isBlockedAutofillUri`, and the Block autofill dialog accepts `*`. |
 | `app/src/test/.../AutofillCipherProviderTest.kt`, `AutofillCallbackViewModelTest.kt`, `AutofillTotpManagerTest.kt`, `AutofillCompletionManagerTest.kt`                                       | A `MultiAccountVault` with no other unlocked accounts, so upstream's tests keep testing upstream's behaviour.                               |
 
 Branding is **not** done in upstream files: `multiwarden/multiwarden.gradle` adds
@@ -75,6 +81,15 @@ replaces with its own: Bitwarden's developer tooling, repository automation (all
 review and response bots) and its issue and pull request templates. The upstream sync excludes
 them, so removed files stay removed and Multiwarden's own templates are kept. The matching
 entries in `.gitignore` are removed too.
+
+## Translations
+
+Strings Android shares with the browser extension and desktop app (Combined, the Settings →
+Multiwarden page) use the extension's English text, and their translations come from
+multiwarden/clients `multiwarden/locales/`. After changing them there, run
+`node multiwarden/scripts/import-translations.mjs <path to multiwarden/clients>` and commit the
+`values-*/strings_multiwarden_shared.xml` files. Android-only strings are translated in
+`values-<locale>/strings_multiwarden.xml`.
 
 ## Builds and versions
 
@@ -170,5 +185,5 @@ their `main` branch.
 | Autofill (autofill service, inline)                      | Done: every unlocked account, labelled.                                                             |
 | Passkeys and passwords (Credential Manager, Android 14+) | Next: `BitwardenCredentialManagerImpl` and `Fido2CredentialStoreImpl` read the active account only. |
 | Save prompt                                              | Next: choose which account a new login is saved to.                                                 |
-| Vault screen                                             | Done: "All accounts" shows every unlocked vault, labelled. Other accounts' items are view-only.     |
+| Vault screen                                             | Done: "Combined" shows every unlocked vault, labelled. Other accounts' items are view-only.     |
 | Multiwarden settings screen                              | Later.                                                                                              |

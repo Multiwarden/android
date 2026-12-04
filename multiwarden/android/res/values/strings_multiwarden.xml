@@ -1,7 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Multiwarden: the combined vault's entry in the account switcher. -->
-    <string name="multiwarden_all_accounts">All accounts</string>
-    <!-- Multiwarden: shown when editing an item that belongs to another unlocked account. -->
+    <!--
+    Multiwarden: strings shared with the browser extension and desktop app use the extension's
+    English text (apps/browser/src/_locales/en/messages.json in multiwarden/clients, key in each
+    comment). Their translations are imported from that repository's multiwarden/locales/ into
+    values-*/strings_multiwarden_shared.xml by multiwarden/scripts/import-translations.mjs.
+    -->
+
+    <!-- multiwardenCombined: the combined vault's entry in the account switcher. -->
+    <string name="multiwarden_combined">Combined</string>
+    <!-- multiwardenCombinedDesc -->
+    <string name="multiwarden_combined_description">All unlocked accounts together</string>
+    <!-- multiwardenInterfaceSection -->
+    <string name="multiwarden_settings_interface">Interface</string>
+    <!-- multiwardenHidePremiumNotices -->
+    <string name="multiwarden_hide_premium_notices">Hide Premium notices</string>
+    <!-- multiwardenHidePremiumNoticesHint -->
+    <string name="multiwarden_hide_premium_notices_hint">Hides Premium upgrade banners, spotlights and badges.</string>
+    <!-- multiwardenAboutSection -->
+    <string name="multiwarden_settings_about">About Multiwarden</string>
+    <!-- multiwardenVersion -->
+    <string name="multiwarden_settings_version">Version</string>
+    <!-- multiwardenBasedOn -->
+    <string name="multiwarden_settings_based_on">Based on Bitwarden</string>
+    <!-- multiwardenViewOnGithub -->
+    <string name="multiwarden_settings_view_on_github">View on GitHub</string>
+    <!-- multiwardenReleaseNotes -->
+    <string name="multiwarden_settings_release_notes">Release notes</string>
+    <!-- multiwardenReportIssue -->
+    <string name="multiwarden_settings_report_issue">Report an issue</string>
+
+    <!-- Android only. -->
+    <string name="multiwarden_settings_title" translatable="false">Multiwarden</string>
+    <!-- Like multiwardenAbout (extension) and multiwardenAboutDesktop (desktop). -->
+    <string name="multiwarden_about_android">Multiwarden is an unofficial, open-source fork of the Bitwarden Android app. It is not affiliated with Bitwarden, Inc.</string>
+    <!-- Shown when editing an item that belongs to another unlocked account. -->
     <string name="multiwarden_switch_account_to_edit">This item belongs to %1$s. Switch to that account to change it.</string>
 </resources>

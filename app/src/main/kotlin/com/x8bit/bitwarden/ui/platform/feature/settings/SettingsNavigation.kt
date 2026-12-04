@@ -15,6 +15,8 @@ import com.bitwarden.annotation.OmitFromCoverage
 import com.bitwarden.ui.platform.base.util.composableWithRootPushTransitions
 import com.bitwarden.ui.platform.base.util.composableWithSlideTransitions
 import com.bitwarden.ui.platform.util.ParcelableRouteSerializer
+import com.x8bit.bitwarden.multiwarden.ui.settings.multiwardenSettingsDestination
+import com.x8bit.bitwarden.multiwarden.ui.settings.navigateToMultiwardenSettings
 import com.x8bit.bitwarden.ui.platform.feature.settings.about.aboutDestination
 import com.x8bit.bitwarden.ui.platform.feature.settings.about.navigateToAbout
 import com.x8bit.bitwarden.ui.platform.feature.settings.accountsecurity.accountSecurityDestination
@@ -141,8 +143,12 @@ fun NavGraphBuilder.settingsGraph(
                 onNavigateToOther = { navController.navigateToOther(isPreAuth = false) },
                 onNavigateToVault = { navController.navigateToVaultSettings() },
                 onNavigateToPlan = { navController.navigateToPlan() },
+                // Multiwarden: Settings → Multiwarden.
+                onNavigateToMultiwarden = { navController.navigateToMultiwardenSettings() },
             )
         }
+        // Multiwarden: Settings → Multiwarden.
+        multiwardenSettingsDestination(onNavigateBack = { navController.popBackStack() })
         aboutDestination(
             isPreAuth = false,
             onNavigateBack = { navController.popBackStack() },

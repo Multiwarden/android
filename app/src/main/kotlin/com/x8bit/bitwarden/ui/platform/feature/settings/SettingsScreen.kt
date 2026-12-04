@@ -55,6 +55,8 @@ fun SettingsScreen(
     onNavigateToOther: () -> Unit,
     onNavigateToVault: () -> Unit,
     onNavigateToPlan: () -> Unit,
+    // Multiwarden: Settings → Multiwarden (not shown before login).
+    onNavigateToMultiwarden: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     intentManager: IntentManager = LocalIntentManager.current,
 ) {
@@ -70,6 +72,8 @@ fun SettingsScreen(
             SettingsEvent.NavigateVault -> onNavigateToVault()
             SettingsEvent.NavigateAccountSecurityShortcut -> onNavigateToAccountSecurity()
             SettingsEvent.NavigatePlan -> onNavigateToPlan()
+            // Multiwarden: Settings → Multiwarden.
+            SettingsEvent.NavigateMultiwarden -> onNavigateToMultiwarden()
             is SettingsEvent.NavigateToUrl -> intentManager.launchUri(event.url.toUri())
         }
     }

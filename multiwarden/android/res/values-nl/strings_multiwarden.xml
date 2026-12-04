@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Multiwarden: Dutch for the Android-only strings. Shared strings are in strings_multiwarden_shared.xml. -->
+    <string name="multiwarden_about_android">Multiwarden is een onofficiële, open-source fork van de Bitwarden Android-app. Het is niet verbonden aan Bitwarden, Inc.</string>
+    <string name="multiwarden_switch_account_to_edit">Dit item hoort bij %1$s. Wissel naar dat account om het te wijzigen.</string>
+</resources>

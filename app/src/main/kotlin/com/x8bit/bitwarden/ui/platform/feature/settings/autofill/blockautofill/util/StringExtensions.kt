@@ -44,6 +44,8 @@ fun String.validateUri(existingUris: List<String>): Text? {
  * Checks if the string matches a specific URI pattern.
  */
 fun String.isValidPattern(): Boolean {
-    val pattern = "^(https?|androidapp)://([A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*)(/.*)?$".toRegex()
+    // Multiwarden: hosts and package names may use `*` as a wildcard (see isBlockedAutofillUri).
+    val pattern =
+        "^(https?|androidapp)://([A-Za-z0-9_*-]+(?:\\.[A-Za-z0-9_*-]+)*)(/.*)?$".toRegex()
     return matches(pattern)
 }

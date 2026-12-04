@@ -190,7 +190,7 @@ fun VaultScreen(
         vaultHandlers = vaultHandlers,
         onDimBottomNavBarRequest = onDimBottomNavBarRequest,
         snackbarHostState = snackbarHostState,
-        // Multiwarden: "All accounts" in the account switcher.
+        // Multiwarden: "Combined" in the account switcher.
         onMultiwardenAllAccountsClick = {
             viewModel.trySendAction(VaultAction.MultiwardenCombinedClick)
         },
@@ -324,7 +324,7 @@ private fun VaultScreenScaffold(
                 onDismissRequest = { updateAccountMenuVisibility(false) },
                 topAppBarScrollBehavior = scrollBehavior,
                 modifier = Modifier.fillMaxSize(),
-                // Multiwarden: "All accounts" (the combined vault) above the accounts.
+                // Multiwarden: "Combined" (the combined vault) above the accounts.
                 multiwardenTopItem = if (state.isMultiwardenCombinedAvailable) {
                     { dismiss ->
                         MultiwardenAllAccountsItem(

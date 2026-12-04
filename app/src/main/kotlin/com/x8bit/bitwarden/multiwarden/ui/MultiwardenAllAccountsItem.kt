@@ -1,6 +1,7 @@
 package com.x8bit.bitwarden.multiwarden.ui
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,7 +24,7 @@ import com.bitwarden.ui.platform.theme.BitwardenTheme
 import com.x8bit.bitwarden.R
 
 /**
- * Multiwarden: the "All accounts" row at the top of the account switcher. Picking it turns on the
+ * Multiwarden: the "Combined" row at the top of the account switcher. Picking it turns on the
  * combined vault, which shows every unlocked account's items and folders together.
  *
  * @param isSelected Whether the combined vault is on (the row shows a check mark).
@@ -51,12 +52,18 @@ fun MultiwardenAllAccountsItem(
             modifier = Modifier.size(24.dp),
         )
         Spacer(modifier = Modifier.width(16.dp))
-        Text(
-            text = stringResource(id = R.string.multiwarden_all_accounts),
-            style = BitwardenTheme.typography.bodyLarge,
-            color = BitwardenTheme.colorScheme.text.primary,
-            modifier = Modifier.weight(1f),
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(id = R.string.multiwarden_combined),
+                style = BitwardenTheme.typography.bodyLarge,
+                color = BitwardenTheme.colorScheme.text.primary,
+            )
+            Text(
+                text = stringResource(id = R.string.multiwarden_combined_description),
+                style = BitwardenTheme.typography.bodyMedium,
+                color = BitwardenTheme.colorScheme.text.secondary,
+            )
+        }
         if (isSelected) {
             Spacer(modifier = Modifier.width(16.dp))
             Icon(

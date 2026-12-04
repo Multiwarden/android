@@ -11,6 +11,8 @@ import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import com.x8bit.bitwarden.multiwarden.MultiAccountVaultImpl
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVaultImpl
+import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
+import com.x8bit.bitwarden.multiwarden.MultiwardenSettingsImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -55,4 +57,10 @@ object MultiwardenModule {
             sharedPreferences = sharedPreferences,
             dispatcherManager = dispatcherManager,
         )
+
+    @Provides
+    @Singleton
+    fun providesMultiwardenSettings(
+        @UnencryptedPreferences sharedPreferences: SharedPreferences,
+    ): MultiwardenSettings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
 }
