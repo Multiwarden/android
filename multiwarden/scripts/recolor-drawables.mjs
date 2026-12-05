@@ -41,7 +41,7 @@ const RECOLOR = {
     162455: "1c1a48",
     "6f9df1": "8a86f2",
     "6baefa": "8a86f2",
-    "65abff": "9a97f4",
+    "65abff": "8a86f2",
     "79a1e9": "a9a8f7",
     "8ec5ff": "a9a8f7",
     aac3ef: "cacafb",
