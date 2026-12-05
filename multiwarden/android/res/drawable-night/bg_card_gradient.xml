@@ -28,10 +28,10 @@
                             android:startY="14.23"
                             android:type="linear">
                             <item
-                                android:color="#009A97F4"
+                                android:color="#008A86F2"
                                 android:offset="0.07" />
                             <item
-                                android:color="#1C9A97F4"
+                                android:color="#1C8A86F2"
                                 android:offset="1" />
                         </gradient>
                     </aapt:attr>
@@ -43,7 +43,7 @@
                             android:startY="135.39"
                             android:type="linear">
                             <item
-                                android:color="#7F9A97F4"
+                                android:color="#7F8A86F2"
                                 android:offset="0" />
                             <item
                                 android:color="#FFFFFFFF"
@@ -60,10 +60,10 @@
                         android:gradientRadius="399.74"
                         android:type="radial">
                         <item
-                            android:color="#009A97F4"
+                            android:color="#008A86F2"
                             android:offset="0.32" />
                         <item
-                            android:color="#149A97F4"
+                            android:color="#148A86F2"
                             android:offset="1" />
                     </gradient>
                 </aapt:attr>
