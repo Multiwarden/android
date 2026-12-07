@@ -39,6 +39,10 @@
     "markers": 1,
     "references": 10
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/data/platform/util/EnvironmentExtensions.kt": {
+    "markers": 2,
+    "references": 10
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/repository/VaultRepositoryImpl.kt": {
     "markers": 3,
     "references": 6
@@ -87,6 +91,10 @@
     "markers": 1,
     "references": 2
   },
+  "app/src/test/kotlin/com/x8bit/bitwarden/data/auth/repository/AuthRepositoryTest.kt": {
+    "markers": 1,
+    "references": 2
+  },
   "app/src/test/kotlin/com/x8bit/bitwarden/data/autofill/manager/AutofillCompletionManagerTest.kt": {
     "markers": 1,
     "references": 2
@@ -98,6 +106,18 @@
   "app/src/test/kotlin/com/x8bit/bitwarden/data/autofill/processor/AutofillCipherProviderTest.kt": {
     "markers": 1,
     "references": 2
+  },
+  "app/src/test/kotlin/com/x8bit/bitwarden/data/platform/util/EnvironmentExtensionsTest.kt": {
+    "markers": 1,
+    "references": 2
+  },
+  "app/src/test/kotlin/com/x8bit/bitwarden/ui/auth/feature/enterprisesignon/EnterpriseSignOnViewModelTest.kt": {
+    "markers": 1,
+    "references": 2
+  },
+  "app/src/test/kotlin/com/x8bit/bitwarden/ui/auth/feature/twofactorlogin/TwoFactorLoginViewModelTest.kt": {
+    "markers": 2,
+    "references": 4
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt": {
     "markers": 3,
