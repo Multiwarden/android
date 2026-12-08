@@ -6,35 +6,32 @@ import com.bitwarden.ui.platform.manager.intent.model.AuthTabData
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
+// Multiwarden: every server uses the bitwarden:// callbacks (see MultiwardenAuthCallbacks.kt).
 class EnvironmentExtensionsTest {
 
     @Test
     fun `duoAuthTabData should return the correct AuthTabData for all environments`() {
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.com",
-                path = "duo-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://duo-callback",
             ),
             Environment.Prod.Us.duoAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.eu",
-                path = "duo-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://duo-callback",
             ),
             Environment.Prod.Eu.duoAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden-gov.com",
-                path = "duo-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://duo-callback",
             ),
             Environment.Prod.FedRamp.duoAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.pw",
-                path = "duo-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://duo-callback",
             ),
             Environment.SelfHosted(DEFAULT_INTERNAL_ENVIRONMENT_URL_DATA).duoAuthTabData,
         )
@@ -50,30 +47,26 @@ class EnvironmentExtensionsTest {
     @Test
     fun `webAuthnAuthTabData should return the correct AuthTabData for all environments`() {
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.com",
-                path = "webauthn-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://webauthn-callback",
             ),
             Environment.Prod.Us.webAuthnAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.eu",
-                path = "webauthn-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://webauthn-callback",
             ),
             Environment.Prod.Eu.webAuthnAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden-gov.com",
-                path = "webauthn-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://webauthn-callback",
             ),
             Environment.Prod.FedRamp.webAuthnAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.pw",
-                path = "webauthn-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://webauthn-callback",
             ),
             Environment.SelfHosted(DEFAULT_INTERNAL_ENVIRONMENT_URL_DATA).webAuthnAuthTabData,
         )
@@ -89,30 +82,26 @@ class EnvironmentExtensionsTest {
     @Test
     fun `ssoAuthTabData should return the correct AuthTabData for all environments`() {
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.com",
-                path = "sso-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://sso-callback",
             ),
             Environment.Prod.Us.ssoAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.eu",
-                path = "sso-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://sso-callback",
             ),
             Environment.Prod.Eu.ssoAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden-gov.com",
-                path = "sso-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://sso-callback",
             ),
             Environment.Prod.FedRamp.ssoAuthTabData,
         )
         assertEquals(
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.pw",
-                path = "sso-callback",
+            AuthTabData.CustomScheme(
+                callbackUrl = "bitwarden://sso-callback",
             ),
             Environment.SelfHosted(DEFAULT_INTERNAL_ENVIRONMENT_URL_DATA).ssoAuthTabData,
         )
@@ -127,7 +116,7 @@ class EnvironmentExtensionsTest {
 
     @Test
     fun `appLinksScheme should return the correct scheme for US environment`() {
-        val expectedScheme = "https"
+        val expectedScheme = "bitwarden"
 
         assertEquals(
             expectedScheme,
@@ -137,7 +126,7 @@ class EnvironmentExtensionsTest {
 
     @Test
     fun `appLinksScheme should return the correct scheme for EU environment`() {
-        val expectedScheme = "https"
+        val expectedScheme = "bitwarden"
 
         assertEquals(
             expectedScheme,
@@ -147,7 +136,7 @@ class EnvironmentExtensionsTest {
 
     @Test
     fun `appLinksScheme should return the correct scheme for FedRAMP environment`() {
-        val expectedScheme = "https"
+        val expectedScheme = "bitwarden"
 
         assertEquals(
             expectedScheme,
@@ -157,7 +146,7 @@ class EnvironmentExtensionsTest {
 
     @Test
     fun `appLinksScheme should return the correct scheme for internal environment`() {
-        val expectedScheme = "https"
+        val expectedScheme = "bitwarden"
 
         assertEquals(
             expectedScheme,

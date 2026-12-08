@@ -3,6 +3,8 @@ package com.x8bit.bitwarden.data.platform.util
 import com.bitwarden.data.datasource.disk.model.EnvironmentUrlDataJson
 import com.bitwarden.data.repository.model.Environment
 import com.bitwarden.ui.platform.manager.intent.model.AuthTabData
+import com.x8bit.bitwarden.multiwarden.MULTIWARDEN_CALLBACK_SCHEME
+import com.x8bit.bitwarden.multiwarden.multiwardenAuthTabData
 
 /**
  * Creates the appropriate Duo [AuthTabData] for the given [EnvironmentUrlDataJson].
@@ -19,49 +21,15 @@ val Environment.webAuthnAuthTabData: AuthTabData get() = authTabData(kind = "web
  */
 val Environment.ssoAuthTabData: AuthTabData get() = authTabData(kind = "sso")
 
+// Multiwarden: the bitwarden:// callback for every server, because Bitwarden's cloud app links
+// only open Bitwarden's own app (see MultiwardenAuthCallbacks.kt).
 private fun Environment.authTabData(
     kind: String,
-): AuthTabData = when (this) {
-    is Environment.Prod.Us -> {
-        AuthTabData.HttpsScheme(
-            host = "bitwarden.com",
-            path = "$kind-callback",
-        )
-    }
-
-    is Environment.Prod.Eu -> {
-        AuthTabData.HttpsScheme(
-            host = "bitwarden.eu",
-            path = "$kind-callback",
-        )
-    }
-
-    is Environment.Prod.FedRamp -> {
-        AuthTabData.HttpsScheme(
-            host = "bitwarden-gov.com",
-            path = "$kind-callback",
-        )
-    }
-
-    is Environment.SelfHosted -> {
-        if (this.isInternal) {
-            AuthTabData.HttpsScheme(
-                host = "bitwarden.pw",
-                path = "$kind-callback",
-            )
-        } else {
-            AuthTabData.CustomScheme(
-                callbackUrl = "bitwarden://$kind-callback",
-            )
-        }
-    }
-}
+): AuthTabData = multiwardenAuthTabData(kind = kind)
 
 /**
  * Returns the scheme used for app-links within the app.
  */
 val Environment.appLinksScheme: String
-    get() = when (this) {
-        is Environment.Prod -> "https"
-        is Environment.SelfHosted -> if (this.isInternal) "https" else "bitwarden"
-    }
+    // Multiwarden: the bitwarden:// callback for every server (see MultiwardenAuthCallbacks.kt).
+    get() = MULTIWARDEN_CALLBACK_SCHEME

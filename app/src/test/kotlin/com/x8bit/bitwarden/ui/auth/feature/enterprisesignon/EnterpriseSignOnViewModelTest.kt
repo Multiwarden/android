@@ -189,9 +189,9 @@ class EnterpriseSignOnViewModelTest : BaseViewModelTest() {
                 assertEquals(
                     EnterpriseSignOnEvent.NavigateToSsoLogin(
                         uri = ssoUri,
-                        authTabData = AuthTabData.HttpsScheme(
-                            host = "bitwarden.com",
-                            path = "sso-callback",
+                        // Multiwarden: bitwarden:// callbacks (see MultiwardenAuthCallbacks.kt).
+                        authTabData = AuthTabData.CustomScheme(
+                            callbackUrl = "bitwarden://sso-callback",
                         ),
                     ),
                     eventFlow.awaitItem(),

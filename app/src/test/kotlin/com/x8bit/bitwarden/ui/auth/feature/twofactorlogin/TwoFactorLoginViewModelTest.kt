@@ -430,9 +430,9 @@ class TwoFactorLoginViewModelTest : BaseViewModelTest() {
                 assertEquals(
                     TwoFactorLoginEvent.NavigateToDuo(
                         uri = mockkUri,
-                        authTabData = AuthTabData.HttpsScheme(
-                            host = "bitwarden.com",
-                            path = "duo-callback",
+                        // Multiwarden: bitwarden:// callbacks (see MultiwardenAuthCallbacks.kt).
+                        authTabData = AuthTabData.CustomScheme(
+                            callbackUrl = "bitwarden://duo-callback",
                         ),
                     ),
                     awaitItem(),
@@ -519,9 +519,9 @@ class TwoFactorLoginViewModelTest : BaseViewModelTest() {
                 assertEquals(
                     TwoFactorLoginEvent.NavigateToWebAuth(
                         uri = mockkUri,
-                        authTabData = AuthTabData.HttpsScheme(
-                            host = "bitwarden.com",
-                            path = "webauthn-callback",
+                        // Multiwarden: bitwarden:// callbacks (see MultiwardenAuthCallbacks.kt).
+                        authTabData = AuthTabData.CustomScheme(
+                            callbackUrl = "bitwarden://webauthn-callback",
                         ),
                     ),
                     awaitItem(),
