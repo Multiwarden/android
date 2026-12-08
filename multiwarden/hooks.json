@@ -39,6 +39,10 @@
     "markers": 1,
     "references": 10
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/data/platform/repository/EnvironmentRepositoryImpl.kt": {
+    "markers": 1,
+    "references": 5
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/platform/util/EnvironmentExtensions.kt": {
     "markers": 2,
     "references": 10

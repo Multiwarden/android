@@ -6,6 +6,7 @@ import com.bitwarden.data.repository.util.toEnvironmentUrls
 import com.bitwarden.data.repository.util.toEnvironmentUrlsOrDefault
 import com.x8bit.bitwarden.data.auth.datasource.disk.AuthDiskSource
 import com.x8bit.bitwarden.data.platform.datasource.disk.EnvironmentDiskSource
+import com.x8bit.bitwarden.multiwarden.multiwardenOnlyServerChanges
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -49,6 +50,10 @@ class EnvironmentRepositoryImpl(
         authDiskSource
             .userStateFlow
             .mapNotNull { userState -> userState?.activeAccount?.settings?.environmentUrlData }
+            // Multiwarden: only when the active account's server changes (see
+            // MultiwardenEnvironment.kt), so a sync or token refresh of the active account does
+            // not undo the server picked for an account being added.
+            .multiwardenOnlyServerChanges()
             .onEach { environmentUrlDataJson ->
                 // If the active account has environment data, set that as the current value.
                 environmentDiskSource.preAuthEnvironmentUrlData = environmentUrlDataJson
