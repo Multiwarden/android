@@ -46,7 +46,11 @@ import com.x8bit.bitwarden.data.vault.repository.model.DeleteCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.DownloadAttachmentResult
 import com.x8bit.bitwarden.data.vault.repository.model.RestoreCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
+<<<<<<< ours
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
+=======
+import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
+>>>>>>> theirs
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.vault.feature.item.model.TotpCodeItemData
 import com.x8bit.bitwarden.ui.vault.feature.item.model.VaultItemLocation
@@ -59,6 +63,9 @@ import com.x8bit.bitwarden.ui.vault.model.VaultCardBrand
 import com.x8bit.bitwarden.ui.vault.model.VaultItemCipherType
 import com.x8bit.bitwarden.ui.vault.model.VaultLinkedFieldType
 import com.x8bit.bitwarden.ui.vault.util.savedSnackbarMessage
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -71,7 +78,6 @@ import kotlinx.coroutines.launch
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import java.io.File
-import javax.inject.Inject
 
 private const val KEY_STATE = "state"
 private const val KEY_TEMP_ATTACHMENT = "tempAttachmentFile"
@@ -93,8 +99,9 @@ private data class VaultItemCombinedFlowData(
  * ViewModel responsible for handling user interactions in the vault item screen
  */
 @Suppress("LargeClass", "TooManyFunctions", "LongParameterList")
-@HiltViewModel
-class VaultItemViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = VaultItemViewModel.Factory::class)
+class VaultItemViewModel @AssistedInject constructor(
+    @Assisted private val route: VaultUnlockedGraph.VaultItemRoute,
     private val savedStateHandle: SavedStateHandle,
     private val clipboardManager: BitwardenClipboardManager,
     private val authRepository: AuthRepository,
@@ -111,19 +118,28 @@ class VaultItemViewModel @Inject constructor(
         MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
 ) : BaseViewModel<VaultItemState, VaultItemEvent, VaultItemAction>(
     // We load the state from the savedStateHandle for testing purposes.
-    initialState = savedStateHandle[KEY_STATE] ?: run {
-        val args = savedStateHandle.toVaultItemArgs()
-        VaultItemState(
-            vaultItemId = args.vaultItemId,
-            cipherType = args.cipherType,
-            viewState = VaultItemState.ViewState.Loading,
-            dialog = null,
-            baseIconUrl = environmentRepository.environment.baseIconUrl,
-            isIconLoadingDisabled = settingsRepository.isIconLoadingDisabled,
-            hasPremium = authRepository.userStateFlow.value?.activeAccount?.isPremium == true,
-        )
-    },
+    initialState = savedStateHandle[KEY_STATE] ?: VaultItemState(
+        vaultItemId = route.vaultItemId,
+        cipherType = route.cipherType,
+        viewState = VaultItemState.ViewState.Loading,
+        dialog = null,
+        baseIconUrl = environmentRepository.environment.baseIconUrl,
+        isIconLoadingDisabled = settingsRepository.isIconLoadingDisabled,
+        hasPremium = authRepository.userStateFlow.value?.activeAccount?.isPremium == true,
+    ),
 ) {
+    /**
+     * Factory for creating a [VaultItemViewModel] for a specific
+     * [VaultUnlockedGraph.VaultItemRoute].
+     */
+    @AssistedFactory
+    interface Factory {
+        /**
+         * Creates a [VaultItemViewModel] for the given [route].
+         */
+        fun create(route: VaultUnlockedGraph.VaultItemRoute): VaultItemViewModel
+    }
+
     /**
      * Reference to a temporary attachment saved in cache.
      */
@@ -147,7 +163,7 @@ class VaultItemViewModel @Inject constructor(
         organizationEventManager.trackEvent(
             event = OrganizationEvent.CipherClientViewed(cipherId = state.vaultItemId),
         )
-        if (savedStateHandle.toVaultItemArgs().showCreatedSnackbar && !hasShownCreatedSnackbar) {
+        if (route.showCreatedSnackbar && !hasShownCreatedSnackbar) {
             hasShownCreatedSnackbar = true
             sendEvent(VaultItemEvent.ShowSnackbar(message = state.cipherType.savedSnackbarMessage))
         }
@@ -781,6 +797,7 @@ class VaultItemViewModel @Inject constructor(
                 it.copy(
                     dialog = VaultItemState.DialogState.RequiresPremium(
                         message = BitwardenString.archiving_items_is_a_premium_feature.asText(),
+                        isInAppUpgradeAvailable = premiumStateManager.isInAppUpgradeAvailable(),
                     ),
                 )
             }
@@ -839,6 +856,7 @@ class VaultItemViewModel @Inject constructor(
             it.copy(
                 dialog = VaultItemState.DialogState.RequiresPremium(
                     message = BitwardenString.totp_is_a_premium_feature.asText(),
+                    isInAppUpgradeAvailable = premiumStateManager.isInAppUpgradeAvailable(),
                 ),
             )
         }
@@ -1584,6 +1602,7 @@ class VaultItemViewModel @Inject constructor(
             isIconLoadingDisabled = settingsRepository.isIconLoadingDisabled,
             relatedLocations = this.data?.relatedLocations.orEmpty().toImmutableList(),
             hasOrganizations = this.data?.hasOrganizations == true,
+            isInAppUpgradeAvailable = premiumStateManager.isInAppUpgradeAvailable(),
         )
         ?: VaultItemState.ViewState.Error(message = errorText)
 
@@ -2026,6 +2045,7 @@ data class VaultItemState(
              * @property favorite Indicates that the cipher is favorite.
              * @property passwordHistoryCount An integer indicating how many times the password.
              * @property hasOrganizations Indicates if the user has organizations.
+             * @property isInAppUpgradeAvailable Indicates that in-app billing is supported.
              */
             @Parcelize
             data class Common(
@@ -2048,6 +2068,7 @@ data class VaultItemState(
                 val iconData: IconData,
                 val relatedLocations: ImmutableList<VaultItemLocation>,
                 val hasOrganizations: Boolean,
+                val isInAppUpgradeAvailable: Boolean,
             ) : Parcelable {
 
                 /**
@@ -2442,6 +2463,7 @@ data class VaultItemState(
         @Parcelize
         data class RequiresPremium(
             val message: Text,
+            val isInAppUpgradeAvailable: Boolean,
         ) : DialogState()
 
         /**
