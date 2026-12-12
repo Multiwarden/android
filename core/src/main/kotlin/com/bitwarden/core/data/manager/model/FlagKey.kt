@@ -30,7 +30,6 @@ sealed class FlagKey<out T : Any> {
          */
         val activePasswordManagerFlags: List<FlagKey<*>> by lazy {
             listOf(
-                ForceUpdateKdfSettings,
                 NoLogoutOnKdfChange,
                 CardScanner,
                 ManageDevices,
@@ -49,6 +48,9 @@ sealed class FlagKey<out T : Any> {
                 IdentityAutofill,
                 SdkPinUnlock,
                 SdkPreLogin,
+                SdkCipherOperations,
+                UpdatedOnboardingFlow,
+                P384Passkeys,
             )
         }
     }
@@ -58,14 +60,6 @@ sealed class FlagKey<out T : Any> {
      */
     data object BitwardenAuthenticationEnabled : FlagKey<Boolean>() {
         override val keyName: String = "bitwarden-authentication-enabled"
-        override val defaultValue: Boolean = false
-    }
-
-    /**
-     *  Data object holding the feature flag key for the Force Update KDF Settings feature.
-     */
-    data object ForceUpdateKdfSettings : FlagKey<Boolean>() {
-        override val keyName: String = "pm-18021-force-update-kdf-settings"
         override val defaultValue: Boolean = false
     }
 
@@ -216,6 +210,32 @@ sealed class FlagKey<out T : Any> {
      */
     data object SdkPreLogin : FlagKey<Boolean>() {
         override val keyName: String = "pm-27060-password-prelogin-from-sdk"
+        override val defaultValue: Boolean = false
+    }
+
+    /**
+     * Data object holding the feature flag key for performing cipher operations (create, edit,
+     * delete, restore, share, collections, and attachments) through the SDK.
+     */
+    data object SdkCipherOperations : FlagKey<Boolean>() {
+        override val keyName: String = "pm-44389-mobile-sdk-cipher-operations"
+        override val defaultValue: Boolean = false
+    }
+
+    /**
+     * Data object holding the feature flag key for the Update onboarding flow.
+     */
+    data object UpdatedOnboardingFlow : FlagKey<Boolean>() {
+        override val keyName: String = "pm-44455-account-setup-onboarding-on-sign-in"
+        override val defaultValue: Boolean = false
+    }
+
+    /**
+     * Data object holding the feature flag key for creating ES384 (P-384) passkeys through the
+     * SDK.
+     */
+    data object P384Passkeys : FlagKey<Boolean>() {
+        override val keyName: String = "p384-passkeys"
         override val defaultValue: Boolean = false
     }
 
