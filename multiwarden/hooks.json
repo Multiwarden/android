@@ -39,6 +39,10 @@
     "markers": 1,
     "references": 10
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/data/platform/datasource/network/util/HeaderUtils.kt": {
+    "markers": 2,
+    "references": 7
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/platform/repository/EnvironmentRepositoryImpl.kt": {
     "markers": 1,
     "references": 5
@@ -54,6 +58,10 @@
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/repository/di/VaultRepositoryModule.kt": {
     "markers": 1,
     "references": 2
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/auth/feature/login/LoginViewModel.kt": {
+    "markers": 3,
+    "references": 12
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/search/SearchViewModel.kt": {
     "markers": 2,
@@ -118,6 +126,10 @@
   "app/src/test/kotlin/com/x8bit/bitwarden/ui/auth/feature/enterprisesignon/EnterpriseSignOnViewModelTest.kt": {
     "markers": 1,
     "references": 2
+  },
+  "app/src/test/kotlin/com/x8bit/bitwarden/ui/auth/feature/login/LoginViewModelTest.kt": {
+    "markers": 1,
+    "references": 1
   },
   "app/src/test/kotlin/com/x8bit/bitwarden/ui/auth/feature/twofactorlogin/TwoFactorLoginViewModelTest.kt": {
     "markers": 2,

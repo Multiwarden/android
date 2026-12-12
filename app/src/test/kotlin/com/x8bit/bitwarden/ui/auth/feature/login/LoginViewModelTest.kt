@@ -278,7 +278,8 @@ class LoginViewModelTest : BaseViewModelTest() {
                 DEFAULT_STATE.copy(
                     dialogState = LoginState.DialogState.Error(
                         title = BitwardenString.an_error_has_occurred.asText(),
-                        message = "mock_error".asText(),
+                        // Multiwarden: the error names the server that answered.
+                        message = "mock_error (identity.bitwarden.com)".asText(),
                         error = error,
                     ),
                 ),

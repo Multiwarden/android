@@ -18,6 +18,7 @@ import com.x8bit.bitwarden.data.auth.repository.model.LogoutReason
 import com.x8bit.bitwarden.data.platform.repository.EnvironmentRepository
 import com.x8bit.bitwarden.data.platform.util.toUriOrNull
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.multiwarden.MultiwardenLogin
 import com.x8bit.bitwarden.ui.vault.feature.vault.util.toAccountSummaries
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
@@ -60,6 +61,9 @@ class LoginViewModel @Inject constructor(
             )
         },
 ) {
+
+    // Multiwarden: the server this screen shows, which the login uses (see MultiwardenLogin.kt).
+    private val multiwardenShownServer = environmentRepository.environment
 
     init {
         viewModelScope.launch {
@@ -176,7 +180,12 @@ class LoginViewModel @Inject constructor(
                     it.copy(
                         dialogState = LoginState.DialogState.Error(
                             title = BitwardenString.an_error_has_occurred.asText(),
-                            message = loginResult.errorMessage?.asText()
+                            // Multiwarden: name the server that answered.
+                            message = loginResult.errorMessage
+                                ?.let {
+                                    MultiwardenLogin.errorWithServer(it, multiwardenShownServer)
+                                }
+                                ?.asText()
                                 ?: BitwardenString.generic_error_message.asText(),
                             error = loginResult.error,
                         ),
@@ -248,8 +257,10 @@ class LoginViewModel @Inject constructor(
             )
         }
         viewModelScope.launch {
+            // Multiwarden: log in on the server this screen shows, with the email trimmed.
+            MultiwardenLogin.useShownServer(environmentRepository, multiwardenShownServer)
             val result = authRepository.login(
-                email = state.emailAddress,
+                email = MultiwardenLogin.email(state.emailAddress),
                 password = state.passwordInput,
             )
             sendAction(
