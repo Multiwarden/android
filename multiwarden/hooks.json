@@ -67,6 +67,10 @@
     "markers": 2,
     "references": 13
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsGraph.kt": {
+    "markers": 1,
+    "references": 3
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsNavigation.kt": {
     "markers": 2,
     "references": 11

@@ -1,26 +1,18 @@
 package com.x8bit.bitwarden.multiwarden.ui.settings
 
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavOptions
-import com.bitwarden.annotation.OmitFromCoverage
-import com.bitwarden.ui.platform.base.util.composableWithPushTransitions
-import kotlinx.serialization.Serializable
+import androidx.navigation3.runtime.EntryProviderScope
+import com.bitwarden.ui.platform.navigation.NavigationController
+import com.bitwarden.ui.platform.navigation.util.pushEntry
+import com.x8bit.bitwarden.ui.platform.feature.settings.SettingsGraph
 
 /**
- * Multiwarden: the type-safe route for Settings → Multiwarden.
+ * Multiwarden: adds Settings → Multiwarden to the settings navigation entries. Its route,
+ * [SettingsGraph.MultiwardenRoute], lives in [SettingsGraph] because that class is sealed.
  */
-@OmitFromCoverage
-@Serializable
-data object MultiwardenSettingsRoute
-
-/**
- * Multiwarden: adds Settings → Multiwarden to the nav graph.
- */
-fun NavGraphBuilder.multiwardenSettingsDestination(
+fun EntryProviderScope<SettingsGraph>.multiwardenSettingsDestination(
     onNavigateBack: () -> Unit,
 ) {
-    composableWithPushTransitions<MultiwardenSettingsRoute> {
+    pushEntry<SettingsGraph.MultiwardenRoute> {
         MultiwardenSettingsScreen(onNavigateBack = onNavigateBack)
     }
 }
@@ -28,6 +20,6 @@ fun NavGraphBuilder.multiwardenSettingsDestination(
 /**
  * Multiwarden: navigates to Settings → Multiwarden.
  */
-fun NavController.navigateToMultiwardenSettings(navOptions: NavOptions? = null) {
-    navigate(route = MultiwardenSettingsRoute, navOptions = navOptions)
+fun NavigationController<SettingsGraph>.navigateToMultiwardenSettings() {
+    this.navigate(route = SettingsGraph.MultiwardenRoute)
 }
