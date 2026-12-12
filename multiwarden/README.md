@@ -71,9 +71,9 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/platform/util/EnvironmentExtensions.kt` (and the tests that expect its callbacks) | Duo, WebAuthn and SSO use `MultiwardenAuthCallbacks`' `bitwarden://` callbacks on every server, so cloud accounts can finish two-step login. |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/platform/repository/EnvironmentRepositoryImpl.kt` | Follows the active account's server only when it changes (`multiwardenOnlyServerChanges`). |
 | `app/src/main/kotlin/com/x8bit/bitwarden/ui/auth/feature/login/LoginViewModel.kt` (and `LoginViewModelTest`) | Calls `MultiwardenLogin` before logging in and for the error message. |
-| `app/src/main/kotlin/com/x8bit/bitwarden/data/platform/datasource/network/util/HeaderUtils.kt` | `User-Agent` and `Bitwarden-Client-Version` carry the Bitwarden version (2026.11.1), not Multiwarden's four-part version: Bitwarden's cloud answered prelogin with default KDF settings, so bitwarden.com logins failed. |
+| `app/src/main/kotlin/com/x8bit/bitwarden/data/platform/datasource/network/util/HeaderUtils.kt` | `User-Agent` and `Bitwarden-Client-Version` carry the Bitwarden version (`bitwarden` in `multiwarden/version.json`), not Multiwarden's four-part version: Bitwarden's cloud answered prelogin with default KDF settings, so bitwarden.com logins failed. |
 | `ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt`                                                                                                | An optional extra row above the accounts.                                                                                                   |
-| `app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsViewModel.kt`, `SettingsScreen.kt`, `SettingsNavigation.kt`                                                    | A **Multiwarden** row below About (after login) that opens Settings → Multiwarden.                                                          |
+| `app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsViewModel.kt`, `SettingsScreen.kt`, `SettingsNavigation.kt`, `SettingsGraph.kt`                                                  | A **Multiwarden** row below About (after login) that opens Settings → Multiwarden (its route is in the sealed `SettingsGraph`). |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/billing/di/BillingModule.kt`                                                                                                                   | Wraps the `PremiumStateManager` in `MultiwardenPremiumStateManager` (Hide Premium notices).                                                 |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/parser/AutofillParserImpl.kt`, `.../blockautofill/util/StringExtensions.kt` | Blocked URIs go through `isBlockedAutofillUri`, and the Block autofill dialog accepts `*`. |
 | `app/src/test/.../AutofillCipherProviderTest.kt`, `AutofillCallbackViewModelTest.kt`, `AutofillTotpManagerTest.kt`, `AutofillCompletionManagerTest.kt`                                       | A `MultiAccountVault` with no other unlocked accounts, so upstream's tests keep testing upstream's behaviour.                               |
@@ -158,8 +158,11 @@ their `main` branch.
   `multiwarden/version.json` its version.
 - `.github/workflows/multiwarden-upstream-sync.yml` runs nightly (or on demand from the Actions
   tab, optionally with a specific version). When Bitwarden has released a newer version, it
-  applies upstream's changes from that commit to the release tag with a 3-way merge, resets
-  `release` to 1, and opens a PR on `sync/bitwarden-<version>`.
+  merges upstream's changes from that commit to the release tag with
+  `multiwarden/scripts/upstream-merge.sh` (a 3-way `git merge-tree`, so a single file that does
+  not apply can never drop the whole update), resets `release` to 1, and opens a PR on
+  `sync/bitwarden-<version>`. If opening the PR fails, the run fails with the reason and the
+  next run merges again and retries; a sync is only skipped while its PR is open.
     - Clean: CI builds and tests the branch. When everything passes, the **Merge sync** job merges
       the PR and starts a release. Nothing to do.
     - `[conflicts]` PR: conflict markers are committed on the branch. Fix them with the hook table
@@ -170,10 +173,9 @@ their `main` branch.
 
     ```bash
     git remote add upstream https://github.com/bitwarden/android.git   # once
-    git fetch upstream tag v2026.12.0-bwpm
-    git diff --binary "$(cat multiwarden/upstream-commit)" v2026.12.0-bwpm -- . \
-    $(grep -v '^#' multiwarden/upstream-removed-paths | sed 's/^/:(exclude)/') \
-    | git apply --3way --index
+    git fetch upstream main tag v2026.12.0-bwpm
+    multiwarden/scripts/upstream-merge.sh "$(cat multiwarden/upstream-commit)" v2026.12.0-bwpm
+    # resolve the files it lists, then:
     git rev-parse "v2026.12.0-bwpm^{commit}" > multiwarden/upstream-commit
     ```
 
