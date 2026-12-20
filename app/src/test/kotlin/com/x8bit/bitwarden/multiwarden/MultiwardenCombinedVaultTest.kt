@@ -4,14 +4,17 @@ import app.cash.turbine.test
 import com.bitwarden.core.data.manager.dispatcher.FakeDispatcherManager
 import com.bitwarden.core.data.repository.model.DataState
 import com.bitwarden.data.datasource.disk.base.FakeSharedPreferences
+import com.bitwarden.network.model.createMockCipher
 import com.bitwarden.vault.DecryptCipherListResult
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherListView
+import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockDecryptCipherListResult
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockFolderView
+import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import io.mockk.coEvery
@@ -127,6 +130,39 @@ class MultiwardenCombinedVaultTest {
                 assertNull(combinedVault.otherOwnerOf(cipherId = ACTIVE_CIPHER_ID))
             }
         }
+
+    @Test
+    fun `getOtherAccountCipher should decrypt another account's item with that account`() =
+        runTest {
+            val cipherView = createMockCipherView(number = 2)
+            coEvery {
+                vaultDiskSource.getCipher(userId = OTHER_USER_ID, cipherId = OTHER_CIPHER_ID)
+            } returns createMockCipher(number = 2)
+            coEvery {
+                vaultSdkSource.decryptCipher(userId = OTHER_USER_ID, cipher = any())
+            } returns Result.success(cipherView)
+            val combinedVault = createCombinedVault()
+            combinedVault.setCombinedModeOn(isOn = true)
+
+            combinedVault.vaultDataStateFlow.test {
+                expectMostRecentItem()
+                assertEquals(
+                    GetCipherResult.Success(cipherView = cipherView),
+                    combinedVault.getOtherAccountCipher(cipherId = OTHER_CIPHER_ID),
+                )
+                assertNull(combinedVault.getOtherAccountCipher(cipherId = ACTIVE_CIPHER_ID))
+            }
+        }
+
+    @Test
+    fun `getOtherAccountCipher should be null while the vault is not combined`() = runTest {
+        val combinedVault = createCombinedVault()
+
+        combinedVault.vaultDataStateFlow.test {
+            expectMostRecentItem()
+            assertNull(combinedVault.getOtherAccountCipher(cipherId = OTHER_CIPHER_ID))
+        }
+    }
 
     @Test
     fun `withOtherVaults should keep an item both accounts can see once, as the active one's`() {

@@ -123,6 +123,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -240,6 +241,19 @@ class VaultItemListingViewModel @AssistedInject constructor(
             .onEach(::sendAction)
             .launchIn(viewModelScope)
 
+        // Multiwarden: whether the autofill account switcher offers and checks "Combined".
+        combine(
+            multiwardenCombinedVault.isCombinedModeOnFlow,
+            multiwardenCombinedVault.isCombinedModeAvailableFlow,
+        ) { isOn, isAvailable ->
+            VaultItemListingsAction.Internal.MultiwardenCombinedModeReceive(
+                isOn = isOn,
+                isAvailable = isAvailable,
+            )
+        }
+            .onEach(::sendAction)
+            .launchIn(viewModelScope)
+
         policyManager
             .getActivePoliciesFlow(type = PolicyType.RESTRICTED_ITEM_TYPES)
             .map { policies -> policies.map { it.organizationId } }
@@ -285,11 +299,11 @@ class VaultItemListingViewModel @AssistedInject constructor(
     }
 
     /**
-     * Multiwarden: the combined vault's data, except where an item is picked for autofill, a
-     * passkey or a TOTP code, which only work with the active account's items.
+     * Multiwarden: the combined vault's data, also where an item is picked for autofill, except
+     * where a passkey or a TOTP code is picked, which only work with the active account's items.
      */
     private val multiwardenVaultDataStateFlow: StateFlow<DataState<VaultData>>
-        get() = if (state.shouldShowNavigationIcon) {
+        get() = if (state.shouldShowNavigationIcon || state.autofillSelectionData != null) {
             multiwardenCombinedVault.vaultDataStateFlow
         } else {
             vaultRepository.vaultDataStateFlow
@@ -315,6 +329,11 @@ class VaultItemListingViewModel @AssistedInject constructor(
             is VaultItemListingsAction.LockAccountClick -> handleLockAccountClick(action)
             is VaultItemListingsAction.LogoutAccountClick -> handleLogoutAccountClick(action)
             is VaultItemListingsAction.SwitchAccountClick -> handleSwitchAccountClick(action)
+            // Multiwarden: "Combined" in the autofill account switcher.
+            is VaultItemListingsAction.MultiwardenCombinedClick -> {
+                multiwardenCombinedVault.setCombinedModeOn(isOn = true)
+            }
+
             is VaultItemListingsAction.DismissDialogClick -> handleDismissDialogClick()
             is VaultItemListingsAction.DismissCredentialManagerErrorDialogClick -> {
                 handleDismissCredentialManagerErrorDialogClick(action)
@@ -418,6 +437,8 @@ class VaultItemListingViewModel @AssistedInject constructor(
     }
 
     private fun handleSwitchAccountClick(action: VaultItemListingsAction.SwitchAccountClick) {
+        // Multiwarden: picking a single account leaves the combined vault.
+        multiwardenCombinedVault.setCombinedModeOn(isOn = false)
         authRepository.switchAccount(userId = action.accountSummary.userId)
     }
 
@@ -1753,6 +1774,16 @@ class VaultItemListingViewModel @AssistedInject constructor(
                 handleIconsSettingReceived(action)
             }
 
+            // Multiwarden: the combined vault's setting and availability.
+            is VaultItemListingsAction.Internal.MultiwardenCombinedModeReceive -> {
+                mutableStateFlow.update {
+                    it.copy(
+                        isMultiwardenCombinedOn = action.isOn,
+                        isMultiwardenCombinedAvailable = action.isAvailable,
+                    )
+                }
+            }
+
             is VaultItemListingsAction.Internal.GenerateTotpResultReceive -> {
                 handleGenerateTotpResultReceive(action)
             }
@@ -2203,7 +2234,10 @@ class VaultItemListingViewModel @AssistedInject constructor(
         autofillSelectionData: AutofillSelectionData,
     ) {
         viewModelScope.launch {
-            val cipherView = getCipherViewOrNull(cipherId = itemId) ?: return@launch
+            // Multiwarden: an item of another unlocked account, picked from the combined vault.
+            val cipherView = multiwardenOtherAccountCipherViewOrNull(cipherId = itemId)
+                ?: getCipherViewOrNull(cipherId = itemId)
+                ?: return@launch
             when (autofillSelectionData.framework) {
                 AutofillSelectionData.Framework.ACCESSIBILITY -> {
                     accessibilitySelectionManager.emitAccessibilitySelection(
@@ -2823,6 +2857,16 @@ class VaultItemListingViewModel @AssistedInject constructor(
     }
 
     /**
+     * Multiwarden: decrypts the item with the given [cipherId] from the other unlocked account
+     * that owns it in the combined vault, or returns `null` when no other account does (or it
+     * cannot be decrypted, which [getCipherViewOrNull] then reports).
+     */
+    private suspend fun multiwardenOtherAccountCipherViewOrNull(cipherId: String): CipherView? =
+        (multiwardenCombinedVault.getOtherAccountCipher(cipherId = cipherId)
+            as? GetCipherResult.Success)
+            ?.cipherView
+
+    /**
      * Attempts to decrypt a cipher with the given [cipherId], or null.
      */
     private suspend fun getCipherViewOrNull(
@@ -3023,7 +3067,23 @@ data class VaultItemListingState(
     val isPremium: Boolean,
     val isRefreshing: Boolean,
     val isVfo1FoundationEnabled: Boolean = false,
+    // Multiwarden: the combined vault is on / can be offered (more than one account unlocked).
+    val isMultiwardenCombinedOn: Boolean = false,
+    val isMultiwardenCombinedAvailable: Boolean = false,
 ) {
+    /**
+     * Multiwarden: whether the account switcher offers "Combined". Only where an item is picked
+     * for autofill: passkeys and TOTP codes only work with the active account's items.
+     */
+    val shouldShowMultiwardenCombined: Boolean
+        get() = isMultiwardenCombinedAvailable && autofillSelectionData != null
+
+    /**
+     * Multiwarden: whether the list shows the combined vault (every unlocked account's items).
+     */
+    val isMultiwardenCombinedShown: Boolean
+        get() = shouldShowMultiwardenCombined && isMultiwardenCombinedOn
+
     /**
      * Indicates what action card to display.
      */
@@ -3810,6 +3870,11 @@ sealed class VaultItemListingsAction {
     ) : VaultItemListingsAction()
 
     /**
+     * Multiwarden: the user clicked "Combined" in the account switcher.
+     */
+    data object MultiwardenCombinedClick : VaultItemListingsAction()
+
+    /**
      * Click to dismiss the dialog.
      */
     data object DismissDialogClick : VaultItemListingsAction()
@@ -4014,6 +4079,14 @@ sealed class VaultItemListingsAction {
      * Models actions that the [VaultItemListingViewModel] itself might send.
      */
     sealed class Internal : VaultItemListingsAction() {
+        /**
+         * Multiwarden: the combined vault's setting or availability changed.
+         */
+        data class MultiwardenCombinedModeReceive(
+            val isOn: Boolean,
+            val isAvailable: Boolean,
+        ) : Internal()
+
         /**
          * Indicates that the pull to refresh feature toggle has changed.
          */

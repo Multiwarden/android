@@ -50,6 +50,8 @@ import com.bitwarden.ui.platform.manager.exit.ExitManager
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.util.asText
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAllAccountsItem
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenCombinedActionItem
 import com.x8bit.bitwarden.ui.credentials.manager.CredentialProviderCompletionManager
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenMasterPasswordDialog
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenOverwriteCredentialConfirmationDialog
@@ -233,6 +235,10 @@ fun VaultItemListingScreen(
         snackbarHostState = snackbarHostState,
         pullToRefreshState = pullToRefreshState,
         vaultItemListingHandlers = vaultItemListingHandlers,
+        // Multiwarden: "Combined" in the account switcher.
+        onMultiwardenCombinedClick = {
+            viewModel.trySendAction(VaultItemListingsAction.MultiwardenCombinedClick)
+        },
     )
 }
 
@@ -432,6 +438,7 @@ private fun VaultItemListingScaffold(
     pullToRefreshState: BitwardenPullToRefreshState,
     snackbarHostState: BitwardenSnackbarHostState,
     vaultItemListingHandlers: VaultItemListingHandlers,
+    onMultiwardenCombinedClick: () -> Unit = {},
 ) {
     var isAccountMenuVisible by rememberSaveable { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
@@ -450,7 +457,13 @@ private fun VaultItemListingScaffold(
                 )
                     .takeIf { state.shouldShowNavigationIcon },
                 actions = {
-                    if (state.shouldShowAccountSwitcher) {
+                    // Multiwarden: the combined vault's accounts in place of the active account.
+                    if (state.shouldShowAccountSwitcher && state.isMultiwardenCombinedShown) {
+                        MultiwardenCombinedActionItem(
+                            accountSummaries = state.accountSummaries,
+                            onClick = { isAccountMenuVisible = !isAccountMenuVisible },
+                        )
+                    } else if (state.shouldShowAccountSwitcher) {
                         BitwardenAccountActionItem(
                             initials = state.activeAccountSummary.initials,
                             color = state.activeAccountSummary.avatarColor,
@@ -502,6 +515,21 @@ private fun VaultItemListingScaffold(
                 isAddAccountAvailable = false,
                 topAppBarScrollBehavior = scrollBehavior,
                 modifier = Modifier.fillMaxSize(),
+                // Multiwarden: "Combined" (the combined vault) above the accounts.
+                multiwardenTopItem = if (state.shouldShowMultiwardenCombined) {
+                    { dismiss ->
+                        MultiwardenAllAccountsItem(
+                            accountSummaries = state.accountSummaries,
+                            isSelected = state.isMultiwardenCombinedOn,
+                            onClick = {
+                                dismiss()
+                                onMultiwardenCombinedClick()
+                            },
+                        )
+                    }
+                } else {
+                    null
+                },
             )
         },
         pullToRefreshState = pullToRefreshState,

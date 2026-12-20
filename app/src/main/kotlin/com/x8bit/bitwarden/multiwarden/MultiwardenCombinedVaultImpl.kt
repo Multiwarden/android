@@ -11,6 +11,7 @@ import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
+import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
@@ -133,6 +134,18 @@ class MultiwardenCombinedVaultImpl(
     override fun otherOwnerOf(cipherId: String): MultiwardenAccount? {
         val owner = otherOwners[cipherId] ?: return null
         return owner.takeIf { it.userId != accountsFlow.value.active?.userId }
+    }
+
+    override suspend fun getOtherAccountCipher(cipherId: String): GetCipherResult? {
+        val owner = otherOwnerOf(cipherId = cipherId) ?: return null
+        val cipher = vaultDiskSource.getCipher(userId = owner.userId, cipherId = cipherId)
+            ?: return GetCipherResult.CipherNotFound
+        return vaultSdkSource
+            .decryptCipher(userId = owner.userId, cipher = cipher.toEncryptedSdkCipher())
+            .fold(
+                onSuccess = { GetCipherResult.Success(cipherView = it) },
+                onFailure = { GetCipherResult.Failure(error = it) },
+            )
     }
 
     private fun otherVaultFlow(account: MultiwardenAccount): Flow<OtherVault> =
