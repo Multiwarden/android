@@ -1,6 +1,7 @@
 package com.x8bit.bitwarden.multiwarden
 
 import com.bitwarden.core.data.repository.model.DataState
+import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,6 +46,13 @@ interface MultiwardenCombinedVault {
     fun otherOwnerOf(cipherId: String): MultiwardenAccount?
 
     /**
+     * Decrypts the item with the given [cipherId] from the other account that owns it in
+     * [vaultDataStateFlow] (see [otherOwnerOf]), or returns `null` when no other account does.
+     * Used to autofill another account's item picked from the combined vault.
+     */
+    suspend fun getOtherAccountCipher(cipherId: String): GetCipherResult?
+
+    /**
      * Ready-made [MultiwardenCombinedVault]s.
      */
     companion object {
@@ -64,6 +72,8 @@ interface MultiwardenCombinedVault {
 
                 override fun setCombinedModeOn(isOn: Boolean) = Unit
                 override fun otherOwnerOf(cipherId: String): MultiwardenAccount? = null
+                override suspend fun getOtherAccountCipher(cipherId: String): GetCipherResult? =
+                    null
             }
     }
 }

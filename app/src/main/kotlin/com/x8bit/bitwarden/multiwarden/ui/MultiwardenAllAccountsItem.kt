@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.bitwarden.ui.platform.components.account.model.AccountSummary
 import com.bitwarden.ui.platform.components.util.rememberVectorPainter
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.theme.BitwardenTheme
@@ -27,11 +28,14 @@ import com.x8bit.bitwarden.R
  * Multiwarden: the "Combined" row at the top of the account switcher. Picking it turns on the
  * combined vault, which shows every unlocked account's items and folders together.
  *
+ * @param accountSummaries Every account in the account switcher; the row shows the unlocked ones'
+ * avatars, as the account button does while the combined vault is on.
  * @param isSelected Whether the combined vault is on (the row shows a check mark).
  * @param onClick Called when the row is clicked.
  */
 @Composable
 fun MultiwardenAllAccountsItem(
+    accountSummaries: List<AccountSummary>,
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -45,12 +49,7 @@ fun MultiwardenAllAccountsItem(
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        Icon(
-            painter = rememberVectorPainter(id = BitwardenDrawable.ic_vault),
-            contentDescription = null,
-            tint = BitwardenTheme.colorScheme.icon.primary,
-            modifier = Modifier.size(24.dp),
-        )
+        MultiwardenCombinedAvatars(accountSummaries = accountSummaries)
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(

@@ -62,6 +62,7 @@ import com.bitwarden.ui.platform.resource.BitwardenPlurals
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.util.asText
 import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAllAccountsItem
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenCombinedActionItem
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenMasterPasswordDialog
 import com.x8bit.bitwarden.ui.platform.composition.LocalAppReviewManager
 import com.x8bit.bitwarden.ui.platform.feature.search.model.SearchType
@@ -241,13 +242,23 @@ private fun VaultScreenScaffold(
                     ?.let { TopAppBarDividerStyle.STATIC }
                     ?: TopAppBarDividerStyle.ON_SCROLL,
                 actions = {
-                    BitwardenAccountActionItem(
-                        initials = state.initials,
-                        color = state.avatarColor,
-                        onClick = {
-                            updateAccountMenuVisibility(!accountMenuVisible)
-                        },
-                    )
+                    // Multiwarden: the combined vault's accounts in place of the active account.
+                    if (state.isMultiwardenCombinedOn && state.isMultiwardenCombinedAvailable) {
+                        MultiwardenCombinedActionItem(
+                            accountSummaries = state.accountSummaries,
+                            onClick = {
+                                updateAccountMenuVisibility(!accountMenuVisible)
+                            },
+                        )
+                    } else {
+                        BitwardenAccountActionItem(
+                            initials = state.initials,
+                            color = state.avatarColor,
+                            onClick = {
+                                updateAccountMenuVisibility(!accountMenuVisible)
+                            },
+                        )
+                    }
                     BitwardenSearchActionItem(
                         contentDescription = stringResource(id = BitwardenString.search_vault),
                         isDisplayed = state.shouldShowSearchIcon,
@@ -334,6 +345,7 @@ private fun VaultScreenScaffold(
                 multiwardenTopItem = if (state.isMultiwardenCombinedAvailable) {
                     { dismiss ->
                         MultiwardenAllAccountsItem(
+                            accountSummaries = state.accountSummaries,
                             isSelected = state.isMultiwardenCombinedOn,
                             onClick = {
                                 dismiss()
