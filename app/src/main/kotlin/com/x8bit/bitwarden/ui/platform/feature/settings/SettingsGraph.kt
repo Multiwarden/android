@@ -80,4 +80,10 @@ sealed class SettingsGraph : NavKey {
      */
     @Serializable
     data object MultiwardenRoute : SettingsGraph()
+
+    /**
+     * Multiwarden: the type-safe route for Settings → Multiwarden → Tidy up vault.
+     */
+    @Serializable
+    data object MultiwardenTidyRoute : SettingsGraph()
 }

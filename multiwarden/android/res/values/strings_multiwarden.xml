@@ -39,6 +39,50 @@
     <string name="multiwarden_hide_premium_notices">Hide Premium notices</string>
     <!-- multiwardenHidePremiumNoticesHint -->
     <string name="multiwarden_hide_premium_notices_hint">Hides Premium upgrade banners, spotlights and badges.</string>
+    <!-- multiwardenTidyTitle -->
+    <string name="multiwarden_tidy_title">Tidy up vault</string>
+    <!-- multiwardenTidyButtonHint -->
+    <string name="multiwarden_tidy_hint">Find duplicates, old passwords and items that are about to expire.</string>
+    <!-- multiwardenTidyIntro -->
+    <string name="multiwarden_tidy_intro">Duplicates, old passwords and items that are about to expire.</string>
+    <!-- multiwardenTidyIntroAccounts -->
+    <string name="multiwarden_tidy_intro_accounts">Duplicates, old passwords and items that are about to expire, across all unlocked accounts.</string>
+    <!-- multiwardenDuplicates -->
+    <string name="multiwarden_duplicates">Duplicates</string>
+    <!-- multiwardenNoDuplicates -->
+    <string name="multiwarden_no_duplicates">No duplicate logins found.</string>
+    <!-- multiwardenDuplicatesHint -->
+    <string name="multiwarden_duplicates_hint">Logins for the same website and username. Merge keeps the newest copy, adds the other copies\' websites to it and moves the other copies in the same account to the trash.</string>
+    <!-- multiwardenMerge -->
+    <string name="multiwarden_merge">Merge</string>
+    <!-- multiwardenMergeTitle -->
+    <string name="multiwarden_merge_title">Merge duplicates?</string>
+    <!-- multiwardenMergeConfirm -->
+    <string name="multiwarden_merge_confirm">\"%1$s\" is kept, with every website. %2$s other copies move to the trash, where you can restore them for 30 days.</string>
+    <!-- multiwardenMergeAll -->
+    <string name="multiwarden_merge_all">Merge all (%1$s)</string>
+    <!-- multiwardenMergeAllConfirm -->
+    <string name="multiwarden_merge_all_confirm">The newest copy of each login is kept, with every website. %1$s other copies move to the trash, where you can restore them for 30 days.</string>
+    <!-- multiwardenMerged -->
+    <string name="multiwarden_merged">Merged. %1$s copies moved to the trash.</string>
+    <!-- multiwardenChanged -->
+    <string name="multiwarden_changed">Changed %1$s</string>
+    <!-- multiwardenShowAll -->
+    <string name="multiwarden_show_all">Show all (%1$s)</string>
+    <!-- multiwardenExpiring -->
+    <string name="multiwarden_expiring">Expiring</string>
+    <!-- multiwardenExpiringHint -->
+    <string name="multiwarden_expiring_hint">Add a custom field named \"Expires\" with a date, such as 2027-01-31, to be reminded here 30 days before.</string>
+    <!-- multiwardenExpiresOn -->
+    <string name="multiwarden_expires_on">Expires %1$s</string>
+    <!-- multiwardenOldPasswords -->
+    <string name="multiwarden_old_passwords">Old passwords</string>
+    <!-- multiwardenNoOldPasswords -->
+    <string name="multiwarden_no_old_passwords">Every password has changed in the last 12 months.</string>
+    <!-- multiwardenOldPasswordsHint -->
+    <string name="multiwarden_old_passwords_hint">Passwords that haven\'t changed in more than 12 months.</string>
+    <!-- multiwardenPasswordSince -->
+    <string name="multiwarden_password_since">Unchanged since %1$s</string>
     <!-- multiwardenAboutSection -->
     <string name="multiwarden_settings_about">About Multiwarden</string>
     <!-- multiwardenVersion -->

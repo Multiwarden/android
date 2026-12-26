@@ -238,5 +238,14 @@ private fun VaultUnlockedNavBarNavigationControllers.settingsEntryProvider(
                 planMode = PlanMode.Standard,
             )
         },
+        // Multiwarden: opens an item from Tidy up vault.
+        onNavigateToMultiwardenItem = { itemId, cipherType ->
+            vaultUnlockedNavigationController.navigateToVaultItem(
+                route = VaultUnlockedGraph.VaultItemRoute(
+                    vaultItemId = itemId,
+                    cipherType = cipherType,
+                ),
+            )
+        },
     )
 }
