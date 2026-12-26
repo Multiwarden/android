@@ -157,6 +157,16 @@ class MultiwardenActiveAccountTest {
     }
 
     @Test
+    fun `withOwnerOfSend should run in the Send's account and return`() = runTest {
+        val userIdDuring = activeAccount.withOwnerOfSend(sendId = OTHER_ITEM_ID) {
+            authRepository.activeUserId
+        }
+
+        assertEquals(OTHER_USER_ID, userIdDuring)
+        assertEquals(HOME_USER_ID, authRepository.activeUserId)
+    }
+
+    @Test
     fun `restoreHomeAccount should return after the app was closed with an item open`() {
         activeAccount.holdOwnerOf(ITEM_SCREEN, OTHER_ITEM_ID)
 

@@ -78,10 +78,19 @@ class MultiwardenActiveAccountImpl(
         }
     }
 
-    override suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T {
-        val owner = findOtherOwnerOrNull(cipherId = cipherId) ?: return block()
+    override suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T =
+        withAccount(account = findOtherOwnerOrNull(cipherId = cipherId), block = block)
+
+    override suspend fun <T> withOwnerOfSend(sendId: String, block: suspend () -> T): T =
+        withAccount(account = combinedVault.otherOwnerOf(itemId = sendId), block = block)
+
+    private suspend fun <T> withAccount(
+        account: MultiwardenAccount?,
+        block: suspend () -> T,
+    ): T {
+        if (account == null) return block()
         val holder = Any()
-        hold(holder = holder, userId = owner.userId)
+        hold(holder = holder, userId = account.userId)
         return try {
             block()
         } finally {

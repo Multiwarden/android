@@ -441,7 +441,8 @@ class SearchViewModel @AssistedInject constructor(
 
     private fun handleCopyUrlClick(action: ListingItemOverflowAction.SendAction.CopyUrlClick) {
         clipboardManager.setText(
-            text = action.sendUrl,
+            // Multiwarden: the link is on the server of the Send's own account.
+            text = multiwardenCombinedVault.sendUrlOnOwnServer(action.sendUrl),
             toastDescriptorOverride = BitwardenString.link.asText(),
         )
     }
@@ -556,7 +557,9 @@ class SearchViewModel @AssistedInject constructor(
     }
 
     private fun handleShareUrlClick(action: ListingItemOverflowAction.SendAction.ShareUrlClick) {
-        sendEvent(SearchEvent.ShowShareSheet(action.sendUrl))
+        // Multiwarden: the link is on the server of the Send's own account.
+        val sendUrl = multiwardenCombinedVault.sendUrlOnOwnServer(action.sendUrl)
+        sendEvent(SearchEvent.ShowShareSheet(sendUrl))
     }
 
     private fun handleCopyNoteClick(action: ListingItemOverflowAction.VaultAction.CopyNoteClick) {

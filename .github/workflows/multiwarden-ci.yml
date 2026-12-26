@@ -67,6 +67,7 @@ jobs:
             --tests 'com.x8bit.bitwarden.data.vault.repository.VaultRepositoryTest' \
             --tests 'com.x8bit.bitwarden.ui.platform.feature.rootnav.*' \
             --tests 'com.x8bit.bitwarden.ui.platform.feature.search.SearchViewModelTest' \
+            --tests 'com.x8bit.bitwarden.ui.tools.feature.send.*' \
             --tests 'com.x8bit.bitwarden.ui.vault.feature.addedit.VaultAddEditViewModelTest' \
             --tests 'com.x8bit.bitwarden.ui.vault.feature.item.VaultItemViewModelTest' \
             --tests 'com.x8bit.bitwarden.ui.vault.feature.itemlisting.VaultItemListingViewModelTest' \

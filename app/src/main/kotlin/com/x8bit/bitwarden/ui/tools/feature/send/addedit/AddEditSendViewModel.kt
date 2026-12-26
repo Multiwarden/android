@@ -38,6 +38,8 @@ import com.x8bit.bitwarden.data.vault.repository.model.CreateSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.DeleteSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.UpdateSendResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
+import com.x8bit.bitwarden.multiwarden.MultiwardenNewItemAccounts
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.tools.feature.generator.model.GeneratorMode
@@ -119,8 +121,8 @@ private fun VaultUnlockedGraph.AddEditSendRoute.toAddEditSendType(): AddEditSend
 @HiltViewModel(assistedFactory = AddEditSendViewModel.Factory::class)
 class AddEditSendViewModel @AssistedInject constructor(
     @Assisted route: VaultUnlockedGraph.AddEditSendRoute,
-    savedStateHandle: SavedStateHandle,
-    authRepo: AuthRepository,
+    private val savedStateHandle: SavedStateHandle,
+    private val authRepo: AuthRepository,
     generatorRepository: GeneratorRepository,
     private val clock: Clock,
     private val clipboardManager: BitwardenClipboardManager,
@@ -132,9 +134,15 @@ class AddEditSendViewModel @AssistedInject constructor(
     private val networkConnectionManager: NetworkConnectionManager,
     private val snackbarRelayManager: SnackbarRelayManager<SnackbarRelay>,
     private val premiumStateManager: PremiumStateManager,
+    // Multiwarden: works in the account that owns the Send, or that a new Send goes into.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<AddEditSendState, AddEditSendEvent, AddEditSendAction>(
     // We load the state from the savedStateHandle for testing purposes.
-    initialState = savedStateHandle[KEY_STATE] ?: run {
+    initialState = savedStateHandle
+        // Multiwarden: before anything reads the active account.
+        .also { multiwardenActiveAccount.holdOwnerOf(it, route.sendId) }
+        .get<AddEditSendState>(KEY_STATE) ?: run {
         // Check to see if we are navigating here from an external source
         val specialCircumstance = specialCircumstanceManager.specialCircumstance
         val shareSendType = specialCircumstance.toSendType()
@@ -209,6 +217,9 @@ class AddEditSendViewModel @AssistedInject constructor(
             deletionHours = effectiveSendPolicy.deletionHours,
             whoCanAccess = effectiveSendPolicy.whoCanAccess,
             isPremium = authRepo.userStateFlow.value?.activeAccount?.isPremium == true,
+            multiwardenAccounts = multiwardenActiveAccount
+                .newItemAccounts(isAutofillSave = false)
+                .takeIf { addEditSendType is AddEditSendType.AddItem },
         )
     },
 ) {
@@ -264,7 +275,15 @@ class AddEditSendViewModel @AssistedInject constructor(
             .launchIn(viewModelScope)
     }
 
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.release(holder = savedStateHandle)
+        super.onCleared()
+    }
+
     override fun handleAction(action: AddEditSendAction): Unit = when (action) {
+        // Multiwarden: the account a new Send goes into.
+        is AddEditSendAction.MultiwardenAccountSelect -> handleMultiwardenAccountSelect(action)
         AddEditSendAction.CopyLinkClick -> handleCopyLinkClick()
         AddEditSendAction.DeleteClick -> handleDeleteClick()
         is AddEditSendAction.FileChoose -> handeFileChose(action)
@@ -705,6 +724,38 @@ class AddEditSendViewModel @AssistedInject constructor(
 
     private fun handleCloseClick() = navigateBack()
 
+    /**
+     * Multiwarden: continues with the new Send in another account.
+     */
+    private fun handleMultiwardenAccountSelect(
+        action: AddEditSendAction.MultiwardenAccountSelect,
+    ) {
+        val accounts = state.multiwardenAccounts ?: return
+        if (action.userId == accounts.selectedUserId) return
+        val isActive = multiwardenActiveAccount.hold(
+            holder = savedStateHandle,
+            userId = action.userId,
+        )
+        if (!isActive) return
+        val isPremium = authRepo.userStateFlow.value?.activeAccount?.isPremium == true
+        mutableStateFlow.update {
+            it.copy(
+                multiwardenAccounts = accounts.copy(selectedUserId = action.userId),
+                isPremium = isPremium,
+                baseWebSendUrl = environmentRepo.environment.baseWebSendUrl,
+            )
+        }
+        if (!isPremium) {
+            // Sharing with specific people needs Premium.
+            updateCommonContent { common ->
+                common.copy(
+                    sendAuth = common.sendAuth.takeUnless { it is SendAuth.Email }
+                        ?: SendAuth.None,
+                )
+            }
+        }
+    }
+
     private fun handleDeletionDateChange(action: AddEditSendAction.DeletionDateChange) {
         updateCommonContent {
             it.copy(deletionDate = action.deletionDate)
@@ -1094,6 +1145,8 @@ data class AddEditSendState(
     val deletionHours: Int?,
     val whoCanAccess: SendAccessTypeJson?,
     val isPremium: Boolean,
+    // Multiwarden: the accounts a new Send can go into, when there is a choice.
+    val multiwardenAccounts: MultiwardenNewItemAccounts? = null,
 ) : Parcelable {
 
     /**
@@ -1409,6 +1462,13 @@ sealed class AddEditSendAction {
      * User clicked the save button.
      */
     data object SaveClick : AddEditSendAction()
+
+    /**
+     * Multiwarden: the user chose the account with the given [userId] for the new Send.
+     */
+    data class MultiwardenAccountSelect(
+        val userId: String,
+    ) : AddEditSendAction()
 
     /**
      * Value of the name field was updated.

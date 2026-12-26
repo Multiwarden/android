@@ -23,6 +23,7 @@ import com.x8bit.bitwarden.data.platform.manager.model.EffectiveSendPolicy
 import com.x8bit.bitwarden.data.platform.repository.EnvironmentRepository
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.DeleteSendResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.tools.feature.send.model.SendItemType
@@ -58,10 +59,16 @@ class ViewSendViewModel @AssistedInject constructor(
     environmentRepository: EnvironmentRepository,
     featureFlagManager: FeatureFlagManager,
     policyManager: PolicyManager,
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
+    // Multiwarden: works in the account that owns the Send while this screen is open.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<ViewSendState, ViewSendEvent, ViewSendAction>(
     // We load the state from the savedStateHandle for testing purposes.
-    initialState = savedStateHandle[KEY_STATE] ?: ViewSendState(
+    initialState = savedStateHandle
+        // Multiwarden: before anything reads the active account.
+        .also { multiwardenActiveAccount.holdOwnerOf(it, route.sendId) }
+        .get<ViewSendState>(KEY_STATE) ?: ViewSendState(
         sendType = route.sendType,
         sendId = route.sendId,
         viewState = ViewSendState.ViewState.Loading,
@@ -111,6 +118,12 @@ class ViewSendViewModel @AssistedInject constructor(
         }
             .onEach(::sendAction)
             .launchIn(viewModelScope)
+    }
+
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.release(holder = savedStateHandle)
+        super.onCleared()
     }
 
     override fun handleAction(action: ViewSendAction) {

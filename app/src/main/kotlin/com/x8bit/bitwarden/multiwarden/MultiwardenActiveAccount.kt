@@ -16,7 +16,7 @@ interface MultiwardenActiveAccount {
      * Makes the account that owns any of the given items active until [holder] is
      * [released][release]. Does nothing when they are the active account's.
      *
-     * @param itemIds The IDs of items, folders or collections in the combined vault.
+     * @param itemIds The IDs of items, folders, collections or Sends in the combined vault.
      */
     fun holdOwnerOf(holder: Any, vararg itemIds: String?)
 
@@ -37,13 +37,19 @@ interface MultiwardenActiveAccount {
     suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T
 
     /**
+     * Runs [block] while the account that owns the Send with the given [sendId] in the combined
+     * vault is active.
+     */
+    suspend fun <T> withOwnerOfSend(sendId: String, block: suspend () -> T): T
+
+    /**
      * Returns to the user's own account when the app was closed while another account's item was
      * open. To be called when the app starts.
      */
     fun restoreHomeAccount()
 
     /**
-     * The accounts a new item can go into, or `null` when there is nothing to choose.
+     * The accounts a new item or Send can go into, or `null` when there is nothing to choose.
      *
      * @param isAutofillSave Whether the item is a login that autofill offered to save, for which
      * the choice is also offered outside the combined vault.
@@ -59,6 +65,9 @@ interface MultiwardenActiveAccount {
         override fun hold(holder: Any, userId: String): Boolean = false
         override fun release(holder: Any) = Unit
         override suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T = block()
+        override suspend fun <T> withOwnerOfSend(sendId: String, block: suspend () -> T): T =
+            block()
+
         override fun restoreHomeAccount() = Unit
         override fun newItemAccounts(isAutofillSave: Boolean): MultiwardenNewItemAccounts? = null
     }

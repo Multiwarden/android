@@ -6,6 +6,9 @@ import com.bitwarden.collections.CollectionView
 import com.bitwarden.core.data.manager.dispatcher.DispatcherManager
 import com.bitwarden.core.data.repository.model.DataState
 import com.bitwarden.core.data.repository.util.map
+import com.bitwarden.data.repository.util.baseWebSendUrl
+import com.bitwarden.network.model.SyncResponseJson
+import com.bitwarden.send.SendView
 import com.bitwarden.vault.CipherListView
 import com.bitwarden.vault.FolderView
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
@@ -14,10 +17,12 @@ import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.data.vault.repository.model.SendData
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCollectionList
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkFolderList
+import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkSendList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -57,7 +62,7 @@ private const val STOP_TIMEOUT_MS: Long = 5_000L
 @OptIn(ExperimentalCoroutinesApi::class)
 @Suppress("LongParameterList")
 class MultiwardenCombinedVaultImpl(
-    authRepository: AuthRepository,
+    private val authRepository: AuthRepository,
     private val vaultRepository: VaultRepository,
     private val vaultDiskSource: VaultDiskSource,
     private val vaultSdkSource: VaultSdkSource,
@@ -81,9 +86,13 @@ class MultiwardenCombinedVaultImpl(
             initialValue = authRepository.userStateFlow.value.toAccounts(),
         )
 
-    /** Which other account each item, folder and collection belongs to, by its ID. */
+    /** Which other account each item, folder, collection and Send belongs to, by its ID. */
     @Volatile
     private var otherOwners: Map<String, MultiwardenAccount> = emptyMap()
+
+    /** The user ID of the account each Send belongs to, by its access ID. */
+    @Volatile
+    private var sendOwners: Map<String, String> = emptyMap()
 
     /** The last combined data, to keep showing while another account's item is opened. */
     private var lastCombinedData: DataState<VaultData>? = null
@@ -126,6 +135,18 @@ class MultiwardenCombinedVaultImpl(
                 initialValue = vaultRepository.vaultDataStateFlow.value,
             )
 
+    override val sendDataFlow: Flow<DataState<SendData>> = mutableCombinedModeOnFlow
+        .flatMapLatest { isOn ->
+            if (isOn) {
+                vaultDataStateFlow.map { dataState ->
+                    dataState.map { SendData(sendViewList = it.sendViewList) }
+                }
+            } else {
+                vaultRepository.sendDataStateFlow
+            }
+        }
+        .distinctUntilChanged()
+
     override fun setCombinedModeOn(isOn: Boolean) {
         sharedPreferences.edit { putBoolean(COMBINED_MODE_KEY, isOn) }
         mutableCombinedModeOnFlow.value = isOn
@@ -134,6 +155,21 @@ class MultiwardenCombinedVaultImpl(
     override fun otherOwnerOf(itemId: String): MultiwardenAccount? {
         val owner = otherOwners[itemId] ?: return null
         return owner.takeIf { it.userId != accountsFlow.value.active?.userId }
+    }
+
+    override fun sendUrlOnOwnServer(sendUrl: String): String {
+        val (accessId, userId) = sendOwners
+            .entries
+            .firstOrNull { (accessId, _) -> "$accessId/" in sendUrl }
+            ?: return sendUrl
+        val environment = authRepository
+            .userStateFlow
+            .value
+            ?.accounts
+            ?.firstOrNull { it.userId == userId }
+            ?.environment
+            ?: return sendUrl
+        return environment.baseWebSendUrl + sendUrl.substring(sendUrl.indexOf("$accessId/"))
     }
 
     override suspend fun getOtherAccountCipher(cipherId: String): GetCipherResult? {
@@ -155,6 +191,7 @@ class MultiwardenCombinedVaultImpl(
     ): DataState<VaultData> {
         if (otherVaults.isEmpty()) {
             otherOwners = emptyMap()
+            sendOwners = emptyMap()
             lastCombinedData = null
             return dataState
         }
@@ -166,6 +203,15 @@ class MultiwardenCombinedVaultImpl(
             lastCombinedData?.let { return it }
         }
         otherOwners = otherVaults.ownersOfOthersThan(activeData = dataState.data)
+        sendOwners = buildMap {
+            otherVaults.forEach { putSendOwner(sends = it.sends, userId = it.account.userId) }
+            accounts.active?.let {
+                putSendOwner(
+                    sends = dataState.data?.sendViewList.orEmpty(),
+                    userId = it.userId,
+                )
+            }
+        }
         return dataState
             .map { it.withOtherVaults(active = accounts.active, others = otherVaults) }
             .also { lastCombinedData = it }
@@ -182,8 +228,16 @@ class MultiwardenCombinedVaultImpl(
             vaultDiskSource.getCiphersFlow(userId = account.userId),
             vaultDiskSource.getFoldersFlow(userId = account.userId),
             vaultDiskSource.getCollectionsFlow(userId = account.userId),
-        ) { ciphers, folders, collections -> Triple(ciphers, folders, collections) }
-            .mapLatest { (ciphers, folders, collections) ->
+            vaultDiskSource.getSendsFlow(userId = account.userId),
+        ) { ciphers, folders, collections, sends ->
+            EncryptedVault(
+                ciphers = ciphers,
+                folders = folders,
+                collections = collections,
+                sends = sends,
+            )
+        }
+            .mapLatest { (ciphers, folders, collections, sends) ->
                 OtherVault(
                     account = account,
                     ciphers = vaultSdkSource
@@ -208,14 +262,21 @@ class MultiwardenCombinedVaultImpl(
                         )
                         .getOrNull()
                         .orEmpty(),
+                    sends = vaultSdkSource
+                        .decryptSendList(
+                            userId = account.userId,
+                            sendList = sends.toEncryptedSdkSendList(),
+                        )
+                        .getOrNull()
+                        .orEmpty(),
                 )
             }
 }
 
 /**
- * Adds the [others]' items, folders and collections to this vault data, labelling every item and
- * folder with its account. An item or collection that several accounts can see (through an
- * organization) is kept once, as the active account's if it is one of them.
+ * Adds the [others]' items, folders, collections and Sends to this vault data, labelling
+ * everything but the collections with its account. An item or collection that several accounts can
+ * see (through an organization) is kept once, as the active account's if it is one of them.
  */
 internal fun VaultData.withOtherVaults(
     active: MultiwardenAccount?,
@@ -239,12 +300,16 @@ internal fun VaultData.withOtherVaults(
             },
         collectionViewList = (collectionViewList + others.flatMap { it.collections })
             .distinctBy { it.id ?: it },
+        sendViewList = sendViewList.map { it.withAccountLabel(label = activeLabel) } +
+            others.flatMap { vault ->
+                vault.sends.map { it.withAccountLabel(label = vault.account.label) }
+            },
     )
 }
 
 /**
- * Which of these vaults each item, folder and collection belongs to, by its ID, except those that
- * are also in the [activeData].
+ * Which of these vaults each item, folder, collection and Send belongs to, by its ID, except those
+ * that are also in the [activeData].
  */
 private fun List<OtherVault>.ownersOfOthersThan(
     activeData: VaultData?,
@@ -259,7 +324,8 @@ private fun List<OtherVault>.ownersOfOthersThan(
     return flatMap { vault ->
         val ids = vault.ciphers.mapNotNull { it.id } +
             vault.folders.mapNotNull { it.id } +
-            vault.collections.mapNotNull { it.id }
+            vault.collections.mapNotNull { it.id } +
+            vault.sends.mapNotNull { it.id }
         ids.filter { it !in activeIds }.map { it to vault.account }
     }
         .toMap()
@@ -286,6 +352,25 @@ private fun FolderView.withAccountLabel(label: String?): FolderView {
     return copy(name = "$label$LABEL_SEPARATOR$name")
 }
 
+private fun SendView.withAccountLabel(label: String?): SendView {
+    if (label.isNullOrBlank()) return this
+    return copy(name = "$name$LABEL_SEPARATOR$label")
+}
+
+private fun MutableMap<String, String>.putSendOwner(sends: List<SendView>, userId: String) {
+    sends.forEach { send -> send.accessId?.let { put(it, userId) } }
+}
+
+/**
+ * An account's vault as it is stored on disk.
+ */
+private data class EncryptedVault(
+    val ciphers: List<SyncResponseJson.Cipher>,
+    val folders: List<SyncResponseJson.Folder>,
+    val collections: List<SyncResponseJson.Collection>,
+    val sends: List<SyncResponseJson.Send>,
+)
+
 /**
  * The vault of an unlocked account other than the active one.
  */
@@ -294,6 +379,7 @@ internal data class OtherVault(
     val ciphers: List<CipherListView>,
     val folders: List<FolderView>,
     val collections: List<CollectionView>,
+    val sends: List<SendView>,
 )
 
 /**
