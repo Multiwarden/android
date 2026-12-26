@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Комбиновано</string>
     <string name="multiwarden_combined_description">Сви откључани налози заједно</string>
     <string name="multiwarden_save_to_account">Сачувај на налог</string>
+    <string name="multiwarden_settings_accounts">Налози</string>
+    <string name="multiwarden_remember_save_account">Запамти у који налог чуваш</string>
+    <string name="multiwarden_remember_save_account_hint">Када сачувате нову пријаву, Multiwarden бира налог који сте прошли пут користили на том сајту. Увек можете изабрати други.</string>
     <string name="multiwarden_settings_interface">Изглед</string>
     <string name="multiwarden_hide_premium_notices">Сакриј обавештења о Premium-у</string>
     <string name="multiwarden_hide_premium_notices_hint">Сакрива банере, савете и ознаке за надоградњу на Premium.</string>

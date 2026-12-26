@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Samlet</string>
     <string name="multiwarden_combined_description">Alle oplåste konti samlet</string>
     <string name="multiwarden_save_to_account">Gem på konto</string>
+    <string name="multiwarden_settings_accounts">Konti</string>
+    <string name="multiwarden_remember_save_account">Husk hvilken konto der gemmes i</string>
+    <string name="multiwarden_remember_save_account_hint">Når du gemmer et nyt login, vælger Multiwarden den konto, du brugte sidst på det websted. Du kan altid vælge en anden.</string>
     <string name="multiwarden_settings_interface">Udseende</string>
     <string name="multiwarden_hide_premium_notices">Skjul Premium-meddelelser</string>
     <string name="multiwarden_hide_premium_notices_hint">Skjuler bannere, tips og mærker om opgradering til Premium.</string>

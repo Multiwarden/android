@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">ඒකාබද්ධ</string>
     <string name="multiwarden_combined_description">අගුළු හැරි සියලු ගිණුම් එකට</string>
     <string name="multiwarden_save_to_account">ගිණුමට සුරකින්න</string>
+    <string name="multiwarden_settings_accounts">ගිණුම්</string>
+    <string name="multiwarden_remember_save_account">කුමන ගිණුමට සුරකින්නේද යන්න මතක තබාගන්න</string>
+    <string name="multiwarden_remember_save_account_hint">නව පිවිසුමක් සුරකින විට, Multiwarden එම අඩවියේ ඔබ පසුගිය වතාවේ භාවිත කළ ගිණුම තෝරයි. ඔබට ඕනෑම වේලාවක වෙනත් ගිණුමක් තෝරාගත හැක.</string>
     <string name="multiwarden_settings_interface">පෙනුම</string>
     <string name="multiwarden_hide_premium_notices">Premium දැනුම්දීම් සඟවන්න</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium උත්ශ්‍රේණි බැනර, ඉඟි සහ ලාංඡන සඟවයි.</string>

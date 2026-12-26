@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Ühendatud</string>
     <string name="multiwarden_combined_description">Kõik lukust avatud kontod koos</string>
     <string name="multiwarden_save_to_account">Salvesta kontole</string>
+    <string name="multiwarden_settings_accounts">Kontod</string>
+    <string name="multiwarden_remember_save_account">Jäta meelde, millisesse kontosse salvestada</string>
+    <string name="multiwarden_remember_save_account_hint">Kui salvestad uue sisselogimise, valib Multiwarden konto, mida sellel saidil eelmisel korral kasutasid. Alati saad valida ka teise konto.</string>
     <string name="multiwarden_settings_interface">Välimus</string>
     <string name="multiwarden_hide_premium_notices">Peida Premiumi teated</string>
     <string name="multiwarden_hide_premium_notices_hint">Peidab Premiumile üleminekut pakkuvad bännerid, nõuanded ja märgid.</string>

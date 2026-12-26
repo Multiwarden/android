@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Общий</string>
     <string name="multiwarden_combined_description">Все разблокированные аккаунты вместе</string>
     <string name="multiwarden_save_to_account">Сохранить в аккаунт</string>
+    <string name="multiwarden_settings_accounts">Аккаунты</string>
+    <string name="multiwarden_remember_save_account">Запоминать, в какой аккаунт сохранять</string>
+    <string name="multiwarden_remember_save_account_hint">При сохранении нового входа Multiwarden выбирает аккаунт, который вы использовали на этом сайте в прошлый раз. Вы всегда можете выбрать другой.</string>
     <string name="multiwarden_settings_interface">Внешний вид</string>
     <string name="multiwarden_hide_premium_notices">Скрывать уведомления о Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Скрывает баннеры, подсказки и значки о переходе на Premium.</string>

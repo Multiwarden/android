@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Cyfunol</string>
     <string name="multiwarden_combined_description">Pob cyfrif wedi\'i ddatgloi gyda\'i gilydd</string>
     <string name="multiwarden_save_to_account">Cadw i gyfrif</string>
+    <string name="multiwarden_settings_accounts">Cyfrifon</string>
+    <string name="multiwarden_remember_save_account">Cofio pa gyfrif i gadw iddo</string>
+    <string name="multiwarden_remember_save_account_hint">Pan fyddwch yn cadw manylion mewngofnodi newydd, mae Multiwarden yn dewis y cyfrif a ddefnyddioch y tro diwethaf ar y wefan honno. Gallwch ddewis cyfrif arall bob amser.</string>
     <string name="multiwarden_settings_interface">Golwg</string>
     <string name="multiwarden_hide_premium_notices">Cuddio hysbysiadau Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Yn cuddio baneri, awgrymiadau a bathodynnau uwchraddio i Premium.</string>

@@ -26,6 +26,7 @@ class MultiwardenSettingsViewModel @Inject constructor(
     private val multiwardenSettings: MultiwardenSettings,
 ) : BaseViewModel<MultiwardenSettingsState, MultiwardenSettingsEvent, MultiwardenSettingsAction>(
     initialState = MultiwardenSettingsState(
+        isRememberSaveAccountEnabled = multiwardenSettings.rememberSaveAccountFlow.value,
         isHidePremiumNoticesEnabled = multiwardenSettings.hidePremiumNoticesFlow.value,
         version = BuildConfig.VERSION_NAME,
         bitwardenVersion = BuildConfig.MULTIWARDEN_BITWARDEN_VERSION,
@@ -38,6 +39,11 @@ class MultiwardenSettingsViewModel @Inject constructor(
             .map { MultiwardenSettingsAction.Internal.HidePremiumNoticesReceive(isEnabled = it) }
             .onEach(::sendAction)
             .launchIn(viewModelScope)
+        multiwardenSettings
+            .rememberSaveAccountFlow
+            .map { MultiwardenSettingsAction.Internal.RememberSaveAccountReceive(isEnabled = it) }
+            .onEach(::sendAction)
+            .launchIn(viewModelScope)
     }
 
     override fun handleAction(action: MultiwardenSettingsAction) {
@@ -48,6 +54,10 @@ class MultiwardenSettingsViewModel @Inject constructor(
 
             is MultiwardenSettingsAction.HidePremiumNoticesToggle -> {
                 multiwardenSettings.setHidePremiumNotices(isHidden = action.isEnabled)
+            }
+
+            is MultiwardenSettingsAction.RememberSaveAccountToggle -> {
+                multiwardenSettings.setRememberSaveAccount(isRemembered = action.isEnabled)
             }
 
             MultiwardenSettingsAction.SourceClick -> {
@@ -69,6 +79,10 @@ class MultiwardenSettingsViewModel @Inject constructor(
             is MultiwardenSettingsAction.Internal.HidePremiumNoticesReceive -> {
                 mutableStateFlow.update { it.copy(isHidePremiumNoticesEnabled = action.isEnabled) }
             }
+
+            is MultiwardenSettingsAction.Internal.RememberSaveAccountReceive -> {
+                mutableStateFlow.update { it.copy(isRememberSaveAccountEnabled = action.isEnabled) }
+            }
         }
     }
 
@@ -80,6 +94,7 @@ class MultiwardenSettingsViewModel @Inject constructor(
 /**
  * Multiwarden: state of Settings → Multiwarden.
  *
+ * @property isRememberSaveAccountEnabled Whether "Remember which account to save to" is on.
  * @property isHidePremiumNoticesEnabled Whether "Hide Premium notices" is on.
  * @property version The Multiwarden version, such as 2026.11.1.3.
  * @property bitwardenVersion The Bitwarden version it is based on, such as 2026.11.1.
@@ -87,6 +102,7 @@ class MultiwardenSettingsViewModel @Inject constructor(
  */
 @Parcelize
 data class MultiwardenSettingsState(
+    val isRememberSaveAccountEnabled: Boolean,
     val isHidePremiumNoticesEnabled: Boolean,
     val version: String,
     val bitwardenVersion: String,
@@ -128,6 +144,11 @@ sealed class MultiwardenSettingsAction {
     data class HidePremiumNoticesToggle(val isEnabled: Boolean) : MultiwardenSettingsAction()
 
     /**
+     * "Remember which account to save to" was switched on or off.
+     */
+    data class RememberSaveAccountToggle(val isEnabled: Boolean) : MultiwardenSettingsAction()
+
+    /**
      * "View on GitHub" was clicked.
      */
     data object SourceClick : MultiwardenSettingsAction()
@@ -155,5 +176,10 @@ sealed class MultiwardenSettingsAction {
          * The "Hide Premium notices" setting changed.
          */
         data class HidePremiumNoticesReceive(val isEnabled: Boolean) : Internal()
+
+        /**
+         * The "Remember which account to save to" setting changed.
+         */
+        data class RememberSaveAccountReceive(val isEnabled: Boolean) : Internal()
     }
 }

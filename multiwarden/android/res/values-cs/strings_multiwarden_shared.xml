@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Kombinované</string>
     <string name="multiwarden_combined_description">Všechny odemčené účty dohromady</string>
     <string name="multiwarden_save_to_account">Uložit do účtu</string>
+    <string name="multiwarden_settings_accounts">Účty</string>
+    <string name="multiwarden_remember_save_account">Pamatovat si, do kterého účtu ukládat</string>
+    <string name="multiwarden_remember_save_account_hint">Když ukládáte nové přihlášení, Multiwarden vybere účet, který jste na tomto webu použili naposledy. Vždy můžete zvolit jiný.</string>
     <string name="multiwarden_settings_interface">Vzhled</string>
     <string name="multiwarden_hide_premium_notices">Skrýt upozornění na Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Skryje bannery, tipy a odznaky pro upgrade na Premium.</string>

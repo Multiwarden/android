@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">გაერთიანებული</string>
     <string name="multiwarden_combined_description">ყველა განბლოკილი ანგარიში ერთად</string>
     <string name="multiwarden_save_to_account">ანგარიშში შენახვა</string>
+    <string name="multiwarden_settings_accounts">ანგარიშები</string>
+    <string name="multiwarden_remember_save_account">დაიმახსოვრე, რომელ ანგარიშში შეინახო</string>
+    <string name="multiwarden_remember_save_account_hint">ახალი შესვლის შენახვისას Multiwarden ირჩევს ანგარიშს, რომელიც ამ საიტზე წინა ჯერზე გამოიყენეთ. ყოველთვის შეგიძლიათ სხვა ანგარიშის არჩევა.</string>
     <string name="multiwarden_settings_interface">იერსახე</string>
     <string name="multiwarden_hide_premium_notices">Premium შეტყობინებების დამალვა</string>
     <string name="multiwarden_hide_premium_notices_hint">მალავს Premium-ზე გადასვლის ბანერებს, რჩევებსა და ნიშნებს.</string>

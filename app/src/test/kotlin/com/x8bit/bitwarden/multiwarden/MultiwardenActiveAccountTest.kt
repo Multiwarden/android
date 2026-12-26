@@ -5,6 +5,7 @@ import com.bitwarden.network.model.createMockCipher
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.SwitchAccountResult
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
+import com.x8bit.bitwarden.data.autofill.model.AutofillSaveItem
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import io.mockk.coEvery
 import io.mockk.every
@@ -12,6 +13,7 @@ import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -75,6 +77,12 @@ class MultiwardenActiveAccountTest {
             session = session,
             vaultDiskSource = vaultDiskSource,
             sharedPreferences = sharedPreferences,
+            saveAccounts = MultiwardenSaveAccounts(
+                settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences),
+                resourceCacheManager = mockk(),
+                sharedPreferences = sharedPreferences,
+                json = Json,
+            ),
         )
 
     @Test
@@ -193,6 +201,22 @@ class MultiwardenActiveAccountTest {
     }
 
     @Test
+    fun `a login for a remembered app should start in the account it was saved in`() {
+        activeAccount.hold(holder = EDIT_SCREEN, userId = OTHER_USER_ID)
+        activeAccount.rememberSaveAccountOf(saveItem = SAVE_ITEM)
+        activeAccount.release(holder = EDIT_SCREEN)
+
+        activeAccount.holdSaveAccountOf(holder = ITEM_SCREEN, saveItem = SAVE_ITEM)
+
+        assertEquals(
+            OTHER_USER_ID,
+            activeAccount.newItemAccounts(isAutofillSave = true)?.selectedUserId,
+        )
+        activeAccount.release(holder = ITEM_SCREEN)
+        assertEquals(HOME_USER_ID, authRepository.activeUserId)
+    }
+
+    @Test
     fun `newItemAccounts should list the unlocked accounts, active one first`() {
         activeAccount.hold(holder = EDIT_SCREEN, userId = OTHER_USER_ID)
 
@@ -258,6 +282,11 @@ private const val HOME_USER_ID = "home"
 private const val OTHER_USER_ID = "other"
 private const val LOCKED_USER_ID = "locked"
 private const val OTHER_ITEM_ID = "otherItem"
+private val SAVE_ITEM = AutofillSaveItem.Login(
+    username = "user",
+    password = "password",
+    uri = "androidapp://com.example.app",
+)
 private const val ITEM_SCREEN = "itemScreen"
 private const val EDIT_SCREEN = "editScreen"
 

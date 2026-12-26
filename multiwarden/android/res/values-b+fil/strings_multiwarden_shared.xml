@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Pinagsama</string>
     <string name="multiwarden_combined_description">Lahat ng naka-unlock na account</string>
     <string name="multiwarden_save_to_account">I-save sa account</string>
+    <string name="multiwarden_settings_accounts">Mga account</string>
+    <string name="multiwarden_remember_save_account">Tandaan kung saang account magse-save</string>
+    <string name="multiwarden_remember_save_account_hint">Kapag nag-save ka ng bagong login, pinipili ng Multiwarden ang account na ginamit mo noong huli sa site na iyon. Puwede kang pumili ng ibang account anumang oras.</string>
     <string name="multiwarden_settings_interface">Itsura</string>
     <string name="multiwarden_hide_premium_notices">Itago ang mga paalala ng Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Itinatago ang mga banner, tip at badge para mag-upgrade sa Premium.</string>

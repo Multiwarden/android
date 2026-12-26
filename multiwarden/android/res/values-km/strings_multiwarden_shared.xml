@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">រួម</string>
     <string name="multiwarden_combined_description">គណនីដែលបានដោះសោទាំងអស់</string>
     <string name="multiwarden_save_to_account">រក្សាទុកក្នុងគណនី</string>
+    <string name="multiwarden_settings_accounts">គណនី</string>
+    <string name="multiwarden_remember_save_account">ចងចាំគណនីដែលត្រូវរក្សាទុក</string>
+    <string name="multiwarden_remember_save_account_hint">នៅពេលអ្នករក្សាទុកការចូលថ្មី Multiwarden ជ្រើសគណនីដែលអ្នកបានប្រើលើកមុននៅគេហទំព័រនោះ។ អ្នកអាចជ្រើសគណនីផ្សេងបានជានិច្ច។</string>
     <string name="multiwarden_settings_interface">រូបរាង</string>
     <string name="multiwarden_hide_premium_notices">លាក់ការជូនដំណឹង Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">លាក់បដា គន្លឹះ និងស្លាកសម្រាប់ដំឡើងទៅ Premium។</string>

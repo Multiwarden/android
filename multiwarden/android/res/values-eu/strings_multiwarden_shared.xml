@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Konbinatua</string>
     <string name="multiwarden_combined_description">Desblokeatutako kontu guztiak batera</string>
     <string name="multiwarden_save_to_account">Gorde kontuan</string>
+    <string name="multiwarden_settings_accounts">Kontuak</string>
+    <string name="multiwarden_remember_save_account">Gogoratu zein kontutan gorde</string>
+    <string name="multiwarden_remember_save_account_hint">Saio-hasiera berri bat gordetzean, Multiwarden-ek gune horretan azken aldiz erabili zenuen kontua hautatzen du. Beti aukera dezakezu beste bat.</string>
     <string name="multiwarden_settings_interface">Itxura</string>
     <string name="multiwarden_hide_premium_notices">Ezkutatu Premium jakinarazpenak</string>
     <string name="multiwarden_hide_premium_notices_hint">Premiumera eguneratzeko bannerrak, aholkuak eta txapak ezkutatzen ditu.</string>

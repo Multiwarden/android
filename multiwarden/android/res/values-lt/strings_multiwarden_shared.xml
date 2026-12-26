@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Bendras</string>
     <string name="multiwarden_combined_description">Visos atrakintos paskyros kartu</string>
     <string name="multiwarden_save_to_account">Išsaugoti paskyroje</string>
+    <string name="multiwarden_settings_accounts">Paskyros</string>
+    <string name="multiwarden_remember_save_account">Įsiminti, į kurią paskyrą išsaugoti</string>
+    <string name="multiwarden_remember_save_account_hint">Kai išsaugote naują prisijungimą, Multiwarden parenka paskyrą, kurią šioje svetainėje naudojote paskutinį kartą. Visada galite pasirinkti kitą.</string>
     <string name="multiwarden_settings_interface">Išvaizda</string>
     <string name="multiwarden_hide_premium_notices">Slėpti Premium pranešimus</string>
     <string name="multiwarden_hide_premium_notices_hint">Slepia Premium naujinimo reklamjuostes, patarimus ir ženklelius.</string>

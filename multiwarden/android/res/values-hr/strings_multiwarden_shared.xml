@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Kombinirano</string>
     <string name="multiwarden_combined_description">Svi otključani računi zajedno</string>
     <string name="multiwarden_save_to_account">Spremi u račun</string>
+    <string name="multiwarden_settings_accounts">Računi</string>
+    <string name="multiwarden_remember_save_account">Zapamti u koji račun spremaš</string>
+    <string name="multiwarden_remember_save_account_hint">Kada spremate novu prijavu, Multiwarden odabire račun koji ste prošli put koristili na tom web-mjestu. Uvijek možete odabrati drugi.</string>
     <string name="multiwarden_settings_interface">Izgled</string>
     <string name="multiwarden_hide_premium_notices">Sakrij obavijesti o Premiumu</string>
     <string name="multiwarden_hide_premium_notices_hint">Skriva natpise, savjete i oznake za nadogradnju na Premium.</string>

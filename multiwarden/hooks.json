@@ -152,8 +152,8 @@
     "references": 10
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/VaultAddEditViewModel.kt": {
-    "markers": 9,
-    "references": 33
+    "markers": 11,
+    "references": 39
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/handlers/VaultAddEditCommonHandlers.kt": {
     "markers": 1,

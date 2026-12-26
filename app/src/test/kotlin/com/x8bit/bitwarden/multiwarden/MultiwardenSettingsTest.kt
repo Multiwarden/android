@@ -15,6 +15,20 @@ class MultiwardenSettingsTest {
     }
 
     @Test
+    fun `remembering the save account should be on until it is turned off`() {
+        val settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
+        assertTrue(settings.rememberSaveAccountFlow.value)
+
+        settings.setRememberSaveAccount(isRemembered = false)
+
+        assertFalse(
+            MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
+                .rememberSaveAccountFlow
+                .value,
+        )
+    }
+
+    @Test
     fun `hide premium notices should be remembered`() {
         MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
             .setHidePremiumNotices(isHidden = true)

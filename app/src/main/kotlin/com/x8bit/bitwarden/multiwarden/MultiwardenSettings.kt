@@ -20,6 +20,16 @@ interface MultiwardenSettings {
      * Turns hiding Premium notices on or off.
      */
     fun setHidePremiumNotices(isHidden: Boolean)
+
+    /**
+     * Whether a new login starts in the account last used for its website. On by default.
+     */
+    val rememberSaveAccountFlow: StateFlow<Boolean>
+
+    /**
+     * Turns remembering the save account on or off.
+     */
+    fun setRememberSaveAccount(isRemembered: Boolean)
 }
 
 /**
@@ -40,7 +50,20 @@ class MultiwardenSettingsImpl(
         mutableHidePremiumNoticesFlow.value = isHidden
     }
 
+    private val mutableRememberSaveAccountFlow = MutableStateFlow(
+        sharedPreferences.getBoolean(KEY_REMEMBER_SAVE_ACCOUNT, true),
+    )
+
+    override val rememberSaveAccountFlow: StateFlow<Boolean> =
+        mutableRememberSaveAccountFlow.asStateFlow()
+
+    override fun setRememberSaveAccount(isRemembered: Boolean) {
+        sharedPreferences.edit { putBoolean(KEY_REMEMBER_SAVE_ACCOUNT, isRemembered) }
+        mutableRememberSaveAccountFlow.value = isRemembered
+    }
+
     private companion object {
         const val KEY_HIDE_PREMIUM_NOTICES = "multiwarden_hide_premium_notices"
+        const val KEY_REMEMBER_SAVE_ACCOUNT = "multiwarden_remember_save_account"
     }
 }

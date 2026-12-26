@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Συνδυαστικά</string>
     <string name="multiwarden_combined_description">Όλοι οι ξεκλείδωτοι λογαριασμοί μαζί</string>
     <string name="multiwarden_save_to_account">Αποθήκευση σε λογαριασμό</string>
+    <string name="multiwarden_settings_accounts">Λογαριασμοί</string>
+    <string name="multiwarden_remember_save_account">Απομνημόνευση του λογαριασμού αποθήκευσης</string>
+    <string name="multiwarden_remember_save_account_hint">Όταν αποθηκεύετε μια νέα σύνδεση, το Multiwarden επιλέγει τον λογαριασμό που χρησιμοποιήσατε την προηγούμενη φορά σε αυτόν τον ιστότοπο. Μπορείτε πάντα να επιλέξετε άλλον.</string>
     <string name="multiwarden_settings_interface">Εμφάνιση</string>
     <string name="multiwarden_hide_premium_notices">Απόκρυψη ειδοποιήσεων Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Αποκρύπτει πανό, συμβουλές και σήματα αναβάθμισης σε Premium.</string>

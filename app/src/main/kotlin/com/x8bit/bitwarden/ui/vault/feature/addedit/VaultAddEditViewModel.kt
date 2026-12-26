@@ -171,8 +171,23 @@ class VaultAddEditViewModel @AssistedInject constructor(
                 route.selectedFolderId,
                 route.selectedCollectionId,
             )
+            multiwardenActiveAccount.holdSaveAccountOf(
+                holder = it,
+                saveItem = specialCircumstanceManager
+                    .specialCircumstance
+                    ?.toAutofillSaveItemOrNull(),
+            )
         }
         .get<VaultAddEditState>(KEY_STATE)
+        // Multiwarden: a restored screen continues in the account that was chosen on it.
+        ?.also { restoredState ->
+            restoredState.multiwardenAccounts?.let {
+                multiwardenActiveAccount.hold(
+                    holder = savedStateHandle,
+                    userId = it.selectedUserId,
+                )
+            }
+        }
         ?: run {
             val vaultAddEditType = route.vaultAddEditType
             val vaultCipherType = route.vaultItemCipherType
@@ -2122,6 +2137,12 @@ class VaultAddEditViewModel @AssistedInject constructor(
             }
 
             is CreateCipherResult.Success -> {
+                // Multiwarden: the next login for this website starts in the same account.
+                multiwardenActiveAccount.rememberSaveAccountOf(
+                    saveItem = specialCircumstanceManager
+                        .specialCircumstance
+                        ?.toAutofillSaveItemOrNull(),
+                )
                 if (state.shouldClearSpecialCircumstance) {
                     specialCircumstanceManager.specialCircumstance = null
                 }

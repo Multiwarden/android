@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">ترکیبی</string>
     <string name="multiwarden_combined_description">همه حساب‌های قفل‌نشده با هم</string>
     <string name="multiwarden_save_to_account">ذخیره در حساب</string>
+    <string name="multiwarden_settings_accounts">حساب‌ها</string>
+    <string name="multiwarden_remember_save_account">به خاطر سپردن حسابی که در آن ذخیره می‌کنید</string>
+    <string name="multiwarden_remember_save_account_hint">وقتی یک ورود جدید ذخیره می‌کنید، Multiwarden حسابی را انتخاب می‌کند که دفعهٔ قبل در این سایت استفاده کرده‌اید. همیشه می‌توانید حساب دیگری انتخاب کنید.</string>
     <string name="multiwarden_settings_interface">نمایش</string>
     <string name="multiwarden_hide_premium_notices">پنهان کردن اعلان‌های Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">بنرها، نکته‌ها و نشان‌های ارتقا به Premium را پنهان می‌کند.</string>

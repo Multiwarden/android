@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Birləşdirilmiş</string>
     <string name="multiwarden_combined_description">Kilidi açıq bütün hesablar birlikdə</string>
     <string name="multiwarden_save_to_account">Hesaba saxla</string>
+    <string name="multiwarden_settings_accounts">Hesablar</string>
+    <string name="multiwarden_remember_save_account">Hansı hesaba saxladığını yadda saxla</string>
+    <string name="multiwarden_remember_save_account_hint">Yeni giriş məlumatını saxlayanda Multiwarden həmin saytda sonuncu dəfə istifadə etdiyiniz hesabı seçir. Həmişə başqa hesab seçə bilərsiniz.</string>
     <string name="multiwarden_settings_interface">Görünüş</string>
     <string name="multiwarden_hide_premium_notices">Premium bildirişlərini gizlət</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium-a yüksəltmə bannerlərini, ipuclarını və nişanlarını gizlədir.</string>

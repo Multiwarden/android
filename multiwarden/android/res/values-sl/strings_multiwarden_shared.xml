@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Združeno</string>
     <string name="multiwarden_combined_description">Vsi odklenjeni računi skupaj</string>
     <string name="multiwarden_save_to_account">Shrani v račun</string>
+    <string name="multiwarden_settings_accounts">Računi</string>
+    <string name="multiwarden_remember_save_account">Zapomni si, v kateri račun shranjevati</string>
+    <string name="multiwarden_remember_save_account_hint">Ko shranite novo prijavo, Multiwarden izbere račun, ki ste ga na tem mestu uporabili zadnjič. Vedno lahko izberete drugega.</string>
     <string name="multiwarden_settings_interface">Videz</string>
     <string name="multiwarden_hide_premium_notices">Skrij obvestila Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Skrije pasice, namige in značke za nadgradnjo na Premium.</string>

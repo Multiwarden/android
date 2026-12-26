@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">Yhdistetty</string>
     <string name="multiwarden_combined_description">Kaikki avatut tilit yhdessä</string>
     <string name="multiwarden_save_to_account">Tallenna tiliin</string>
+    <string name="multiwarden_settings_accounts">Tilit</string>
+    <string name="multiwarden_remember_save_account">Muista, mille tilille tallennetaan</string>
+    <string name="multiwarden_remember_save_account_hint">Kun tallennat uuden kirjautumistiedon, Multiwarden valitsee tilin, jota käytit viimeksi tällä sivustolla. Voit aina valita toisen tilin.</string>
     <string name="multiwarden_settings_interface">Ulkoasu</string>
     <string name="multiwarden_hide_premium_notices">Piilota Premium-ilmoitukset</string>
     <string name="multiwarden_hide_premium_notices_hint">Piilottaa Premium-päivityksen bannerit, vinkit ja merkit.</string>

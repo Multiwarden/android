@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">合併</string>
     <string name="multiwarden_combined_description">所有已解鎖帳戶</string>
     <string name="multiwarden_save_to_account">儲存至帳戶</string>
+    <string name="multiwarden_settings_accounts">帳戶</string>
+    <string name="multiwarden_remember_save_account">記住要儲存到哪個帳戶</string>
+    <string name="multiwarden_remember_save_account_hint">儲存新的登入資訊時，Multiwarden 會選擇你上次在該網站使用的帳戶。你隨時可以選擇其他帳戶。</string>
     <string name="multiwarden_settings_interface">外觀</string>
     <string name="multiwarden_hide_premium_notices">隱藏 Premium 提示</string>
     <string name="multiwarden_hide_premium_notices_hint">隱藏 Premium 升級橫幅、提示和徽章。</string>

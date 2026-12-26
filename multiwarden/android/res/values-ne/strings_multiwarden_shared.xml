@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">संयुक्त</string>
     <string name="multiwarden_combined_description">अनलक गरिएका सबै खाता सँगै</string>
     <string name="multiwarden_save_to_account">खातामा सुरक्षित गर्नुहोस्</string>
+    <string name="multiwarden_settings_accounts">खाताहरू</string>
+    <string name="multiwarden_remember_save_account">कुन खातामा सुरक्षित गर्ने भनेर सम्झनुहोस्</string>
+    <string name="multiwarden_remember_save_account_hint">नयाँ लगइन सुरक्षित गर्दा Multiwarden ले त्यो साइटमा तपाईंले पछिल्लो पटक प्रयोग गरेको खाता छान्छ। तपाईं जहिले पनि अर्को खाता छान्न सक्नुहुन्छ।</string>
     <string name="multiwarden_settings_interface">रूप</string>
     <string name="multiwarden_hide_premium_notices">Premium सूचनाहरू लुकाउनुहोस्</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium मा अपग्रेड गर्ने ब्यानर, सुझाव र ब्याजहरू लुकाउँछ।</string>

@@ -93,6 +93,22 @@ private fun MultiwardenSettingsContent(
 ) {
     Column(modifier = modifier.verticalScroll(rememberScrollState())) {
         Spacer(modifier = Modifier.height(height = 12.dp))
+        SectionHeader(label = stringResource(id = R.string.multiwarden_settings_accounts))
+        BitwardenSwitch(
+            label = stringResource(id = R.string.multiwarden_remember_save_account),
+            supportingText = stringResource(id = R.string.multiwarden_remember_save_account_hint),
+            isChecked = state.isRememberSaveAccountEnabled,
+            onCheckedChange = {
+                onAction(MultiwardenSettingsAction.RememberSaveAccountToggle(isEnabled = it))
+            },
+            cardStyle = CardStyle.Full,
+            modifier = Modifier
+                .testTag(tag = "MultiwardenRememberSaveAccountSwitch")
+                .fillMaxWidth()
+                .standardHorizontalMargin(),
+        )
+
+        Spacer(modifier = Modifier.height(height = 16.dp))
         SectionHeader(label = stringResource(id = R.string.multiwarden_settings_interface))
         BitwardenSwitch(
             label = stringResource(id = R.string.multiwarden_hide_premium_notices),
@@ -219,6 +235,7 @@ private fun MultiwardenSettingsContent_preview() {
     BitwardenTheme {
         MultiwardenSettingsContent(
             state = MultiwardenSettingsState(
+                isRememberSaveAccountEnabled = true,
                 isHidePremiumNoticesEnabled = true,
                 version = "2026.11.1.3",
                 bitwardenVersion = "2026.11.1",

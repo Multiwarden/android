@@ -5,6 +5,9 @@
     <string name="multiwarden_combined">משולב</string>
     <string name="multiwarden_combined_description">כל החשבונות שאינם נעולים יחד</string>
     <string name="multiwarden_save_to_account">שמירה בחשבון</string>
+    <string name="multiwarden_settings_accounts">חשבונות</string>
+    <string name="multiwarden_remember_save_account">לזכור באיזה חשבון לשמור</string>
+    <string name="multiwarden_remember_save_account_hint">כששומרים פרטי התחברות חדשים, Multiwarden בוחר את החשבון שבו השתמשת בפעם הקודמת באתר זה. תמיד אפשר לבחור חשבון אחר.</string>
     <string name="multiwarden_settings_interface">תצוגה</string>
     <string name="multiwarden_hide_premium_notices">הסתרת הודעות Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">מסתיר באנרים, טיפים ותגים של שדרוג ל-Premium.</string>
