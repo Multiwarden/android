@@ -55,6 +55,7 @@ private const val STOP_TIMEOUT_MS: Long = 5_000L
  * way [MultiAccountVaultImpl] does for autofill, so they update whenever that account syncs.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+@Suppress("LongParameterList")
 class MultiwardenCombinedVaultImpl(
     authRepository: AuthRepository,
     private val vaultRepository: VaultRepository,
