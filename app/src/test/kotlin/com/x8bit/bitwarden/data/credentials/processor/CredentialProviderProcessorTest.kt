@@ -592,6 +592,54 @@ class CredentialProviderProcessorTest {
         )
     }
 
+    // Multiwarden: another unlocked account's credentials are offered next to the unlock action.
+    @Test
+    fun `processGetCredentialRequest should offer other accounts while the active one is locked`() {
+        val request: BeginGetCredentialRequest = mockk {
+            every { beginGetCredentialOptions } returns listOf(
+                mockk<BeginGetPasswordOption> {
+                    every { candidateQueryData } returns Bundle()
+                },
+            )
+            every { callingAppInfo } returns mockk(relaxed = true)
+        }
+        val callback: OutcomeReceiver<BeginGetCredentialResponse, GetCredentialException> = mockk()
+        val captureSlot = slot<BeginGetCredentialResponse>()
+        val mockIntent: PendingIntent = mockk()
+        mutableUserStateFlow.value = DEFAULT_USER_STATE.copy(
+            accounts = DEFAULT_USER_STATE.accounts.map {
+                it.copy(isVaultUnlocked = it.userId != "mockUserId-1")
+            },
+        )
+        every { cancellationSignal.setOnCancelListener(any()) } just runs
+        every { callback.onResult(capture(captureSlot)) } just runs
+        every { context.getString(any()) } returns "mockTitle"
+        every {
+            pendingIntentManager.createFido2UnlockPendingIntent(userId = "mockUserId-1")
+        } returns mockIntent
+        coEvery {
+            bitwardenCredentialManager.getOtherAccountCredentialEntries(any())
+        } returns credentialEntries
+
+        CredentialProviderProcessorImpl(
+            context = context,
+            authRepository = authRepository,
+            bitwardenCredentialManager = bitwardenCredentialManager,
+            pendingIntentManager = pendingIntentManager,
+            clock = clock,
+            dispatcherManager = dispatcherManager,
+            multiAccountVault = mockk { every { otherUnlockedAccounts() } returns listOf(mockk()) },
+        )
+            .processGetCredentialRequest(
+                request = request,
+                cancellationSignal = cancellationSignal,
+                callback = callback,
+            )
+
+        assertEquals(credentialEntries, captureSlot.captured.credentialEntries)
+        assertEquals(1, captureSlot.captured.authenticationActions.size)
+    }
+
     @Suppress("MaxLineLength")
     @Test
     fun `processGetCredentialRequest should invoke callback with error when discovering passkey fails`() =

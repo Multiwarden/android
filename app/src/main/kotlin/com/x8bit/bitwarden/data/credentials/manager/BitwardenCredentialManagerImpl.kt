@@ -45,6 +45,10 @@ import com.x8bit.bitwarden.data.vault.datasource.sdk.model.RegisterFido2Credenti
 import com.x8bit.bitwarden.data.vault.datasource.sdk.util.toAndroidAttestationResponse
 import com.x8bit.bitwarden.data.vault.datasource.sdk.util.toAndroidFido2PublicKeyCredential
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.multiwarden.MultiAccountVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenFido2CredentialStore
+import com.x8bit.bitwarden.multiwarden.withPasskeyAccountLabel
+import com.x8bit.bitwarden.multiwarden.withPasswordAccountLabel
 import kotlinx.coroutines.flow.fold
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -65,6 +69,8 @@ class BitwardenCredentialManagerImpl(
     private val cipherMatchingManager: CipherMatchingManager,
     private val passkeyAttestationOptionsSanitizer: PasskeyAttestationOptionsSanitizer,
     private val dispatcherManager: DispatcherManager,
+    // Multiwarden: passkeys and passwords of the other unlocked accounts.
+    private val multiAccountVault: MultiAccountVault? = null,
 ) : BitwardenCredentialManager,
     Fido2CredentialStore by fido2CredentialStore {
 
@@ -174,9 +180,49 @@ class BitwardenCredentialManagerImpl(
         ?.userVerification
         ?: fallbackRequirement
 
+    // Multiwarden: the active account's entries, followed by the other unlocked accounts'.
     override suspend fun getCredentialEntries(
         getCredentialsRequest: GetCredentialsRequest,
     ): Result<List<CredentialEntry>> = withContext(dispatcherManager.io) {
+        val activeAccountResult = getActiveAccountCredentialEntries(getCredentialsRequest)
+        val otherEntries = getOtherAccountCredentialEntries(getCredentialsRequest)
+        if (otherEntries.isEmpty()) {
+            activeAccountResult
+        } else {
+            (activeAccountResult.getOrNull().orEmpty() + otherEntries).asSuccess()
+        }
+    }
+
+    override suspend fun getOtherAccountCredentialEntries(
+        getCredentialsRequest: GetCredentialsRequest,
+    ): List<CredentialEntry> = withContext(dispatcherManager.io) {
+        val vault = multiAccountVault ?: return@withContext emptyList()
+        vault.otherUnlockedAccounts().flatMap { account ->
+            val cipherListViews = vault
+                .getCipherListViews(userId = account.userId)
+                .orEmpty()
+                .filter { it.isActiveWithFido2Credentials || it.isActiveWithCopyablePassword }
+                .ifEmpty { return@flatMap emptyList() }
+            getAccountCredentialEntries(
+                getCredentialsRequest = getCredentialsRequest,
+                userId = account.userId,
+                cipherListViews = cipherListViews,
+                credentialStore = MultiwardenFido2CredentialStore(
+                    userId = account.userId,
+                    cipherListViews = cipherListViews,
+                    multiAccountVault = vault,
+                ),
+                // Unlocking the active account does not verify the user for this one.
+                isUserVerified = false,
+            )
+                .getOrNull()
+                .orEmpty()
+        }
+    }
+
+    private suspend fun getActiveAccountCredentialEntries(
+        getCredentialsRequest: GetCredentialsRequest,
+    ): Result<List<CredentialEntry>> {
         val cipherListViews = vaultRepository
             .decryptCipherListResultStateFlow
             .takeUntilLoaded()
@@ -187,8 +233,25 @@ class BitwardenCredentialManagerImpl(
                 }
             }
             .filter { it.isActiveWithFido2Credentials || it.isActiveWithCopyablePassword }
-            .ifEmpty { return@withContext emptyList<CredentialEntry>().asSuccess() }
+            .ifEmpty { return emptyList<CredentialEntry>().asSuccess() }
 
+        return getAccountCredentialEntries(
+            getCredentialsRequest = getCredentialsRequest,
+            userId = getCredentialsRequest.userId,
+            cipherListViews = cipherListViews,
+            credentialStore = fido2CredentialStore,
+            isUserVerified = isUserVerified,
+        )
+    }
+
+    // Multiwarden: split from getCredentialEntries, so that it works for any unlocked account.
+    private suspend fun getAccountCredentialEntries(
+        getCredentialsRequest: GetCredentialsRequest,
+        userId: String,
+        cipherListViews: List<CipherListView>,
+        credentialStore: Fido2CredentialStore,
+        isUserVerified: Boolean,
+    ): Result<List<CredentialEntry>> {
         val passwordCredentialResult = getCredentialsRequest
             .callingAppInfo
             ?.packageName
@@ -196,7 +259,8 @@ class BitwardenCredentialManagerImpl(
                 getCredentialsRequest
                     .beginGetPasswordOptions
                     .toPasswordCredentialEntries(
-                        userId = getCredentialsRequest.userId,
+                        userId = userId,
+                        isUserVerified = isUserVerified,
                         cipherListViews = cipherMatchingManager.filterCiphersForMatches(
                             cipherListViews = cipherListViews,
                             matchUri = packageName.toAndroidAppUriString(),
@@ -208,11 +272,13 @@ class BitwardenCredentialManagerImpl(
         val passkeyCredentialResult = getCredentialsRequest
             .beginGetPublicKeyCredentialOptions
             .toPublicKeyCredentialEntries(
-                userId = getCredentialsRequest.userId,
+                userId = userId,
+                credentialStore = credentialStore,
+                isUserVerified = isUserVerified,
             )
             .onFailure { Timber.e(it, "Failed to get FIDO 2 credential entries.") }
 
-        if (passkeyCredentialResult.isFailure && passwordCredentialResult.isNotEmpty()) {
+        return if (passkeyCredentialResult.isFailure && passwordCredentialResult.isNotEmpty()) {
             Result.success(passwordCredentialResult)
         } else {
             passkeyCredentialResult.map { it + passwordCredentialResult }
@@ -225,6 +291,8 @@ class BitwardenCredentialManagerImpl(
 
     private suspend fun List<BeginGetPublicKeyCredentialOption>.toPublicKeyCredentialEntries(
         userId: String,
+        credentialStore: Fido2CredentialStore,
+        isUserVerified: Boolean,
     ): Result<List<CredentialEntry>> {
         if (this.isEmpty()) return emptyList<CredentialEntry>().asSuccess()
         val assertionOptions = this
@@ -256,7 +324,7 @@ class BitwardenCredentialManagerImpl(
                 vaultSdkSource
                     .silentlyDiscoverCredentials(
                         userId = userId,
-                        fido2CredentialStore = fido2CredentialStore,
+                        fido2CredentialStore = credentialStore,
                         relyingPartyId = relyingPartyId,
                         userHandle = null,
                     )
@@ -273,7 +341,9 @@ class BitwardenCredentialManagerImpl(
         return credentialEntryBuilder
             .buildPublicKeyCredentialEntries(
                 userId = userId,
-                fido2CredentialAutofillViews = discoveredCredentials,
+                // Multiwarden: labelled while more than one account is unlocked.
+                fido2CredentialAutofillViews = discoveredCredentials
+                    .withPasskeyAccountLabel(multiAccountVault?.accountLabelOrNull(userId)),
                 beginGetPublicKeyCredentialOptions = this,
                 isUserVerified = isUserVerified,
             )
@@ -414,6 +484,7 @@ class BitwardenCredentialManagerImpl(
 
     private fun List<BeginGetPasswordOption>.toPasswordCredentialEntries(
         userId: String,
+        isUserVerified: Boolean,
         cipherListViews: List<CipherListView>,
     ): List<CredentialEntry> {
         if (this.isEmpty()) return emptyList()
@@ -421,7 +492,9 @@ class BitwardenCredentialManagerImpl(
         return credentialEntryBuilder
             .buildPasswordCredentialEntries(
                 userId = userId,
-                cipherListViews = cipherListViews,
+                // Multiwarden: labelled while more than one account is unlocked.
+                cipherListViews = cipherListViews
+                    .withPasswordAccountLabel(multiAccountVault?.accountLabelOrNull(userId)),
                 beginGetPasswordCredentialOptions = this,
                 isUserVerified = isUserVerified,
             )

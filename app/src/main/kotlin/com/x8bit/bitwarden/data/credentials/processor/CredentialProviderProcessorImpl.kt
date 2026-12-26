@@ -34,6 +34,7 @@ import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.credentials.manager.BitwardenCredentialManager
 import com.x8bit.bitwarden.data.credentials.manager.CredentialManagerPendingIntentManager
 import com.x8bit.bitwarden.data.credentials.model.GetCredentialsRequest
+import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -53,6 +54,8 @@ class CredentialProviderProcessorImpl(
     private val pendingIntentManager: CredentialManagerPendingIntentManager,
     private val clock: Clock,
     dispatcherManager: DispatcherManager,
+    // Multiwarden: offers the other unlocked accounts while the active one is locked.
+    private val multiAccountVault: MultiAccountVault? = null,
 ) : CredentialProviderProcessor {
 
     private val ioScope = CoroutineScope(dispatcherManager.io)
@@ -110,6 +113,29 @@ class CredentialProviderProcessorImpl(
                     userId = userState.activeUserId,
                 ),
             )
+
+            // Multiwarden: the other unlocked accounts can still sign in.
+            if (!multiAccountVault?.otherUnlockedAccounts().isNullOrEmpty()) {
+                val otherAccountsJob = ioScope.launch {
+                    callback.onResult(
+                        BeginGetCredentialResponse(
+                            credentialEntries = bitwardenCredentialManager
+                                .getOtherAccountCredentialEntries(
+                                    getCredentialsRequest = GetCredentialsRequest(
+                                        userId = userState.activeUserId,
+                                        BeginGetCredentialRequest.asBundle(request),
+                                    ),
+                                ),
+                            authenticationActions = listOf(authenticationAction),
+                        ),
+                    )
+                }
+                cancellationSignal.setOnCancelListener {
+                    callback.onError(GetCredentialCancellationException())
+                    otherAccountsJob.cancel()
+                }
+                return
+            }
 
             callback.onResult(
                 BeginGetCredentialResponse(

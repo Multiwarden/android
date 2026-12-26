@@ -62,7 +62,9 @@ jobs:
             --tests 'com.x8bit.bitwarden.multiwarden.*' \
             --tests 'com.x8bit.bitwarden.data.autofill.*' \
             --tests 'com.x8bit.bitwarden.AutofillCallbackViewModelTest' \
+            --tests 'com.x8bit.bitwarden.CredentialProviderViewModelTest' \
             --tests 'com.x8bit.bitwarden.MainViewModelTest' \
+            --tests 'com.x8bit.bitwarden.data.credentials.*' \
             --tests 'com.x8bit.bitwarden.data.vault.manager.VaultLockManagerTest' \
             --tests 'com.x8bit.bitwarden.data.vault.repository.VaultRepositoryTest' \
             --tests 'com.x8bit.bitwarden.ui.platform.feature.rootnav.*' \

@@ -14,6 +14,7 @@ import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.CreateCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UpdateCipherResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenFido2CredentialStore
 import timber.log.Timber
 import java.nio.ByteBuffer
 import java.util.Base64
@@ -126,57 +127,6 @@ class Fido2CredentialStoreImpl(
             )
         }
 
-    /**
-     * Return a filtered list containing elements that match the given [relyingPartyId] and a
-     * credential ID contained in [credentialIds].
-     */
-    private fun List<CipherListView>.filterMatchingCredentials(
-        credentialIds: List<ByteArray>?,
-        relyingPartyId: String,
-    ): List<CipherListView> {
-        val skipCredentialIdFiltering = credentialIds.isNullOrEmpty()
-        return filter { cipherListView ->
-            val hasMatchingRpId = cipherListView.login
-                ?.fido2Credentials
-                .orEmpty()
-                .any { it.rpId == relyingPartyId }
-
-            val fido2CredentialIds = cipherListView.login
-                ?.fido2Credentials
-                .orEmpty()
-                .mapNotNull { it.credentialId.toGuidBytesOrNull() }
-
-            val hasIntersectingCredentials = credentialIds
-                .orEmpty()
-                .any { id -> fido2CredentialIds.any { it.contentEquals(id) } }
-
-            hasMatchingRpId &&
-                (skipCredentialIdFiltering || hasIntersectingCredentials)
-        }
-    }
-
-    /**
-     * Convert a stored credential ID to its raw bytes, mirroring the SDK's
-     * `string_to_guid_bytes`. Ids prefixed with "b64." are Base64 URL-safe encoded; all others
-     * are UUIDs (16 big-endian bytes). Returns null when the id is invalid.
-     */
-    private fun String.toGuidBytesOrNull(): ByteArray? {
-        return if (startsWith(B64_PREFIX)) {
-            runCatching { Base64.getUrlDecoder().decode(removePrefix(B64_PREFIX)) }
-                .getOrNull()
-        } else {
-            runCatching { UUID.fromString(this) }
-                .map {
-                    ByteBuffer
-                        .allocate(UUID_BYTE_COUNT)
-                        .putLong(it.mostSignificantBits)
-                        .putLong(it.leastSignificantBits)
-                        .array()
-                }
-                .getOrNull()
-        }
-    }
-
     private fun GetCipherResult.toCipherViewOrNull(): CipherView? {
         return when (this) {
             GetCipherResult.CipherNotFound -> {
@@ -191,5 +141,58 @@ class Fido2CredentialStoreImpl(
 
             is GetCipherResult.Success -> this.cipherView
         }
+    }
+}
+
+/**
+ * Return a filtered list containing elements that match the given [relyingPartyId] and a
+ * credential ID contained in [credentialIds].
+ *
+ * Multiwarden: outside the class, because [MultiwardenFido2CredentialStore] uses it too.
+ */
+internal fun List<CipherListView>.filterMatchingCredentials(
+    credentialIds: List<ByteArray>?,
+    relyingPartyId: String,
+): List<CipherListView> {
+    val skipCredentialIdFiltering = credentialIds.isNullOrEmpty()
+    return filter { cipherListView ->
+        val hasMatchingRpId = cipherListView.login
+            ?.fido2Credentials
+            .orEmpty()
+            .any { it.rpId == relyingPartyId }
+
+        val fido2CredentialIds = cipherListView.login
+            ?.fido2Credentials
+            .orEmpty()
+            .mapNotNull { it.credentialId.toGuidBytesOrNull() }
+
+        val hasIntersectingCredentials = credentialIds
+            .orEmpty()
+            .any { id -> fido2CredentialIds.any { it.contentEquals(id) } }
+
+        hasMatchingRpId &&
+            (skipCredentialIdFiltering || hasIntersectingCredentials)
+    }
+}
+
+/**
+ * Convert a stored credential ID to its raw bytes, mirroring the SDK's
+ * `string_to_guid_bytes`. Ids prefixed with "b64." are Base64 URL-safe encoded; all others
+ * are UUIDs (16 big-endian bytes). Returns null when the id is invalid.
+ */
+private fun String.toGuidBytesOrNull(): ByteArray? {
+    return if (startsWith(B64_PREFIX)) {
+        runCatching { Base64.getUrlDecoder().decode(removePrefix(B64_PREFIX)) }
+            .getOrNull()
+    } else {
+        runCatching { UUID.fromString(this) }
+            .map {
+                ByteBuffer
+                    .allocate(UUID_BYTE_COUNT)
+                    .putLong(it.mostSignificantBits)
+                    .putLong(it.leastSignificantBits)
+                    .array()
+            }
+            .getOrNull()
     }
 }

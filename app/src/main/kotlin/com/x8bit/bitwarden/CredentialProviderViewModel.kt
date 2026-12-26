@@ -14,6 +14,7 @@ import com.x8bit.bitwarden.data.credentials.util.getCreateCredentialRequestOrNul
 import com.x8bit.bitwarden.data.credentials.util.getFido2AssertionRequestOrNull
 import com.x8bit.bitwarden.data.credentials.util.getGetCredentialsRequestOrNull
 import com.x8bit.bitwarden.data.credentials.util.getProviderGetPasswordRequestOrNull
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.ui.platform.feature.rootnav.RootNavViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -37,6 +38,9 @@ class CredentialProviderViewModel @Inject constructor(
     private val credentialProviderRequestManager: CredentialProviderRequestManager,
     private val authRepository: AuthRepository,
     private val bitwardenCredentialManager: BitwardenCredentialManager,
+    // Multiwarden: signs in with the credential's own account.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<Unit, Unit, CredentialProviderAction>(initialState = Unit) {
 
     override fun handleAction(action: CredentialProviderAction) {
@@ -69,6 +73,9 @@ class CredentialProviderViewModel @Inject constructor(
     }
 
     private fun handleFido2Assertion(request: Fido2CredentialAssertionRequest) {
+        // Multiwarden: the passkey can be another unlocked account's.
+        multiwardenActiveAccount.prepareForCredentialOf(userId = request.userId)
+
         // Set the user's verification status when a new FIDO 2 request is received
         bitwardenCredentialManager.isUserVerified = request.isUserPreVerified
 
@@ -78,6 +85,9 @@ class CredentialProviderViewModel @Inject constructor(
     }
 
     private fun handlePasswordGet(request: ProviderGetPasswordCredentialRequest) {
+        // Multiwarden: the password can be another unlocked account's.
+        multiwardenActiveAccount.prepareForCredentialOf(userId = request.userId)
+
         // Set the user's verification status when a new GetPassword request is received
         bitwardenCredentialManager.isUserVerified = request.isUserPreVerified
 

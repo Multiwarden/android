@@ -14,6 +14,7 @@ private const val HOME_USER_ID_KEY: String = "multiwarden:homeUserId"
 /**
  * Multiwarden: the default [MultiwardenActiveAccount].
  */
+@Suppress("TooManyFunctions")
 class MultiwardenActiveAccountImpl(
     private val authRepository: AuthRepository,
     private val multiAccountVault: MultiAccountVault,
@@ -65,6 +66,18 @@ class MultiwardenActiveAccountImpl(
             session.clear()
             sharedPreferences.edit { remove(HOME_USER_ID_KEY) }
         }
+    }
+
+    override fun prepareForCredentialOf(userId: String) {
+        val activeUserId = authRepository.activeUserId ?: return
+        if (userId == activeUserId) return
+        val areBothUnlocked = authRepository
+            .userStateFlow
+            .value
+            ?.accounts
+            .orEmpty()
+            .count { it.isVaultUnlocked && (it.userId == userId || it.userId == activeUserId) } == 2
+        if (!areBothUnlocked) authRepository.switchAccount(userId = userId)
     }
 
     @Synchronized

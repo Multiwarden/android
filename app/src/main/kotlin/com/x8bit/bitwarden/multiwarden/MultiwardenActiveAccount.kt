@@ -43,6 +43,13 @@ interface MultiwardenActiveAccount {
     suspend fun <T> withOwnerOfSend(sendId: String, block: suspend () -> T): T
 
     /**
+     * Prepares for using a passkey or password of the account with the given [userId]. The screen
+     * that uses it [holds][hold] that account. That needs both accounts to be unlocked, so
+     * otherwise this switches to the account, as Bitwarden does when it creates one.
+     */
+    fun prepareForCredentialOf(userId: String)
+
+    /**
      * Returns to the user's own account when the app was closed while another account's item was
      * open. To be called when the app starts.
      */
@@ -68,6 +75,7 @@ interface MultiwardenActiveAccount {
         override suspend fun <T> withOwnerOfSend(sendId: String, block: suspend () -> T): T =
             block()
 
+        override fun prepareForCredentialOf(userId: String) = Unit
         override fun restoreHomeAccount() = Unit
         override fun newItemAccounts(isAutofillSave: Boolean): MultiwardenNewItemAccounts? = null
     }
