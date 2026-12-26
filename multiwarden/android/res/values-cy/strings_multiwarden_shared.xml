@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Cofio pa gyfrif i gadw iddo</string>
     <string name="multiwarden_remember_save_account_hint">Pan fyddwch yn cadw manylion mewngofnodi newydd, mae Multiwarden yn dewis y cyfrif a ddefnyddioch y tro diwethaf ar y wefan honno. Gallwch ddewis cyfrif arall bob amser.</string>
     <string name="multiwarden_settings_interface">Golwg</string>
-    <string name="multiwarden_folder_shortcuts">Dangos llwybrau byr ffolderi a threfnu uwchben y rhestr</string>
-    <string name="multiwarden_folder_shortcuts_hint">Eich ffolderi fel sglodion un clic, a botwm i drefnu Pob eitem yn ôl enw neu ddyddiad.</string>
     <string name="multiwarden_sort_items">Trefnu eitemau</string>
     <string name="multiwarden_sort_name">Enw</string>
     <string name="multiwarden_sort_modified">Newidiwyd yn ddiweddar</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Cuddio hysbysiadau Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Yn cuddio baneri, awgrymiadau a bathodynnau uwchraddio i Premium.</string>
     <string name="multiwarden_tidy_title">Tacluso\'r gell</string>
-    <string name="multiwarden_tidy_hint">Dod o hyd i ddyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben.</string>
-    <string name="multiwarden_tidy_intro">Dyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben.</string>
-    <string name="multiwarden_tidy_intro_accounts">Dyblygion, hen gyfrineiriau ac eitemau sydd ar fin dod i ben, ar draws pob cyfrif sydd wedi\'i ddatgloi.</string>
     <string name="multiwarden_duplicates">Dyblygion</string>
     <string name="multiwarden_no_duplicates">Heb ddod o hyd i fewngofnodion dyblyg.</string>
     <string name="multiwarden_duplicates_hint">Mewngofnodion ar gyfer yr un wefan a\'r un enw defnyddiwr. Mae Uno yn cadw\'r copi mwyaf newydd, yn ychwanegu gwefannau\'r copïau eraill ato ac yn symud y copïau eraill yn yr un cyfrif i\'r sbwriel.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Wedi uno. Symudwyd %1$s copi i\'r sbwriel.</string>
     <string name="multiwarden_changed">Newidiwyd %1$s</string>
     <string name="multiwarden_show_all">Dangos y cyfan (%1$s)</string>
-    <string name="multiwarden_expiring">Yn dod i ben</string>
-    <string name="multiwarden_expiring_hint">Ychwanegwch faes personol o\'r enw \"Expires\" gyda dyddiad, fel 2027-01-31, i gael eich atgoffa yma 30 diwrnod ymlaen llaw.</string>
-    <string name="multiwarden_expires_on">Yn dod i ben %1$s</string>
-    <string name="multiwarden_old_passwords">Hen gyfrineiriau</string>
-    <string name="multiwarden_no_old_passwords">Mae pob cyfrinair wedi newid yn ystod y 12 mis diwethaf.</string>
-    <string name="multiwarden_old_passwords_hint">Cyfrineiriau sydd heb newid ers dros 12 mis.</string>
-    <string name="multiwarden_password_since">Heb newid ers %1$s</string>
     <string name="multiwarden_settings_about">Ynghylch Multiwarden</string>
     <string name="multiwarden_settings_version">Fersiwn</string>
     <string name="multiwarden_settings_based_on">Yn seiliedig ar Bitwarden</string>

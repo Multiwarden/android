@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">לזכור באיזה חשבון לשמור</string>
     <string name="multiwarden_remember_save_account_hint">כששומרים פרטי התחברות חדשים, Multiwarden בוחר את החשבון שבו השתמשת בפעם הקודמת באתר זה. תמיד אפשר לבחור חשבון אחר.</string>
     <string name="multiwarden_settings_interface">תצוגה</string>
-    <string name="multiwarden_folder_shortcuts">הצג קיצורי דרך לתיקיות ומיון מעל הרשימה</string>
-    <string name="multiwarden_folder_shortcuts_hint">התיקיות שלך כשבבים בלחיצה אחת, וכפתור למיון כל הפריטים לפי שם או לפי תאריך.</string>
     <string name="multiwarden_sort_items">מיון פריטים</string>
     <string name="multiwarden_sort_name">שם</string>
     <string name="multiwarden_sort_modified">שונו לאחרונה</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">הסתרת הודעות Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">מסתיר באנרים, טיפים ותגים של שדרוג ל-Premium.</string>
     <string name="multiwarden_tidy_title">סידור הכספת</string>
-    <string name="multiwarden_tidy_hint">מצא כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג.</string>
-    <string name="multiwarden_tidy_intro">כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג.</string>
-    <string name="multiwarden_tidy_intro_accounts">כפילויות, סיסמאות ישנות ופריטים שתוקפם עומד לפוג, בכל החשבונות שאינם נעולים.</string>
     <string name="multiwarden_duplicates">כפילויות</string>
     <string name="multiwarden_no_duplicates">לא נמצאו כניסות כפולות.</string>
     <string name="multiwarden_duplicates_hint">כניסות לאותו אתר ולאותו שם משתמש. מיזוג שומר את העותק החדש ביותר, מוסיף לו את האתרים של העותקים האחרים ומעביר את העותקים האחרים באותו חשבון לסל המחזור.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">מוזג. %1$s עותקים הועברו לסל המחזור.</string>
     <string name="multiwarden_changed">שונה ב-%1$s</string>
     <string name="multiwarden_show_all">הצג הכול (%1$s)</string>
-    <string name="multiwarden_expiring">תוקף עומד לפוג</string>
-    <string name="multiwarden_expiring_hint">הוסף שדה מותאם אישית בשם \"Expires\" עם תאריך, למשל 2027-01-31, כדי לקבל כאן תזכורת 30 יום מראש.</string>
-    <string name="multiwarden_expires_on">תוקף עד %1$s</string>
-    <string name="multiwarden_old_passwords">סיסמאות ישנות</string>
-    <string name="multiwarden_no_old_passwords">כל הסיסמאות שונו ב-12 החודשים האחרונים.</string>
-    <string name="multiwarden_old_passwords_hint">סיסמאות שלא שונו יותר מ-12 חודשים.</string>
-    <string name="multiwarden_password_since">ללא שינוי מאז %1$s</string>
     <string name="multiwarden_settings_about">אודות Multiwarden</string>
     <string name="multiwarden_settings_version">גרסה</string>
     <string name="multiwarden_settings_based_on">מבוסס על Bitwarden</string>

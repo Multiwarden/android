@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">ចងចាំគណនីដែលត្រូវរក្សាទុក</string>
     <string name="multiwarden_remember_save_account_hint">នៅពេលអ្នករក្សាទុកការចូលថ្មី Multiwarden ជ្រើសគណនីដែលអ្នកបានប្រើលើកមុននៅគេហទំព័រនោះ។ អ្នកអាចជ្រើសគណនីផ្សេងបានជានិច្ច។</string>
     <string name="multiwarden_settings_interface">រូបរាង</string>
-    <string name="multiwarden_folder_shortcuts">បង្ហាញផ្លូវកាត់ថត និងការតម្រៀបនៅខាងលើបញ្ជី</string>
-    <string name="multiwarden_folder_shortcuts_hint">ថតរបស់អ្នកជាបន្ទះចុចតែម្តង និងប៊ូតុងសម្រាប់តម្រៀបធាតុទាំងអស់តាមឈ្មោះ ឬកាលបរិច្ឆេទ។</string>
     <string name="multiwarden_sort_items">តម្រៀបធាតុ</string>
     <string name="multiwarden_sort_name">ឈ្មោះ</string>
     <string name="multiwarden_sort_modified">បានកែថ្មីៗ</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">លាក់ការជូនដំណឹង Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">លាក់បដា គន្លឹះ និងស្លាកសម្រាប់ដំឡើងទៅ Premium។</string>
     <string name="multiwarden_tidy_title">រៀបចំឃ្លាំងឱ្យស្អាត</string>
-    <string name="multiwarden_tidy_hint">ស្វែងរកធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់។</string>
-    <string name="multiwarden_tidy_intro">ធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់។</string>
-    <string name="multiwarden_tidy_intro_accounts">ធាតុស្ទួន ពាក្យសម្ងាត់ចាស់ និងធាតុដែលជិតផុតកំណត់ នៅក្នុងគណនីដែលបានដោះសោទាំងអស់។</string>
     <string name="multiwarden_duplicates">ធាតុស្ទួន</string>
     <string name="multiwarden_no_duplicates">រកមិនឃើញការចូលស្ទួនទេ។</string>
     <string name="multiwarden_duplicates_hint">ការចូលសម្រាប់គេហទំព័រ និងឈ្មោះអ្នកប្រើដូចគ្នា។ ការបញ្ចូលគ្នារក្សាច្បាប់ចម្លងថ្មីបំផុត បន្ថែមគេហទំព័ររបស់ច្បាប់ចម្លងផ្សេងទៀតទៅវា ហើយផ្លាស់ទីច្បាប់ចម្លងផ្សេងទៀតក្នុងគណនីដូចគ្នាទៅធុងសំរាម។</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">បានបញ្ចូលគ្នា។ បានផ្លាស់ទីច្បាប់ចម្លង %1$s ទៅធុងសំរាម។</string>
     <string name="multiwarden_changed">បានផ្លាស់ប្តូរ %1$s</string>
     <string name="multiwarden_show_all">បង្ហាញទាំងអស់ (%1$s)</string>
-    <string name="multiwarden_expiring">ជិតផុតកំណត់</string>
-    <string name="multiwarden_expiring_hint">បន្ថែមវាលផ្ទាល់ខ្លួនឈ្មោះ \"Expires\" ជាមួយកាលបរិច្ឆេទ ដូចជា 2027-01-31 ដើម្បីទទួលការរំលឹកនៅទីនេះ 30 ថ្ងៃមុន។</string>
-    <string name="multiwarden_expires_on">ផុតកំណត់ %1$s</string>
-    <string name="multiwarden_old_passwords">ពាក្យសម្ងាត់ចាស់</string>
-    <string name="multiwarden_no_old_passwords">ពាក្យសម្ងាត់ទាំងអស់ត្រូវបានផ្លាស់ប្តូរក្នុងរយៈពេល 12 ខែចុងក្រោយ។</string>
-    <string name="multiwarden_old_passwords_hint">ពាក្យសម្ងាត់ដែលមិនបានផ្លាស់ប្តូរលើសពី 12 ខែ។</string>
-    <string name="multiwarden_password_since">មិនផ្លាស់ប្តូរតាំងពី %1$s</string>
     <string name="multiwarden_settings_about">អំពី Multiwarden</string>
     <string name="multiwarden_settings_version">កំណែ</string>
     <string name="multiwarden_settings_based_on">ផ្អែកលើ Bitwarden</string>

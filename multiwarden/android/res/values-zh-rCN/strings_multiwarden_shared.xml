@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">记住保存到哪个账户</string>
     <string name="multiwarden_remember_save_account_hint">保存新的登录信息时，Multiwarden 会选择你上次在该网站使用的账户。你随时可以选择其他账户。</string>
     <string name="multiwarden_settings_interface">外观</string>
-    <string name="multiwarden_folder_shortcuts">在列表上方显示文件夹快捷方式和排序</string>
-    <string name="multiwarden_folder_shortcuts_hint">将文件夹显示为一键切换的标签，并提供按名称或日期对所有项目排序的按钮。</string>
     <string name="multiwarden_sort_items">排序项目</string>
     <string name="multiwarden_sort_name">名称</string>
     <string name="multiwarden_sort_modified">最近修改</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">隐藏 Premium 提示</string>
     <string name="multiwarden_hide_premium_notices_hint">隐藏 Premium 升级横幅、提示和徽章。</string>
     <string name="multiwarden_tidy_title">整理密码库</string>
-    <string name="multiwarden_tidy_hint">查找重复项、旧密码和即将过期的项目。</string>
-    <string name="multiwarden_tidy_intro">重复项、旧密码和即将过期的项目。</string>
-    <string name="multiwarden_tidy_intro_accounts">所有已解锁账户中的重复项、旧密码和即将过期的项目。</string>
     <string name="multiwarden_duplicates">重复项</string>
     <string name="multiwarden_no_duplicates">未发现重复的登录。</string>
     <string name="multiwarden_duplicates_hint">同一网站和用户名的登录。合并会保留最新的副本，将其他副本的网站添加到其中，并将同一账户中的其他副本移至回收站。</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">已合并。%1$s 个副本已移至回收站。</string>
     <string name="multiwarden_changed">修改于 %1$s</string>
     <string name="multiwarden_show_all">显示全部 (%1$s)</string>
-    <string name="multiwarden_expiring">即将过期</string>
-    <string name="multiwarden_expiring_hint">添加名为“Expires”的自定义字段并填写日期（例如 2027-01-31），即可提前 30 天在此收到提醒。</string>
-    <string name="multiwarden_expires_on">%1$s 过期</string>
-    <string name="multiwarden_old_passwords">旧密码</string>
-    <string name="multiwarden_no_old_passwords">所有密码都在过去 12 个月内更改过。</string>
-    <string name="multiwarden_old_passwords_hint">超过 12 个月未更改的密码。</string>
-    <string name="multiwarden_password_since">自 %1$s 起未更改</string>
     <string name="multiwarden_settings_about">关于 Multiwarden</string>
     <string name="multiwarden_settings_version">版本</string>
     <string name="multiwarden_settings_based_on">基于 Bitwarden</string>

@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">কোন অ্যাকাউন্টে সংরক্ষণ করবেন তা মনে রাখুন</string>
     <string name="multiwarden_remember_save_account_hint">নতুন লগইন সংরক্ষণ করার সময় Multiwarden সেই অ্যাকাউন্টটি বেছে নেয় যা আপনি ওই সাইটে গতবার ব্যবহার করেছিলেন। আপনি সবসময় অন্য অ্যাকাউন্ট বেছে নিতে পারেন।</string>
     <string name="multiwarden_settings_interface">চেহারা</string>
-    <string name="multiwarden_folder_shortcuts">তালিকার উপরে ফোল্ডার শর্টকাট ও সাজানো দেখান</string>
-    <string name="multiwarden_folder_shortcuts_hint">আপনার ফোল্ডারগুলো এক ক্লিকের চিপ হিসেবে, এবং সব আইটেম নাম বা তারিখ অনুযায়ী সাজানোর একটি বোতাম।</string>
     <string name="multiwarden_sort_items">আইটেম সাজান</string>
     <string name="multiwarden_sort_name">নাম</string>
     <string name="multiwarden_sort_modified">সম্প্রতি পরিবর্তিত</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium বিজ্ঞপ্তি লুকান</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium-এ আপগ্রেডের ব্যানার, পরামর্শ ও ব্যাজ লুকায়।</string>
     <string name="multiwarden_tidy_title">ভল্ট গুছিয়ে নিন</string>
-    <string name="multiwarden_tidy_hint">ডুপ্লিকেট, পুরোনো পাসওয়ার্ড এবং শীঘ্রই মেয়াদ শেষ হতে চলা আইটেম খুঁজুন।</string>
-    <string name="multiwarden_tidy_intro">ডুপ্লিকেট, পুরোনো পাসওয়ার্ড এবং শীঘ্রই মেয়াদ শেষ হতে চলা আইটেম।</string>
-    <string name="multiwarden_tidy_intro_accounts">সব আনলক করা অ্যাকাউন্টে ডুপ্লিকেট, পুরোনো পাসওয়ার্ড এবং শীঘ্রই মেয়াদ শেষ হতে চলা আইটেম।</string>
     <string name="multiwarden_duplicates">ডুপ্লিকেট</string>
     <string name="multiwarden_no_duplicates">কোনো ডুপ্লিকেট লগইন পাওয়া যায়নি।</string>
     <string name="multiwarden_duplicates_hint">একই ওয়েবসাইট ও ব্যবহারকারীর নামের লগইন। একত্র করলে সবচেয়ে নতুন কপি রাখা হয়, অন্য কপিগুলোর ওয়েবসাইট তাতে যোগ হয় এবং একই অ্যাকাউন্টের অন্য কপিগুলো ট্র্যাশে যায়।</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">একত্র করা হয়েছে। %1$sটি কপি ট্র্যাশে সরানো হয়েছে।</string>
     <string name="multiwarden_changed">%1$s তারিখে পরিবর্তিত</string>
     <string name="multiwarden_show_all">সব দেখান (%1$s)</string>
-    <string name="multiwarden_expiring">মেয়াদ শেষ হচ্ছে</string>
-    <string name="multiwarden_expiring_hint">\"Expires\" নামে একটি কাস্টম ফিল্ড তারিখসহ যোগ করুন, যেমন 2027-01-31, যাতে ৩০ দিন আগে এখানে মনে করিয়ে দেওয়া হয়।</string>
-    <string name="multiwarden_expires_on">%1$s তারিখে মেয়াদ শেষ</string>
-    <string name="multiwarden_old_passwords">পুরোনো পাসওয়ার্ড</string>
-    <string name="multiwarden_no_old_passwords">গত ১২ মাসে প্রতিটি পাসওয়ার্ড পরিবর্তন করা হয়েছে।</string>
-    <string name="multiwarden_old_passwords_hint">যেসব পাসওয়ার্ড ১২ মাসের বেশি সময় পরিবর্তন হয়নি।</string>
-    <string name="multiwarden_password_since">%1$s থেকে অপরিবর্তিত</string>
     <string name="multiwarden_settings_about">Multiwarden সম্পর্কে</string>
     <string name="multiwarden_settings_version">সংস্করণ</string>
     <string name="multiwarden_settings_based_on">Bitwarden ভিত্তিক</string>

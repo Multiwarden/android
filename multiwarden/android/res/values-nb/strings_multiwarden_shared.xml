@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Husk hvilken konto det lagres i</string>
     <string name="multiwarden_remember_save_account_hint">Når du lagrer en ny pålogging, velger Multiwarden kontoen du brukte sist på det nettstedet. Du kan alltid velge en annen.</string>
     <string name="multiwarden_settings_interface">Utseende</string>
-    <string name="multiwarden_folder_shortcuts">Vis mappesnarveier og sortering over listen</string>
-    <string name="multiwarden_folder_shortcuts_hint">Mappene dine som brikker med ett klikk, og en knapp for å sortere Alle elementer etter navn eller dato.</string>
     <string name="multiwarden_sort_items">Sorter elementer</string>
     <string name="multiwarden_sort_name">Navn</string>
     <string name="multiwarden_sort_modified">Nylig endret</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Skjul Premium-meldinger</string>
     <string name="multiwarden_hide_premium_notices_hint">Skjuler bannere, tips og merker om oppgradering til Premium.</string>
     <string name="multiwarden_tidy_title">Rydd opp i hvelvet</string>
-    <string name="multiwarden_tidy_hint">Finn duplikater, gamle passord og elementer som snart utløper.</string>
-    <string name="multiwarden_tidy_intro">Duplikater, gamle passord og elementer som snart utløper.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplikater, gamle passord og elementer som snart utløper, i alle opplåste kontoer.</string>
     <string name="multiwarden_duplicates">Duplikater</string>
     <string name="multiwarden_no_duplicates">Fant ingen dupliserte pålogginger.</string>
     <string name="multiwarden_duplicates_hint">Pålogginger for samme nettsted og brukernavn. Slå sammen beholder den nyeste kopien, legger til nettstedene fra de andre kopiene og flytter de andre kopiene i samme konto til papirkurven.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Slått sammen. %1$s kopier flyttet til papirkurven.</string>
     <string name="multiwarden_changed">Endret %1$s</string>
     <string name="multiwarden_show_all">Vis alle (%1$s)</string>
-    <string name="multiwarden_expiring">Utløper snart</string>
-    <string name="multiwarden_expiring_hint">Legg til et egendefinert felt kalt «Expires» med en dato, for eksempel 2027-01-31, for å få en påminnelse her 30 dager før.</string>
-    <string name="multiwarden_expires_on">Utløper %1$s</string>
-    <string name="multiwarden_old_passwords">Gamle passord</string>
-    <string name="multiwarden_no_old_passwords">Alle passord er endret i løpet av de siste 12 månedene.</string>
-    <string name="multiwarden_old_passwords_hint">Passord som ikke er endret på mer enn 12 måneder.</string>
-    <string name="multiwarden_password_since">Uendret siden %1$s</string>
     <string name="multiwarden_settings_about">Om Multiwarden</string>
     <string name="multiwarden_settings_version">Versjon</string>
     <string name="multiwarden_settings_based_on">Basert på Bitwarden</string>

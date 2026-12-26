@@ -177,15 +177,11 @@
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModel.kt": {
     "markers": 25,
-    "references": 94
-  },
-  "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultContent.kt": {
-    "markers": 1,
-    "references": 17
+    "references": 93
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultScreen.kt": {
     "markers": 4,
-    "references": 29
+    "references": 30
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt": {
     "markers": 14,

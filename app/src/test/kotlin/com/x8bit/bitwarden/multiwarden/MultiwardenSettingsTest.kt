@@ -33,16 +33,10 @@ class MultiwardenSettingsTest {
     fun `the list options should be remembered`() {
         val settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
         assertEquals(
-            MultiwardenListOptions(
-                itemSort = MultiwardenItemSort.NAME,
-                areShortcutsShown = true,
-            ),
+            MultiwardenListOptions(itemSort = MultiwardenItemSort.NAME),
             settings.listOptionsFlow.value,
         )
-        val listOptions = MultiwardenListOptions(
-            itemSort = MultiwardenItemSort.CREATED,
-            areShortcutsShown = false,
-        )
+        val listOptions = MultiwardenListOptions(itemSort = MultiwardenItemSort.CREATED)
 
         settings.setListOptions(listOptions = listOptions)
 

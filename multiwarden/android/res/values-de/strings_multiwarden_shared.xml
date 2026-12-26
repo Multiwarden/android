@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Merken, in welchem Konto gespeichert wird</string>
     <string name="multiwarden_remember_save_account_hint">Wenn du ein neues Login speicherst, wählt Multiwarden das Konto, das du zuletzt auf dieser Website verwendet hast. Du kannst jederzeit ein anderes wählen.</string>
     <string name="multiwarden_settings_interface">Darstellung</string>
-    <string name="multiwarden_folder_shortcuts">Ordnerkürzel und Sortierung über der Liste anzeigen</string>
-    <string name="multiwarden_folder_shortcuts_hint">Deine Ordner als Chips mit einem Klick und eine Schaltfläche, um Alle Einträge nach Name oder Datum zu sortieren.</string>
     <string name="multiwarden_sort_items">Einträge sortieren</string>
     <string name="multiwarden_sort_name">Name</string>
     <string name="multiwarden_sort_modified">Zuletzt geändert</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium-Hinweise ausblenden</string>
     <string name="multiwarden_hide_premium_notices_hint">Blendet Premium-Upgrade-Banner, -Hinweise und -Abzeichen aus.</string>
     <string name="multiwarden_tidy_title">Tresor aufräumen</string>
-    <string name="multiwarden_tidy_hint">Duplikate, alte Passwörter und bald ablaufende Einträge finden.</string>
-    <string name="multiwarden_tidy_intro">Duplikate, alte Passwörter und bald ablaufende Einträge.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplikate, alte Passwörter und bald ablaufende Einträge in allen entsperrten Konten.</string>
     <string name="multiwarden_duplicates">Duplikate</string>
     <string name="multiwarden_no_duplicates">Keine doppelten Zugangsdaten gefunden.</string>
     <string name="multiwarden_duplicates_hint">Zugangsdaten für dieselbe Website und denselben Benutzernamen. Zusammenführen behält die neueste Kopie, fügt ihr die Websites der anderen Kopien hinzu und verschiebt die anderen Kopien im selben Konto in den Papierkorb.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Zusammengeführt. %1$s Kopien in den Papierkorb verschoben.</string>
     <string name="multiwarden_changed">Geändert am %1$s</string>
     <string name="multiwarden_show_all">Alle anzeigen (%1$s)</string>
-    <string name="multiwarden_expiring">Läuft bald ab</string>
-    <string name="multiwarden_expiring_hint">Füge ein benutzerdefiniertes Feld namens „Expires\" mit einem Datum wie 2027-01-31 hinzu, um hier 30 Tage vorher erinnert zu werden.</string>
-    <string name="multiwarden_expires_on">Läuft ab am %1$s</string>
-    <string name="multiwarden_old_passwords">Alte Passwörter</string>
-    <string name="multiwarden_no_old_passwords">Jedes Passwort wurde in den letzten 12 Monaten geändert.</string>
-    <string name="multiwarden_old_passwords_hint">Passwörter, die seit mehr als 12 Monaten nicht geändert wurden.</string>
-    <string name="multiwarden_password_since">Unverändert seit %1$s</string>
     <string name="multiwarden_settings_about">Über Multiwarden</string>
     <string name="multiwarden_settings_version">Version</string>
     <string name="multiwarden_settings_based_on">Basiert auf Bitwarden</string>

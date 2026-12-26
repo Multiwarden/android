@@ -17,7 +17,7 @@ class MultiwardenSettingsViewModelTest : BaseViewModelTest() {
     private val mutableHidePremiumNoticesFlow = MutableStateFlow(false)
     private val mutableRememberSaveAccountFlow = MutableStateFlow(true)
     private val mutableListOptionsFlow =
-        MutableStateFlow(MultiwardenListOptions(areShortcutsShown = true))
+        MutableStateFlow(MultiwardenListOptions())
     private val settings = object : MultiwardenSettings {
         override val hidePremiumNoticesFlow: StateFlow<Boolean> = mutableHidePremiumNoticesFlow
         override fun setHidePremiumNotices(isHidden: Boolean) {
@@ -65,17 +65,6 @@ class MultiwardenSettingsViewModelTest : BaseViewModelTest() {
 
         assertFalse(mutableRememberSaveAccountFlow.value)
         assertFalse(viewModel.stateFlow.value.isRememberSaveAccountEnabled)
-    }
-
-    @Test
-    fun `FolderShortcutsToggle should update the setting and the state`() {
-        val viewModel = createViewModel()
-        assertTrue(viewModel.stateFlow.value.areFolderShortcutsEnabled)
-
-        viewModel.trySendAction(MultiwardenSettingsAction.FolderShortcutsToggle(false))
-
-        assertFalse(mutableListOptionsFlow.value.areShortcutsShown)
-        assertFalse(viewModel.stateFlow.value.areFolderShortcutsEnabled)
     }
 
     @Test

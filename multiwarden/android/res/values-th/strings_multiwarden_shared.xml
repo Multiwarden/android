@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">จำบัญชีที่จะใช้บันทึก</string>
     <string name="multiwarden_remember_save_account_hint">เมื่อคุณบันทึกข้อมูลเข้าสู่ระบบใหม่ Multiwarden จะเลือกบัญชีที่คุณใช้ครั้งก่อนในเว็บไซต์นั้น คุณเลือกบัญชีอื่นได้เสมอ</string>
     <string name="multiwarden_settings_interface">การแสดงผล</string>
-    <string name="multiwarden_folder_shortcuts">แสดงทางลัดโฟลเดอร์และการเรียงลำดับเหนือรายการ</string>
-    <string name="multiwarden_folder_shortcuts_hint">แสดงโฟลเดอร์ของคุณเป็นชิปแบบคลิกเดียว และปุ่มสำหรับเรียงรายการทั้งหมดตามชื่อหรือวันที่</string>
     <string name="multiwarden_sort_items">เรียงรายการ</string>
     <string name="multiwarden_sort_name">ชื่อ</string>
     <string name="multiwarden_sort_modified">แก้ไขล่าสุด</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">ซ่อนการแจ้งเตือน Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">ซ่อนแบนเนอร์ คำแนะนำ และป้ายสำหรับอัปเกรดเป็น Premium</string>
     <string name="multiwarden_tidy_title">จัดระเบียบตู้นิรภัย</string>
-    <string name="multiwarden_tidy_hint">ค้นหารายการซ้ำ รหัสผ่านเก่า และรายการที่ใกล้หมดอายุ</string>
-    <string name="multiwarden_tidy_intro">รายการซ้ำ รหัสผ่านเก่า และรายการที่ใกล้หมดอายุ</string>
-    <string name="multiwarden_tidy_intro_accounts">รายการซ้ำ รหัสผ่านเก่า และรายการที่ใกล้หมดอายุ ในทุกบัญชีที่ปลดล็อกอยู่</string>
     <string name="multiwarden_duplicates">รายการซ้ำ</string>
     <string name="multiwarden_no_duplicates">ไม่พบการเข้าสู่ระบบที่ซ้ำกัน</string>
     <string name="multiwarden_duplicates_hint">การเข้าสู่ระบบสำหรับเว็บไซต์และชื่อผู้ใช้เดียวกัน การรวมจะเก็บสำเนาล่าสุดไว้ เพิ่มเว็บไซต์ของสำเนาอื่นเข้าไป และย้ายสำเนาอื่นในบัญชีเดียวกันไปที่ถังขยะ</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">รวมแล้ว ย้ายสำเนา %1$s รายการไปที่ถังขยะ</string>
     <string name="multiwarden_changed">แก้ไขเมื่อ %1$s</string>
     <string name="multiwarden_show_all">แสดงทั้งหมด (%1$s)</string>
-    <string name="multiwarden_expiring">ใกล้หมดอายุ</string>
-    <string name="multiwarden_expiring_hint">เพิ่มฟิลด์กำหนดเองชื่อ \"Expires\" พร้อมวันที่ เช่น 2027-01-31 เพื่อรับการเตือนที่นี่ล่วงหน้า 30 วัน</string>
-    <string name="multiwarden_expires_on">หมดอายุ %1$s</string>
-    <string name="multiwarden_old_passwords">รหัสผ่านเก่า</string>
-    <string name="multiwarden_no_old_passwords">รหัสผ่านทุกรายการเปลี่ยนแล้วภายใน 12 เดือนที่ผ่านมา</string>
-    <string name="multiwarden_old_passwords_hint">รหัสผ่านที่ไม่ได้เปลี่ยนมานานกว่า 12 เดือน</string>
-    <string name="multiwarden_password_since">ไม่เปลี่ยนตั้งแต่ %1$s</string>
     <string name="multiwarden_settings_about">เกี่ยวกับ Multiwarden</string>
     <string name="multiwarden_settings_version">เวอร์ชัน</string>
     <string name="multiwarden_settings_based_on">อิงจาก Bitwarden</string>

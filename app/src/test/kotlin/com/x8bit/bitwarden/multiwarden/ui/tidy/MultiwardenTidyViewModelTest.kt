@@ -34,7 +34,6 @@ class MultiwardenTidyViewModelTest : BaseViewModelTest() {
         coEvery { merge(plans = any()) } returns 1
     }
     private val multiAccountVault: MultiAccountVault = mockk {
-        every { otherUnlockedAccounts() } returns emptyList()
         every { accountLabelOrNull(userId = any()) } returns null
     }
     private val activeAccount: MultiwardenActiveAccount = mockk(relaxed = true)
@@ -47,15 +46,12 @@ class MultiwardenTidyViewModelTest : BaseViewModelTest() {
     )
 
     @Test
-    fun `the lists should be filled when the items are read`() {
+    fun `the duplicates should be listed when the items are read`() {
         val state = createViewModel().stateFlow.value
 
         assertFalse(state.isLoading)
         assertEquals(listOf(listOf("a", "b")), state.duplicates.map { it.items.map { it.id } })
         assertTrue(state.duplicates.single().isMergeable)
-        // The mock passwords are from 2023.
-        assertEquals(listOf("a", "b"), state.oldPasswords.map { it.id })
-        assertTrue(state.expiring.isEmpty())
     }
 
     @Test
@@ -86,7 +82,7 @@ class MultiwardenTidyViewModelTest : BaseViewModelTest() {
     @Test
     fun `an item should open in its own account until the screen is back`() = runTest {
         val viewModel = createViewModel()
-        val item = viewModel.stateFlow.value.oldPasswords.first()
+        val item = viewModel.stateFlow.value.duplicates.single().items.first()
 
         viewModel.eventFlow.test {
             viewModel.trySendAction(MultiwardenTidyAction.ItemClick(item = item))

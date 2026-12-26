@@ -32,7 +32,7 @@ interface MultiwardenSettings {
     fun setRememberSaveAccount(isRemembered: Boolean)
 
     /**
-     * What the vault screens add to Bitwarden's lists. The shortcuts are shown by default.
+     * What the vault screens add to Bitwarden's lists.
      */
     val listOptionsFlow: StateFlow<MultiwardenListOptions>
 
@@ -78,7 +78,6 @@ class MultiwardenSettingsImpl(
                 .getString(KEY_ITEM_SORT, null)
                 .let { name -> MultiwardenItemSort.entries.firstOrNull { it.name == name } }
                 ?: MultiwardenItemSort.NAME,
-            areShortcutsShown = sharedPreferences.getBoolean(KEY_FOLDER_SHORTCUTS, true),
         ),
     )
 
@@ -86,10 +85,7 @@ class MultiwardenSettingsImpl(
         mutableListOptionsFlow.asStateFlow()
 
     override fun setListOptions(listOptions: MultiwardenListOptions) {
-        sharedPreferences.edit {
-            putString(KEY_ITEM_SORT, listOptions.itemSort.name)
-            putBoolean(KEY_FOLDER_SHORTCUTS, listOptions.areShortcutsShown)
-        }
+        sharedPreferences.edit { putString(KEY_ITEM_SORT, listOptions.itemSort.name) }
         mutableListOptionsFlow.value = listOptions
     }
 
@@ -97,6 +93,5 @@ class MultiwardenSettingsImpl(
         const val KEY_HIDE_PREMIUM_NOTICES = "multiwarden_hide_premium_notices"
         const val KEY_REMEMBER_SAVE_ACCOUNT = "multiwarden_remember_save_account"
         const val KEY_ITEM_SORT = "multiwarden_item_sort"
-        const val KEY_FOLDER_SHORTCUTS = "multiwarden_folder_shortcuts"
     }
 }

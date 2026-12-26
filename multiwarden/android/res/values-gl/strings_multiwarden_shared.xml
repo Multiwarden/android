@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Lembrar en que conta gardar</string>
     <string name="multiwarden_remember_save_account_hint">Cando gardas un novo inicio de sesión, Multiwarden escolle a conta que usaches a última vez nese sitio. Sempre podes escoller outra.</string>
     <string name="multiwarden_settings_interface">Aparencia</string>
-    <string name="multiwarden_folder_shortcuts">Amosar atallos de cartafoles e ordenación enriba da lista</string>
-    <string name="multiwarden_folder_shortcuts_hint">Os teus cartafoles como chips dun clic e un botón para ordenar Todos os elementos por nome ou por data.</string>
     <string name="multiwarden_sort_items">Ordenar elementos</string>
     <string name="multiwarden_sort_name">Nome</string>
     <string name="multiwarden_sort_modified">Modificados recentemente</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Ocultar avisos Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Oculta os banners, consellos e insignias para pasar a Premium.</string>
     <string name="multiwarden_tidy_title">Ordenar a caixa forte</string>
-    <string name="multiwarden_tidy_hint">Atopa duplicados, contrasinais antigos e elementos a piques de caducar.</string>
-    <string name="multiwarden_tidy_intro">Duplicados, contrasinais antigos e elementos a piques de caducar.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplicados, contrasinais antigos e elementos a piques de caducar, en todas as contas desbloqueadas.</string>
     <string name="multiwarden_duplicates">Duplicados</string>
     <string name="multiwarden_no_duplicates">Non se atoparon inicios de sesión duplicados.</string>
     <string name="multiwarden_duplicates_hint">Inicios de sesión para o mesmo sitio web e nome de usuario. Combinar conserva a copia máis recente, engádelle os sitios web das outras copias e move as outras copias da mesma conta ao lixo.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Combinado. %1$s copias movidas ao lixo.</string>
     <string name="multiwarden_changed">Modificado o %1$s</string>
     <string name="multiwarden_show_all">Amosar todo (%1$s)</string>
-    <string name="multiwarden_expiring">A piques de caducar</string>
-    <string name="multiwarden_expiring_hint">Engade un campo personalizado chamado «Expires» cunha data, como 2027-01-31, para recibir un aviso aquí 30 días antes.</string>
-    <string name="multiwarden_expires_on">Caduca o %1$s</string>
-    <string name="multiwarden_old_passwords">Contrasinais antigos</string>
-    <string name="multiwarden_no_old_passwords">Todos os contrasinais cambiaron nos últimos 12 meses.</string>
-    <string name="multiwarden_old_passwords_hint">Contrasinais que non cambiaron en máis de 12 meses.</string>
-    <string name="multiwarden_password_since">Sen cambios desde o %1$s</string>
     <string name="multiwarden_settings_about">Acerca de Multiwarden</string>
     <string name="multiwarden_settings_version">Versión</string>
     <string name="multiwarden_settings_based_on">Baseado en Bitwarden</string>

@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Ingat akun tempat menyimpan</string>
     <string name="multiwarden_remember_save_account_hint">Saat Anda menyimpan login baru, Multiwarden memilih akun yang terakhir Anda gunakan di situs tersebut. Anda selalu bisa memilih akun lain.</string>
     <string name="multiwarden_settings_interface">Tampilan</string>
-    <string name="multiwarden_folder_shortcuts">Tampilkan pintasan folder dan pengurutan di atas daftar</string>
-    <string name="multiwarden_folder_shortcuts_hint">Folder Anda sebagai chip sekali klik, dan tombol untuk mengurutkan Semua item berdasarkan nama atau tanggal.</string>
     <string name="multiwarden_sort_items">Urutkan item</string>
     <string name="multiwarden_sort_name">Nama</string>
     <string name="multiwarden_sort_modified">Baru diubah</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Sembunyikan pemberitahuan Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Menyembunyikan banner, tips, dan lencana peningkatan ke Premium.</string>
     <string name="multiwarden_tidy_title">Rapikan brankas</string>
-    <string name="multiwarden_tidy_hint">Temukan duplikat, kata sandi lama, dan item yang akan kedaluwarsa.</string>
-    <string name="multiwarden_tidy_intro">Duplikat, kata sandi lama, dan item yang akan kedaluwarsa.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplikat, kata sandi lama, dan item yang akan kedaluwarsa, di semua akun yang tidak terkunci.</string>
     <string name="multiwarden_duplicates">Duplikat</string>
     <string name="multiwarden_no_duplicates">Tidak ditemukan login duplikat.</string>
     <string name="multiwarden_duplicates_hint">Login untuk situs web dan nama pengguna yang sama. Gabungkan menyimpan salinan terbaru, menambahkan situs web dari salinan lain ke dalamnya, dan memindahkan salinan lain di akun yang sama ke tempat sampah.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Digabungkan. %1$s salinan dipindahkan ke tempat sampah.</string>
     <string name="multiwarden_changed">Diubah %1$s</string>
     <string name="multiwarden_show_all">Tampilkan semua (%1$s)</string>
-    <string name="multiwarden_expiring">Akan kedaluwarsa</string>
-    <string name="multiwarden_expiring_hint">Tambahkan bidang khusus bernama \"Expires\" dengan tanggal, seperti 2027-01-31, untuk diingatkan di sini 30 hari sebelumnya.</string>
-    <string name="multiwarden_expires_on">Kedaluwarsa %1$s</string>
-    <string name="multiwarden_old_passwords">Kata sandi lama</string>
-    <string name="multiwarden_no_old_passwords">Semua kata sandi telah diubah dalam 12 bulan terakhir.</string>
-    <string name="multiwarden_old_passwords_hint">Kata sandi yang belum diubah selama lebih dari 12 bulan.</string>
-    <string name="multiwarden_password_since">Tidak berubah sejak %1$s</string>
     <string name="multiwarden_settings_about">Tentang Multiwarden</string>
     <string name="multiwarden_settings_version">Versi</string>
     <string name="multiwarden_settings_based_on">Berbasis Bitwarden</string>

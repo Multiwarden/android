@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">မည်သည့်အကောင့်တွင် သိမ်းမည်ကို မှတ်ထားရန်</string>
     <string name="multiwarden_remember_save_account_hint">လော့ဂ်အင်အသစ်ကို သိမ်းသည့်အခါ Multiwarden သည် ထိုဆိုက်တွင် ယခင်က သုံးခဲ့သော အကောင့်ကို ရွေးပေးသည်။ အခြားအကောင့်ကို အချိန်မရွေး ရွေးနိုင်သည်။</string>
     <string name="multiwarden_settings_interface">အသွင်အပြင်</string>
-    <string name="multiwarden_folder_shortcuts">စာရင်းအပေါ်တွင် ဖိုင်တွဲ ဖြတ်လမ်းများနှင့် စီစဉ်မှုကို ပြရန်</string>
-    <string name="multiwarden_folder_shortcuts_hint">သင့်ဖိုင်တွဲများကို တစ်ချက်နှိပ် ချစ်ပ်များအဖြစ်၊ ပစ္စည်းအားလုံးကို အမည် သို့မဟုတ် ရက်စွဲဖြင့် စီရန် ခလုတ်တစ်ခု။</string>
     <string name="multiwarden_sort_items">ပစ္စည်းများကို စီရန်</string>
     <string name="multiwarden_sort_name">အမည်</string>
     <string name="multiwarden_sort_modified">မကြာသေးမီက ပြင်ဆင်ထားသည်</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium အသိပေးချက်များကို ဝှက်ရန်</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium အဆင့်မြှင့်ရန် ဘန်နာ၊ အကြံပြုချက်နှင့် တံဆိပ်များကို ဝှက်သည်။</string>
     <string name="multiwarden_tidy_title">မှတ်တမ်းတိုက်ကို သပ်ရပ်အောင်လုပ်ရန်</string>
-    <string name="multiwarden_tidy_hint">ထပ်နေသည်များ၊ စကားဝှက်ဟောင်းများနှင့် မကြာမီ သက်တမ်းကုန်မည့် ပစ္စည်းများကို ရှာပါ။</string>
-    <string name="multiwarden_tidy_intro">ထပ်နေသည်များ၊ စကားဝှက်ဟောင်းများနှင့် မကြာမီ သက်တမ်းကုန်မည့် ပစ္စည်းများ။</string>
-    <string name="multiwarden_tidy_intro_accounts">လော့ခ်ဖွင့်ထားသော အကောင့်အားလုံးရှိ ထပ်နေသည်များ၊ စကားဝှက်ဟောင်းများနှင့် မကြာမီ သက်တမ်းကုန်မည့် ပစ္စည်းများ။</string>
     <string name="multiwarden_duplicates">ထပ်နေသည်များ</string>
     <string name="multiwarden_no_duplicates">ထပ်နေသော ဝင်ရောက်မှု မတွေ့ပါ။</string>
     <string name="multiwarden_duplicates_hint">ဝဘ်ဆိုက်နှင့် အသုံးပြုသူအမည် တူညီသော ဝင်ရောက်မှုများ။ ပေါင်းခြင်းသည် အသစ်ဆုံးမိတ္တူကို ထားပြီး အခြားမိတ္တူများ၏ ဝဘ်ဆိုက်များကို ထည့်ကာ တူညီသောအကောင့်ရှိ အခြားမိတ္တူများကို အမှိုက်ပုံးသို့ ရွှေ့သည်။</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">ပေါင်းပြီးပါပြီ။ မိတ္တူ %1$s ခုကို အမှိုက်ပုံးသို့ ရွှေ့ပြီးပါပြီ။</string>
     <string name="multiwarden_changed">%1$s တွင် ပြောင်းထားသည်</string>
     <string name="multiwarden_show_all">အားလုံးပြရန် (%1$s)</string>
-    <string name="multiwarden_expiring">သက်တမ်းကုန်တော့မည်</string>
-    <string name="multiwarden_expiring_hint">ရက် 30 ကြိုတင်၍ ဤနေရာတွင် သတိပေးရန် \"Expires\" အမည်ရှိ စိတ်ကြိုက်အကွက်ကို 2027-01-31 ကဲ့သို့ ရက်စွဲဖြင့် ထည့်ပါ။</string>
-    <string name="multiwarden_expires_on">%1$s တွင် သက်တမ်းကုန်မည်</string>
-    <string name="multiwarden_old_passwords">စကားဝှက်ဟောင်းများ</string>
-    <string name="multiwarden_no_old_passwords">စကားဝှက်တိုင်းကို လွန်ခဲ့သော 12 လအတွင်း ပြောင်းထားပြီးဖြစ်သည်။</string>
-    <string name="multiwarden_old_passwords_hint">12 လကျော် မပြောင်းရသေးသော စကားဝှက်များ။</string>
-    <string name="multiwarden_password_since">%1$s မှစ၍ မပြောင်းလဲပါ</string>
     <string name="multiwarden_settings_about">Multiwarden အကြောင်း</string>
     <string name="multiwarden_settings_version">ဗားရှင်း</string>
     <string name="multiwarden_settings_based_on">Bitwarden အပေါ်အခြေခံသည်</string>

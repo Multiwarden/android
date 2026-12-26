@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Ghi nhớ tài khoản để lưu</string>
     <string name="multiwarden_remember_save_account_hint">Khi bạn lưu một thông tin đăng nhập mới, Multiwarden sẽ chọn tài khoản bạn đã dùng lần trước trên trang web đó. Bạn luôn có thể chọn tài khoản khác.</string>
     <string name="multiwarden_settings_interface">Giao diện</string>
-    <string name="multiwarden_folder_shortcuts">Hiện lối tắt thư mục và sắp xếp phía trên danh sách</string>
-    <string name="multiwarden_folder_shortcuts_hint">Các thư mục của bạn dưới dạng nút một lần nhấp, cùng một nút để sắp xếp Tất cả mục theo tên hoặc theo ngày.</string>
     <string name="multiwarden_sort_items">Sắp xếp mục</string>
     <string name="multiwarden_sort_name">Tên</string>
     <string name="multiwarden_sort_modified">Sửa đổi gần đây</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Ẩn thông báo Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Ẩn các biểu ngữ, gợi ý và huy hiệu nâng cấp Premium.</string>
     <string name="multiwarden_tidy_title">Dọn dẹp kho</string>
-    <string name="multiwarden_tidy_hint">Tìm mục trùng lặp, mật khẩu cũ và mục sắp hết hạn.</string>
-    <string name="multiwarden_tidy_intro">Mục trùng lặp, mật khẩu cũ và mục sắp hết hạn.</string>
-    <string name="multiwarden_tidy_intro_accounts">Mục trùng lặp, mật khẩu cũ và mục sắp hết hạn, trên tất cả tài khoản đã mở khóa.</string>
     <string name="multiwarden_duplicates">Trùng lặp</string>
     <string name="multiwarden_no_duplicates">Không tìm thấy đăng nhập trùng lặp.</string>
     <string name="multiwarden_duplicates_hint">Các đăng nhập cho cùng một trang web và tên người dùng. Hợp nhất giữ lại bản mới nhất, thêm các trang web của những bản khác vào đó và chuyển các bản khác trong cùng tài khoản vào thùng rác.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Đã hợp nhất. Đã chuyển %1$s bản vào thùng rác.</string>
     <string name="multiwarden_changed">Đã thay đổi %1$s</string>
     <string name="multiwarden_show_all">Hiện tất cả (%1$s)</string>
-    <string name="multiwarden_expiring">Sắp hết hạn</string>
-    <string name="multiwarden_expiring_hint">Thêm trường tùy chỉnh tên \"Expires\" với một ngày, chẳng hạn 2027-01-31, để được nhắc ở đây trước 30 ngày.</string>
-    <string name="multiwarden_expires_on">Hết hạn %1$s</string>
-    <string name="multiwarden_old_passwords">Mật khẩu cũ</string>
-    <string name="multiwarden_no_old_passwords">Mọi mật khẩu đều đã được đổi trong 12 tháng qua.</string>
-    <string name="multiwarden_old_passwords_hint">Mật khẩu chưa được đổi trong hơn 12 tháng.</string>
-    <string name="multiwarden_password_since">Không đổi từ %1$s</string>
     <string name="multiwarden_settings_about">Giới thiệu Multiwarden</string>
     <string name="multiwarden_settings_version">Phiên bản</string>
     <string name="multiwarden_settings_based_on">Dựa trên Bitwarden</string>

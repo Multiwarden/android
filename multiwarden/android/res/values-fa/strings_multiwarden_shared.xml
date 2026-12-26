@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">به خاطر سپردن حسابی که در آن ذخیره می‌کنید</string>
     <string name="multiwarden_remember_save_account_hint">وقتی یک ورود جدید ذخیره می‌کنید، Multiwarden حسابی را انتخاب می‌کند که دفعهٔ قبل در این سایت استفاده کرده‌اید. همیشه می‌توانید حساب دیگری انتخاب کنید.</string>
     <string name="multiwarden_settings_interface">نمایش</string>
-    <string name="multiwarden_folder_shortcuts">نمایش میان‌برهای پوشه و مرتب‌سازی بالای فهرست</string>
-    <string name="multiwarden_folder_shortcuts_hint">پوشه‌های شما به‌صورت تراشه‌های یک‌کلیکی، و دکمه‌ای برای مرتب‌سازی همه موارد بر اساس نام یا تاریخ.</string>
     <string name="multiwarden_sort_items">مرتب‌سازی موارد</string>
     <string name="multiwarden_sort_name">نام</string>
     <string name="multiwarden_sort_modified">اخیراً ویرایش‌شده</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">پنهان کردن اعلان‌های Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">بنرها، نکته‌ها و نشان‌های ارتقا به Premium را پنهان می‌کند.</string>
     <string name="multiwarden_tidy_title">مرتب کردن گاوصندوق</string>
-    <string name="multiwarden_tidy_hint">موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند را پیدا کنید.</string>
-    <string name="multiwarden_tidy_intro">موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند.</string>
-    <string name="multiwarden_tidy_intro_accounts">موارد تکراری، گذرواژه‌های قدیمی و مواردی که به‌زودی منقضی می‌شوند، در همه حساب‌های باز.</string>
     <string name="multiwarden_duplicates">موارد تکراری</string>
     <string name="multiwarden_no_duplicates">ورود تکراری پیدا نشد.</string>
     <string name="multiwarden_duplicates_hint">ورودهایی برای یک وب‌سایت و نام کاربری یکسان. ادغام جدیدترین نسخه را نگه می‌دارد، وب‌سایت‌های نسخه‌های دیگر را به آن می‌افزاید و نسخه‌های دیگر در همان حساب را به سطل زباله منتقل می‌کند.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">ادغام شد. %1$s نسخه به سطل زباله منتقل شد.</string>
     <string name="multiwarden_changed">تغییر در %1$s</string>
     <string name="multiwarden_show_all">نمایش همه (%1$s)</string>
-    <string name="multiwarden_expiring">در حال انقضا</string>
-    <string name="multiwarden_expiring_hint">یک فیلد سفارشی به نام «Expires» با تاریخی مانند 2027-01-31 بیفزایید تا ۳۰ روز پیش از آن اینجا یادآوری شود.</string>
-    <string name="multiwarden_expires_on">انقضا در %1$s</string>
-    <string name="multiwarden_old_passwords">گذرواژه‌های قدیمی</string>
-    <string name="multiwarden_no_old_passwords">همه گذرواژه‌ها در ۱۲ ماه گذشته تغییر کرده‌اند.</string>
-    <string name="multiwarden_old_passwords_hint">گذرواژه‌هایی که بیش از ۱۲ ماه تغییر نکرده‌اند.</string>
-    <string name="multiwarden_password_since">بدون تغییر از %1$s</string>
     <string name="multiwarden_settings_about">درباره Multiwarden</string>
     <string name="multiwarden_settings_version">نسخه</string>
     <string name="multiwarden_settings_based_on">بر پایه Bitwarden</string>

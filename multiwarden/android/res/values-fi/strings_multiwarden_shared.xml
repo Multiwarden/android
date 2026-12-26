@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Muista, mille tilille tallennetaan</string>
     <string name="multiwarden_remember_save_account_hint">Kun tallennat uuden kirjautumistiedon, Multiwarden valitsee tilin, jota käytit viimeksi tällä sivustolla. Voit aina valita toisen tilin.</string>
     <string name="multiwarden_settings_interface">Ulkoasu</string>
-    <string name="multiwarden_folder_shortcuts">Näytä kansioiden pikavalinnat ja lajittelu luettelon yläpuolella</string>
-    <string name="multiwarden_folder_shortcuts_hint">Kansiosi yhden napsautuksen siruina ja painike, jolla Kaikki kohteet lajitellaan nimen tai päivämäärän mukaan.</string>
     <string name="multiwarden_sort_items">Lajittele kohteet</string>
     <string name="multiwarden_sort_name">Nimi</string>
     <string name="multiwarden_sort_modified">Viimeksi muokatut</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Piilota Premium-ilmoitukset</string>
     <string name="multiwarden_hide_premium_notices_hint">Piilottaa Premium-päivityksen bannerit, vinkit ja merkit.</string>
     <string name="multiwarden_tidy_title">Siivoa holvi</string>
-    <string name="multiwarden_tidy_hint">Etsi kaksoiskappaleet, vanhat salasanat ja pian vanhenevat kohteet.</string>
-    <string name="multiwarden_tidy_intro">Kaksoiskappaleet, vanhat salasanat ja pian vanhenevat kohteet.</string>
-    <string name="multiwarden_tidy_intro_accounts">Kaksoiskappaleet, vanhat salasanat ja pian vanhenevat kohteet kaikissa avatuissa tileissä.</string>
     <string name="multiwarden_duplicates">Kaksoiskappaleet</string>
     <string name="multiwarden_no_duplicates">Kaksoiskirjautumistietoja ei löytynyt.</string>
     <string name="multiwarden_duplicates_hint">Saman sivuston ja käyttäjänimen kirjautumistiedot. Yhdistäminen säilyttää uusimman kopion, lisää siihen muiden kopioiden sivustot ja siirtää saman tilin muut kopiot roskakoriin.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Yhdistetty. %1$s kopiota siirretty roskakoriin.</string>
     <string name="multiwarden_changed">Muutettu %1$s</string>
     <string name="multiwarden_show_all">Näytä kaikki (%1$s)</string>
-    <string name="multiwarden_expiring">Vanhenemassa</string>
-    <string name="multiwarden_expiring_hint">Lisää mukautettu kenttä nimeltä \"Expires\" ja päivämäärä, kuten 2027-01-31, niin saat muistutuksen tähän 30 päivää ennen.</string>
-    <string name="multiwarden_expires_on">Vanhenee %1$s</string>
-    <string name="multiwarden_old_passwords">Vanhat salasanat</string>
-    <string name="multiwarden_no_old_passwords">Jokainen salasana on vaihdettu viimeisen 12 kuukauden aikana.</string>
-    <string name="multiwarden_old_passwords_hint">Salasanat, joita ei ole vaihdettu yli 12 kuukauteen.</string>
-    <string name="multiwarden_password_since">Muuttamaton %1$s lähtien</string>
     <string name="multiwarden_settings_about">Tietoja Multiwardenista</string>
     <string name="multiwarden_settings_version">Versio</string>
     <string name="multiwarden_settings_based_on">Perustuu Bitwardeniin</string>

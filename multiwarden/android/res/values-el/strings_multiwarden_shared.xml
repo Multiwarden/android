@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Απομνημόνευση του λογαριασμού αποθήκευσης</string>
     <string name="multiwarden_remember_save_account_hint">Όταν αποθηκεύετε μια νέα σύνδεση, το Multiwarden επιλέγει τον λογαριασμό που χρησιμοποιήσατε την προηγούμενη φορά σε αυτόν τον ιστότοπο. Μπορείτε πάντα να επιλέξετε άλλον.</string>
     <string name="multiwarden_settings_interface">Εμφάνιση</string>
-    <string name="multiwarden_folder_shortcuts">Εμφάνιση συντομεύσεων φακέλων και ταξινόμησης πάνω από τη λίστα</string>
-    <string name="multiwarden_folder_shortcuts_hint">Οι φάκελοί σας ως κουμπιά με ένα κλικ και ένα κουμπί για ταξινόμηση όλων των στοιχείων κατά όνομα ή ημερομηνία.</string>
     <string name="multiwarden_sort_items">Ταξινόμηση στοιχείων</string>
     <string name="multiwarden_sort_name">Όνομα</string>
     <string name="multiwarden_sort_modified">Τροποποιήθηκαν πρόσφατα</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Απόκρυψη ειδοποιήσεων Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Αποκρύπτει πανό, συμβουλές και σήματα αναβάθμισης σε Premium.</string>
     <string name="multiwarden_tidy_title">Τακτοποίηση θυρίδας</string>
-    <string name="multiwarden_tidy_hint">Βρείτε διπλότυπα, παλιούς κωδικούς και στοιχεία που λήγουν σύντομα.</string>
-    <string name="multiwarden_tidy_intro">Διπλότυπα, παλιοί κωδικοί και στοιχεία που λήγουν σύντομα.</string>
-    <string name="multiwarden_tidy_intro_accounts">Διπλότυπα, παλιοί κωδικοί και στοιχεία που λήγουν σύντομα, σε όλους τους ξεκλείδωτους λογαριασμούς.</string>
     <string name="multiwarden_duplicates">Διπλότυπα</string>
     <string name="multiwarden_no_duplicates">Δεν βρέθηκαν διπλότυπες συνδέσεις.</string>
     <string name="multiwarden_duplicates_hint">Συνδέσεις για τον ίδιο ιστότοπο και το ίδιο όνομα χρήστη. Η συγχώνευση κρατά το νεότερο αντίγραφο, του προσθέτει τους ιστότοπους των άλλων αντιγράφων και μεταφέρει τα άλλα αντίγραφα του ίδιου λογαριασμού στον κάδο.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Συγχωνεύτηκαν. %1$s αντίγραφα μεταφέρθηκαν στον κάδο.</string>
     <string name="multiwarden_changed">Αλλαγή %1$s</string>
     <string name="multiwarden_show_all">Εμφάνιση όλων (%1$s)</string>
-    <string name="multiwarden_expiring">Λήγουν σύντομα</string>
-    <string name="multiwarden_expiring_hint">Προσθέστε ένα προσαρμοσμένο πεδίο με όνομα «Expires» και μια ημερομηνία, π.χ. 2027-01-31, για να λάβετε υπενθύμιση εδώ 30 ημέρες πριν.</string>
-    <string name="multiwarden_expires_on">Λήγει %1$s</string>
-    <string name="multiwarden_old_passwords">Παλιοί κωδικοί</string>
-    <string name="multiwarden_no_old_passwords">Όλοι οι κωδικοί άλλαξαν τους τελευταίους 12 μήνες.</string>
-    <string name="multiwarden_old_passwords_hint">Κωδικοί που δεν έχουν αλλάξει για περισσότερους από 12 μήνες.</string>
-    <string name="multiwarden_password_since">Χωρίς αλλαγή από %1$s</string>
     <string name="multiwarden_settings_about">Σχετικά με το Multiwarden</string>
     <string name="multiwarden_settings_version">Έκδοση</string>
     <string name="multiwarden_settings_based_on">Βασισμένο στο Bitwarden</string>

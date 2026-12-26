@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Tandaan kung saang account magse-save</string>
     <string name="multiwarden_remember_save_account_hint">Kapag nag-save ka ng bagong login, pinipili ng Multiwarden ang account na ginamit mo noong huli sa site na iyon. Puwede kang pumili ng ibang account anumang oras.</string>
     <string name="multiwarden_settings_interface">Itsura</string>
-    <string name="multiwarden_folder_shortcuts">Ipakita ang mga shortcut ng folder at pag-uuri sa itaas ng listahan</string>
-    <string name="multiwarden_folder_shortcuts_hint">Ang iyong mga folder bilang mga chip na isang click lang, at isang button para ayusin ang Lahat ng item ayon sa pangalan o petsa.</string>
     <string name="multiwarden_sort_items">Ayusin ang mga item</string>
     <string name="multiwarden_sort_name">Pangalan</string>
     <string name="multiwarden_sort_modified">Kamakailang binago</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Itago ang mga paalala ng Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Itinatago ang mga banner, tip at badge para mag-upgrade sa Premium.</string>
     <string name="multiwarden_tidy_title">Ayusin ang vault</string>
-    <string name="multiwarden_tidy_hint">Hanapin ang mga duplicate, lumang password at mga item na malapit nang mag-expire.</string>
-    <string name="multiwarden_tidy_intro">Mga duplicate, lumang password at mga item na malapit nang mag-expire.</string>
-    <string name="multiwarden_tidy_intro_accounts">Mga duplicate, lumang password at mga item na malapit nang mag-expire, sa lahat ng naka-unlock na account.</string>
     <string name="multiwarden_duplicates">Mga duplicate</string>
     <string name="multiwarden_no_duplicates">Walang nakitang duplicate na login.</string>
     <string name="multiwarden_duplicates_hint">Mga login para sa parehong website at username. Pinapanatili ng Pagsamahin ang pinakabagong kopya, idinadagdag dito ang mga website ng ibang kopya at inililipat sa basurahan ang ibang kopya sa parehong account.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Napagsama na. %1$s kopya ang nailipat sa basurahan.</string>
     <string name="multiwarden_changed">Binago noong %1$s</string>
     <string name="multiwarden_show_all">Ipakita lahat (%1$s)</string>
-    <string name="multiwarden_expiring">Malapit nang mag-expire</string>
-    <string name="multiwarden_expiring_hint">Magdagdag ng custom field na may pangalang \"Expires\" at isang petsa, gaya ng 2027-01-31, para mapaalalahanan dito 30 araw bago.</string>
-    <string name="multiwarden_expires_on">Mag-e-expire sa %1$s</string>
-    <string name="multiwarden_old_passwords">Mga lumang password</string>
-    <string name="multiwarden_no_old_passwords">Nabago ang bawat password sa nakalipas na 12 buwan.</string>
-    <string name="multiwarden_old_passwords_hint">Mga password na hindi nabago nang higit sa 12 buwan.</string>
-    <string name="multiwarden_password_since">Hindi nagbago mula %1$s</string>
     <string name="multiwarden_settings_about">Tungkol sa Multiwarden</string>
     <string name="multiwarden_settings_version">Bersyon</string>
     <string name="multiwarden_settings_based_on">Batay sa Bitwarden</string>

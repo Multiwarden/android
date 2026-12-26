@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Кайсы аккаунтка сакталарын эстеп калуу</string>
     <string name="multiwarden_remember_save_account_hint">Жаңы кирүүнү сактаганыңызда Multiwarden ошол сайтта акыркы жолу колдонгон аккаунтуңузду тандайт. Каалаган убакта башка аккаунтту тандай аласыз.</string>
     <string name="multiwarden_settings_interface">Көрүнүш</string>
-    <string name="multiwarden_folder_shortcuts">Папка шилтемелерин жана иреттөөнү тизменин үстүндө көрсөтүү</string>
-    <string name="multiwarden_folder_shortcuts_hint">Папкаларыңыз бир чыкылдатуу менен ачылуучу баскычтар катары жана Бардык элементтерди аты же күнү боюнча иреттөө баскычы.</string>
     <string name="multiwarden_sort_items">Элементтерди иреттөө</string>
     <string name="multiwarden_sort_name">Аты</string>
     <string name="multiwarden_sort_modified">Жакында өзгөртүлгөн</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium эскертүүлөрүн жашыруу</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium\'га өтүү баннерлерин, кеңештерин жана белгилерин жашырат.</string>
     <string name="multiwarden_tidy_title">Сейфти тазалоо</string>
-    <string name="multiwarden_tidy_hint">Кайталанмаларды, эски сырсөздөрдү жана мөөнөтү бүтө турган элементтерди табыңыз.</string>
-    <string name="multiwarden_tidy_intro">Кайталанмалар, эски сырсөздөр жана мөөнөтү бүтө турган элементтер.</string>
-    <string name="multiwarden_tidy_intro_accounts">Кулпусу ачылган бардык аккаунттардагы кайталанмалар, эски сырсөздөр жана мөөнөтү бүтө турган элементтер.</string>
     <string name="multiwarden_duplicates">Кайталанмалар</string>
     <string name="multiwarden_no_duplicates">Кайталанган кирүүлөр табылган жок.</string>
     <string name="multiwarden_duplicates_hint">Бир эле сайт жана колдонуучу аты үчүн кирүүлөр. Бириктирүү эң жаңы көчүрмөнү сактап, ага башка көчүрмөлөрдүн сайттарын кошот жана ошол эле аккаунттагы башка көчүрмөлөрдү таштандыга жылдырат.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Бириктирилди. %1$s көчүрмө таштандыга жылдырылды.</string>
     <string name="multiwarden_changed">Өзгөртүлгөн: %1$s</string>
     <string name="multiwarden_show_all">Баарын көрсөтүү (%1$s)</string>
-    <string name="multiwarden_expiring">Мөөнөтү бүтүп жатат</string>
-    <string name="multiwarden_expiring_hint">Бул жерде 30 күн мурун эскертүү алуу үчүн «Expires» деген өзгөчө талааны 2027-01-31 сыяктуу күн менен кошуңуз.</string>
-    <string name="multiwarden_expires_on">Мөөнөтү: %1$s</string>
-    <string name="multiwarden_old_passwords">Эски сырсөздөр</string>
-    <string name="multiwarden_no_old_passwords">Бардык сырсөздөр акыркы 12 айда өзгөртүлгөн.</string>
-    <string name="multiwarden_old_passwords_hint">12 айдан ашык өзгөртүлбөгөн сырсөздөр.</string>
-    <string name="multiwarden_password_since">%1$s бери өзгөргөн жок</string>
     <string name="multiwarden_settings_about">Multiwarden жөнүндө</string>
     <string name="multiwarden_settings_version">Версия</string>
     <string name="multiwarden_settings_based_on">Bitwarden негизинде</string>

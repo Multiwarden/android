@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">დაიმახსოვრე, რომელ ანგარიშში შეინახო</string>
     <string name="multiwarden_remember_save_account_hint">ახალი შესვლის შენახვისას Multiwarden ირჩევს ანგარიშს, რომელიც ამ საიტზე წინა ჯერზე გამოიყენეთ. ყოველთვის შეგიძლიათ სხვა ანგარიშის არჩევა.</string>
     <string name="multiwarden_settings_interface">იერსახე</string>
-    <string name="multiwarden_folder_shortcuts">საქაღალდის მალსახმობებისა და დალაგების ჩვენება სიის ზემოთ</string>
-    <string name="multiwarden_folder_shortcuts_hint">თქვენი საქაღალდეები ერთი დაწკაპუნებით ღილაკებად და ღილაკი ყველა ელემენტის სახელით ან თარიღით დასალაგებლად.</string>
     <string name="multiwarden_sort_items">ელემენტების დალაგება</string>
     <string name="multiwarden_sort_name">სახელი</string>
     <string name="multiwarden_sort_modified">ბოლოს შეცვლილი</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium შეტყობინებების დამალვა</string>
     <string name="multiwarden_hide_premium_notices_hint">მალავს Premium-ზე გადასვლის ბანერებს, რჩევებსა და ნიშნებს.</string>
     <string name="multiwarden_tidy_title">საცავის მოწესრიგება</string>
-    <string name="multiwarden_tidy_hint">იპოვეთ დუბლიკატები, ძველი პაროლები და ელემენტები, რომლებსაც მალე ვადა გასდით.</string>
-    <string name="multiwarden_tidy_intro">დუბლიკატები, ძველი პაროლები და ელემენტები, რომლებსაც მალე ვადა გასდით.</string>
-    <string name="multiwarden_tidy_intro_accounts">დუბლიკატები, ძველი პაროლები და ელემენტები, რომლებსაც მალე ვადა გასდით, ყველა განბლოკილ ანგარიშში.</string>
     <string name="multiwarden_duplicates">დუბლიკატები</string>
     <string name="multiwarden_no_duplicates">დუბლირებული შესვლები ვერ მოიძებნა.</string>
     <string name="multiwarden_duplicates_hint">შესვლები ერთი და იმავე ვებსაიტისა და მომხმარებლის სახელისთვის. გაერთიანება ინახავს უახლეს ასლს, უმატებს მას სხვა ასლების ვებსაიტებს და იმავე ანგარიშის სხვა ასლებს სანაგვეში გადაიტანს.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">გაერთიანდა. %1$s ასლი გადავიდა სანაგვეში.</string>
     <string name="multiwarden_changed">შეიცვალა %1$s</string>
     <string name="multiwarden_show_all">ყველას ჩვენება (%1$s)</string>
-    <string name="multiwarden_expiring">ვადა გადის</string>
-    <string name="multiwarden_expiring_hint">დაამატეთ მორგებული ველი სახელით „Expires“ და თარიღით, მაგალითად 2027-01-31, რომ აქ 30 დღით ადრე შეგახსენოთ.</string>
-    <string name="multiwarden_expires_on">ვადა გადის %1$s</string>
-    <string name="multiwarden_old_passwords">ძველი პაროლები</string>
-    <string name="multiwarden_no_old_passwords">ყველა პაროლი შეიცვალა ბოლო 12 თვის განმავლობაში.</string>
-    <string name="multiwarden_old_passwords_hint">პაროლები, რომლებიც 12 თვეზე მეტია არ შეცვლილა.</string>
-    <string name="multiwarden_password_since">უცვლელია %1$s-დან</string>
     <string name="multiwarden_settings_about">Multiwarden-ის შესახებ</string>
     <string name="multiwarden_settings_version">ვერსია</string>
     <string name="multiwarden_settings_based_on">დაფუძნებულია Bitwarden-ზე</string>
