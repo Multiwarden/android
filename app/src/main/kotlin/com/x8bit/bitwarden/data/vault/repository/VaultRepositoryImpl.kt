@@ -40,9 +40,11 @@ import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.manager.model.ImportCxfPayloadResult
 import com.x8bit.bitwarden.data.vault.manager.model.VerificationCodeItem
 import com.x8bit.bitwarden.data.vault.repository.model.ArchiveCipherResult
+import com.x8bit.bitwarden.data.vault.repository.model.DeleteSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.ExportVaultDataResult
 import com.x8bit.bitwarden.data.vault.repository.model.GenerateTotpResult
 import com.x8bit.bitwarden.data.vault.repository.model.ImportCredentialsResult
+import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.TotpCodeResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultUnlockResult
@@ -164,6 +166,18 @@ internal class VaultRepositoryImpl(
             ?: multiwardenOtherAccountCipher(itemId = cipherId)
             ?: result
     }
+
+    // Multiwarden: deletes another account's Send in its own account.
+    override suspend fun deleteSend(sendId: String): DeleteSendResult =
+        multiwardenActiveAccountProvider().withOwnerOfSend(sendId = sendId) {
+            sendManager.deleteSend(sendId = sendId)
+        }
+
+    // Multiwarden: removes the password of another account's Send in its own account.
+    override suspend fun removePasswordSend(sendId: String): RemovePasswordSendResult =
+        multiwardenActiveAccountProvider().withOwnerOfSend(sendId = sendId) {
+            sendManager.removePasswordSend(sendId = sendId)
+        }
 
     // Multiwarden: archives another account's item in its own account.
     override suspend fun archiveCipher(

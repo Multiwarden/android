@@ -64,8 +64,8 @@
     "references": 7
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/repository/VaultRepositoryImpl.kt": {
-    "markers": 7,
-    "references": 19
+    "markers": 9,
+    "references": 23
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/repository/di/VaultRepositoryModule.kt": {
     "markers": 1,
@@ -80,8 +80,8 @@
     "references": 8
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/search/SearchViewModel.kt": {
-    "markers": 2,
-    "references": 13
+    "markers": 4,
+    "references": 17
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsGraph.kt": {
     "markers": 1,
@@ -102,6 +102,26 @@
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/autofill/blockautofill/util/StringExtensions.kt": {
     "markers": 1,
     "references": 1
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/SendViewModel.kt": {
+    "markers": 3,
+    "references": 11
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/addedit/AddEditSendContent.kt": {
+    "markers": 1,
+    "references": 10
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/addedit/AddEditSendViewModel.kt": {
+    "markers": 7,
+    "references": 28
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/addedit/handlers/AddEditSendHandlers.kt": {
+    "markers": 1,
+    "references": 4
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/viewsend/ViewSendViewModel.kt": {
+    "markers": 3,
+    "references": 10
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/VaultAddEditItemContent.kt": {
     "markers": 1,
@@ -124,8 +144,8 @@
     "references": 17
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModel.kt": {
-    "markers": 14,
-    "references": 53
+    "markers": 16,
+    "references": 57
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultScreen.kt": {
     "markers": 3,

@@ -4,6 +4,8 @@ import app.cash.turbine.test
 import com.bitwarden.core.data.manager.dispatcher.FakeDispatcherManager
 import com.bitwarden.core.data.repository.model.DataState
 import com.bitwarden.data.datasource.disk.base.FakeSharedPreferences
+import com.bitwarden.data.repository.model.Environment
+import com.bitwarden.data.repository.util.baseWebSendUrl
 import com.bitwarden.network.model.createMockCipher
 import com.bitwarden.vault.DecryptCipherListResult
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
@@ -15,8 +17,10 @@ import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCollectionView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockDecryptCipherListResult
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockFolderView
+import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockSendView
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.data.vault.repository.model.SendData
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import io.mockk.coEvery
 import io.mockk.every
@@ -44,11 +48,14 @@ class MultiwardenCombinedVaultTest {
         MutableStateFlow<DataState<VaultData>>(DataState.Loaded(ACTIVE_VAULT_DATA))
     private val vaultRepository: VaultRepository = mockk {
         every { vaultDataStateFlow } returns mutableVaultDataStateFlow
+        every { sendDataStateFlow } returns
+            MutableStateFlow(DataState.Loaded(SendData(sendViewList = listOf(ACTIVE_SEND))))
     }
     private val vaultDiskSource: VaultDiskSource = mockk {
         every { getCiphersFlow(userId = OTHER_USER_ID) } returns flowOf(emptyList())
         every { getFoldersFlow(userId = OTHER_USER_ID) } returns flowOf(emptyList())
         every { getCollectionsFlow(userId = OTHER_USER_ID) } returns flowOf(emptyList())
+        every { getSendsFlow(userId = OTHER_USER_ID) } returns flowOf(emptyList())
     }
     private val vaultSdkSource: VaultSdkSource = mockk {
         coEvery {
@@ -62,6 +69,9 @@ class MultiwardenCombinedVaultTest {
         coEvery {
             decryptCollectionList(userId = OTHER_USER_ID, collectionList = emptyList())
         } returns Result.success(listOf(SHARED_COLLECTION, OTHER_COLLECTION))
+        coEvery {
+            decryptSendList(userId = OTHER_USER_ID, sendList = emptyList())
+        } returns Result.success(listOf(OTHER_SEND))
     }
     private val sharedPreferences = FakeSharedPreferences()
     private val session = MultiwardenAccountSession()
@@ -159,6 +169,48 @@ class MultiwardenCombinedVaultTest {
         }
 
     @Test
+    fun `sendDataFlow should be the active account's Sends while the vault is not combined`() =
+        runTest {
+            createCombinedVault().sendDataFlow.test {
+                assertEquals(
+                    DataState.Loaded(SendData(sendViewList = listOf(ACTIVE_SEND))),
+                    expectMostRecentItem(),
+                )
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
+    fun `sendDataFlow should add the other accounts' Sends, labelled, on their own server`() =
+        runTest {
+            val combinedVault = createCombinedVault()
+            combinedVault.setCombinedModeOn(isOn = true)
+
+            combinedVault.sendDataFlow.test {
+                val sends = (expectMostRecentItem() as DataState.Loaded).data.sendViewList
+                assertEquals(
+                    listOf("mockName-5 · $ACTIVE_USER_ID", "mockName-6 · $OTHER_USER_ID"),
+                    sends.map { it.name },
+                )
+                assertEquals(
+                    OTHER_USER_ID,
+                    combinedVault.otherOwnerOf(itemId = OTHER_SEND.id.orEmpty())?.userId,
+                )
+                val usUrl = Environment.Prod.Us.baseWebSendUrl
+                val euUrl = Environment.Prod.Eu.baseWebSendUrl
+                assertEquals(
+                    "${euUrl}mockAccessId-6/mockKey-6",
+                    combinedVault.sendUrlOnOwnServer("${usUrl}mockAccessId-6/mockKey-6"),
+                )
+                assertEquals(
+                    "${usUrl}mockAccessId-5/mockKey-5",
+                    combinedVault.sendUrlOnOwnServer("${usUrl}mockAccessId-5/mockKey-5"),
+                )
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
     fun `vaultDataStateFlow should keep its data while another account's item is opened`() =
         runTest {
             val combinedVault = createCombinedVault()
@@ -235,6 +287,7 @@ class MultiwardenCombinedVaultTest {
                     ciphers = listOf(shared, OTHER_CIPHER),
                     folders = emptyList(),
                     collections = emptyList(),
+                    sends = emptyList(),
                 ),
             ),
         )
@@ -267,6 +320,8 @@ private val OTHER_ACCOUNT = MultiwardenAccount(
 )
 private val OTHER_CIPHER = createMockCipherListView(number = 2)
 private const val OTHER_COLLECTION_ID = "mockId-3"
+private val ACTIVE_SEND = createMockSendView(number = 5)
+private val OTHER_SEND = createMockSendView(number = 6)
 private val SHARED_COLLECTION = createMockCollectionView(number = 4)
 private val OTHER_COLLECTION = createMockCollectionView(number = 3)
 private val OTHER_FOLDER = createMockFolderView(number = 2)
@@ -274,7 +329,7 @@ private val ACTIVE_VAULT_DATA = VaultData(
     decryptCipherListResult = createMockDecryptCipherListResult(number = 1),
     collectionViewList = listOf(SHARED_COLLECTION),
     folderViewList = listOf(createMockFolderView(number = 1)),
-    sendViewList = emptyList(),
+    sendViewList = listOf(ACTIVE_SEND),
 )
 
 private fun userState(vararg accounts: UserState.Account): UserState = mockk {
@@ -291,4 +346,6 @@ private fun account(
     every { this@mockk.isVaultUnlocked } returns isVaultUnlocked
     every { isLoggedIn } returns true
     every { isPremium } returns false
+    every { environment } returns
+        if (userId == OTHER_USER_ID) Environment.Prod.Eu else Environment.Prod.Us
 }

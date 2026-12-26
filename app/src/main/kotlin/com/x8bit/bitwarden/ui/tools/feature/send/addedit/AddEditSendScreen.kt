@@ -181,6 +181,7 @@ fun AddEditSendScreen(
                 isShared = state.isShared,
                 addSendHandlers = addSendHandlers,
                 permissionsManager = permissionsManager,
+                multiwardenAccounts = state.multiwardenAccounts,
                 modifier = modifier,
             )
 

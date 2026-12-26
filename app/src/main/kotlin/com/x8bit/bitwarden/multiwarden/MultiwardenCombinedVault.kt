@@ -3,7 +3,9 @@ package com.x8bit.bitwarden.multiwarden
 import com.bitwarden.core.data.repository.model.DataState
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.data.vault.repository.model.SendData
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,9 +32,15 @@ interface MultiwardenCombinedVault {
 
     /**
      * The active account's vault data, plus, in the combined vault, every other unlocked
-     * account's items, folders and collections. Items and folders are labelled with their account.
+     * account's items, folders, collections and Sends. Everything but the collections is labelled
+     * with its account.
      */
     val vaultDataStateFlow: StateFlow<DataState<VaultData>>
+
+    /**
+     * The active account's Sends, plus, in the combined vault, every other unlocked account's.
+     */
+    val sendDataFlow: Flow<DataState<SendData>>
 
     /**
      * Switches the combined vault on or off.
@@ -40,11 +48,17 @@ interface MultiwardenCombinedVault {
     fun setCombinedModeOn(isOn: Boolean)
 
     /**
-     * The account, other than the active one, that the item, folder or collection with the given
-     * [itemId] in [vaultDataStateFlow] belongs to, or `null` when it is the active account's (or
-     * unknown).
+     * The account, other than the active one, that the item, folder, collection or Send with the
+     * given [itemId] in [vaultDataStateFlow] belongs to, or `null` when it is the active
+     * account's (or unknown).
      */
     fun otherOwnerOf(itemId: String): MultiwardenAccount?
+
+    /**
+     * The link to share for a Send in the combined vault: the given [sendUrl], which Bitwarden
+     * makes for the active account's server, on the server of the account the Send belongs to.
+     */
+    fun sendUrlOnOwnServer(sendUrl: String): String
 
     /**
      * Decrypts the item with the given [cipherId] from the other account that owns it in
@@ -71,8 +85,12 @@ interface MultiwardenCombinedVault {
                 override val vaultDataStateFlow: StateFlow<DataState<VaultData>>
                     get() = vaultRepository.vaultDataStateFlow
 
+                override val sendDataFlow: Flow<DataState<SendData>>
+                    get() = vaultRepository.sendDataStateFlow
+
                 override fun setCombinedModeOn(isOn: Boolean) = Unit
                 override fun otherOwnerOf(itemId: String): MultiwardenAccount? = null
+                override fun sendUrlOnOwnServer(sendUrl: String): String = sendUrl
                 override suspend fun getOtherAccountCipher(cipherId: String): GetCipherResult? =
                     null
             }

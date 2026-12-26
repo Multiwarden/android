@@ -50,6 +50,8 @@ import com.bitwarden.ui.platform.components.util.rememberVectorPainter
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.platform.theme.BitwardenTheme
+import com.x8bit.bitwarden.multiwarden.MultiwardenNewItemAccounts
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAccountPicker
 import com.x8bit.bitwarden.ui.platform.manager.permissions.PermissionsManager
 import com.x8bit.bitwarden.ui.tools.feature.send.addedit.components.AddEditSendAuthTypeChooser
 import com.x8bit.bitwarden.ui.tools.feature.send.addedit.components.AddEditSendCustomDateChooser
@@ -72,6 +74,7 @@ fun AddEditSendContent(
     isShared: Boolean,
     addSendHandlers: AddEditSendHandlers,
     permissionsManager: PermissionsManager,
+    multiwardenAccounts: MultiwardenNewItemAccounts?,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -98,6 +101,18 @@ fun AddEditSendContent(
                     .fillMaxWidth(),
             )
             Spacer(modifier = Modifier.height(16.dp))
+        }
+
+        // Multiwarden: which account the new Send goes into.
+        multiwardenAccounts?.let { accounts ->
+            MultiwardenAccountPicker(
+                accounts = accounts,
+                onAccountSelect = addSendHandlers.onMultiwardenAccountSelect,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .standardHorizontalMargin(),
+            )
+            Spacer(modifier = Modifier.height(height = 16.dp))
         }
 
         BitwardenListHeaderText(

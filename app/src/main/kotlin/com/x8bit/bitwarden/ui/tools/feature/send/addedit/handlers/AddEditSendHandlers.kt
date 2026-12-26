@@ -30,6 +30,8 @@ data class AddEditSendHandlers(
     val onEmailValueChange: (AuthEmail) -> Unit,
     val onAddNewEmailClick: () -> Unit,
     val onEmailsRemoveClick: (AuthEmail) -> Unit,
+    // Multiwarden: the account a new Send goes into.
+    val onMultiwardenAccountSelect: (userId: String) -> Unit,
 ) {
     @Suppress("UndocumentedPublicClass")
     companion object {
@@ -41,6 +43,9 @@ data class AddEditSendHandlers(
             viewModel: AddEditSendViewModel,
         ): AddEditSendHandlers =
             AddEditSendHandlers(
+                onMultiwardenAccountSelect = {
+                    viewModel.trySendAction(AddEditSendAction.MultiwardenAccountSelect(it))
+                },
                 onNameChange = { viewModel.trySendAction(AddEditSendAction.NameChange(it)) },
                 onChooseFileClick = {
                     viewModel.trySendAction(AddEditSendAction.ChooseFileClick(it))

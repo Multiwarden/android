@@ -690,7 +690,8 @@ class VaultItemListingViewModel @AssistedInject constructor(
 
     private fun handleCopySendUrlClick(action: ListingItemOverflowAction.SendAction.CopyUrlClick) {
         clipboardManager.setText(
-            text = action.sendUrl,
+            // Multiwarden: the link is on the server of the Send's own account.
+            text = multiwardenCombinedVault.sendUrlOnOwnServer(action.sendUrl),
             toastDescriptorOverride = BitwardenString.send_link.asText(),
         )
     }
@@ -712,7 +713,9 @@ class VaultItemListingViewModel @AssistedInject constructor(
     private fun handleShareSendUrlClick(
         action: ListingItemOverflowAction.SendAction.ShareUrlClick,
     ) {
-        sendEvent(VaultItemListingEvent.ShowShareSheet(action.sendUrl))
+        // Multiwarden: the link is on the server of the Send's own account.
+        val sendUrl = multiwardenCombinedVault.sendUrlOnOwnServer(action.sendUrl)
+        sendEvent(VaultItemListingEvent.ShowShareSheet(sendUrl))
     }
 
     private fun handleShareCipherDecryptionErrorClick(

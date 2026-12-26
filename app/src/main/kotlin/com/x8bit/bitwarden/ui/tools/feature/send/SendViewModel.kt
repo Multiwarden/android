@@ -29,6 +29,7 @@ import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.DeleteSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.SendData
+import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.tools.feature.send.model.SendItemType
 import com.x8bit.bitwarden.ui.tools.feature.send.util.toSendItemType
@@ -65,6 +66,9 @@ class SendViewModel @Inject constructor(
     private val vaultRepo: VaultRepository,
     private val networkConnectionManager: NetworkConnectionManager,
     private val premiumStateManager: PremiumStateManager,
+    // Multiwarden: the combined vault's Sends (every unlocked account's).
+    private val multiwardenCombinedVault: MultiwardenCombinedVault =
+        MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepo),
 ) : BaseViewModel<SendState, SendEvent, SendAction>(
     // We load the state from the savedStateHandle for testing purposes.
     initialState = savedStateHandle[KEY_STATE]
@@ -94,8 +98,8 @@ class SendViewModel @Inject constructor(
             .map { SendAction.Internal.PolicyUpdateReceive(effectiveSendPolicy = it) }
             .onEach(::sendAction)
             .launchIn(viewModelScope)
-        vaultRepo
-            .sendDataStateFlow
+        multiwardenCombinedVault
+            .sendDataFlow
             .map { SendAction.Internal.SendDataReceive(it) }
             .onEach(::sendAction)
             .launchIn(viewModelScope)
@@ -412,7 +416,8 @@ class SendViewModel @Inject constructor(
 
     private fun handleCopyClick(action: SendAction.CopyClick) {
         clipboardManager.setText(
-            text = action.sendItem.shareUrl,
+            // Multiwarden: the link is on the server of the Send's own account.
+            text = multiwardenCombinedVault.sendUrlOnOwnServer(action.sendItem.shareUrl),
             toastDescriptorOverride = BitwardenString.send_link.asText(),
         )
     }
@@ -454,7 +459,9 @@ class SendViewModel @Inject constructor(
     }
 
     private fun handleShareClick(action: SendAction.ShareClick) {
-        sendEvent(SendEvent.ShowShareSheet(action.sendItem.shareUrl))
+        // Multiwarden: the link is on the server of the Send's own account.
+        val shareUrl = multiwardenCombinedVault.sendUrlOnOwnServer(action.sendItem.shareUrl)
+        sendEvent(SendEvent.ShowShareSheet(shareUrl))
     }
 
     private fun handleFileTypeClick() {
