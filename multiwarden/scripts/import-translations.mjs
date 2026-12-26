@@ -37,6 +37,14 @@ function qualifier(locale) {
   return region ? `${language}-r${region}` : language;
 }
 
+/** A message's text with Android's %1$s in place of the extension's $NAME$ placeholders. */
+function text({ message, placeholders = {} }) {
+  return message.replace(/\$(\w+)\$/g, (match, name) => {
+    const index = /^\$(\d+)$/.exec(placeholders[name.toLowerCase()]?.content ?? "")?.[1];
+    return index ? `%${index}$s` : match;
+  });
+}
+
 /** Escapes text for an Android string resource. */
 function escape(text) {
   return text
@@ -60,7 +68,7 @@ for (const file of readdirSync(localesDir).filter((f) => f.endsWith(".json")).so
   const messages = JSON.parse(readFileSync(join(localesDir, file), "utf8"));
   const lines = shared
     .filter(({ key }) => messages[key]?.message)
-    .map(({ key, name }) => `    <string name="${name}">${escape(messages[key].message)}</string>`);
+    .map(({ key, name }) => `    <string name="${name}">${escape(text(messages[key]))}</string>`);
   if (lines.length === 0) continue;
   const dir = join(resDir, `values-${qualifier(file.replace(/\.json$/, ""))}`);
   mkdirSync(dir, { recursive: true });

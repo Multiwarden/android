@@ -19,6 +19,7 @@ import com.x8bit.bitwarden.multiwarden.MultiwardenLastUsed
 import com.x8bit.bitwarden.multiwarden.MultiwardenSaveAccounts
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettingsImpl
+import com.x8bit.bitwarden.multiwarden.MultiwardenTidyVault
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -106,6 +107,25 @@ object MultiwardenModule {
             resourceCacheManager = resourceCacheManager,
             sharedPreferences = sharedPreferences,
             json = json,
+        )
+
+    @Provides
+    @Singleton
+    fun providesMultiwardenTidyVault(
+        authRepository: AuthRepository,
+        vaultRepository: VaultRepository,
+        vaultDiskSource: VaultDiskSource,
+        vaultSdkSource: VaultSdkSource,
+        activeAccount: MultiwardenActiveAccount,
+        dispatcherManager: DispatcherManager,
+    ): MultiwardenTidyVault =
+        MultiwardenTidyVault(
+            authRepository = authRepository,
+            vaultRepository = vaultRepository,
+            vaultDiskSource = vaultDiskSource,
+            vaultSdkSource = vaultSdkSource,
+            activeAccount = activeAccount,
+            dispatcherManager = dispatcherManager,
         )
 
     @Provides

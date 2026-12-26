@@ -14,6 +14,7 @@ import com.bitwarden.ui.platform.navigation.util.rootPushEntry
 import com.bitwarden.ui.platform.navigation.util.slideUpEntry
 import com.x8bit.bitwarden.multiwarden.ui.settings.multiwardenSettingsDestination
 import com.x8bit.bitwarden.multiwarden.ui.settings.navigateToMultiwardenSettings
+import com.x8bit.bitwarden.multiwarden.ui.settings.navigateToMultiwardenTidy
 import com.x8bit.bitwarden.ui.auth.feature.auth.AuthGraph
 import com.x8bit.bitwarden.ui.platform.feature.premium.plan.navigateToPlan
 import com.x8bit.bitwarden.ui.platform.feature.premium.plan.planDestination
@@ -45,6 +46,7 @@ import com.x8bit.bitwarden.ui.platform.feature.settings.vault.navigateToVaultSet
 import com.x8bit.bitwarden.ui.platform.feature.settings.vault.vaultSettingsDestination
 import com.x8bit.bitwarden.ui.vault.feature.importitems.importItemsDestination
 import com.x8bit.bitwarden.ui.vault.feature.importitems.navigateToImportItemsScreen
+import com.x8bit.bitwarden.ui.vault.model.VaultItemCipherType
 
 /**
  * Add the settings screen and its associated screens to the settings navigation entries. The
@@ -66,6 +68,8 @@ fun EntryProviderScope<SettingsGraph>.settingsDestinations(
     onNavigateToAboutPrivilegedApps: () -> Unit,
     onNavigateToManageDevices: () -> Unit,
     onNavigateToUpgradedToPremium: () -> Unit,
+    // Multiwarden: opens an item from Tidy up vault.
+    onNavigateToMultiwardenItem: (itemId: String, cipherType: VaultItemCipherType) -> Unit,
 ) {
     rootPushEntry<SettingsGraph.SettingsRoute> {
         SettingsScreen(
@@ -83,7 +87,11 @@ fun EntryProviderScope<SettingsGraph>.settingsDestinations(
         )
     }
     // Multiwarden: Settings → Multiwarden.
-    multiwardenSettingsDestination(onNavigateBack = { navigationController.navigateBack() })
+    multiwardenSettingsDestination(
+        onNavigateBack = { navigationController.navigateBack() },
+        onNavigateToTidy = { navigationController.navigateToMultiwardenTidy() },
+        onNavigateToItem = onNavigateToMultiwardenItem,
+    )
     aboutDestination(
         onNavigateBack = { navigationController.navigateBack() },
         onNavigateToFlightRecorder = onNavigateToFlightRecorder,

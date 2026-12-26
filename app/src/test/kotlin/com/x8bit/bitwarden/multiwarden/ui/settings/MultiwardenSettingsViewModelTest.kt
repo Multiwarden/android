@@ -105,6 +105,15 @@ class MultiwardenSettingsViewModelTest : BaseViewModelTest() {
     }
 
     @Test
+    fun `TidyClick should open Tidy up vault`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.eventFlow.test {
+            viewModel.trySendAction(MultiwardenSettingsAction.TidyClick)
+            assertEquals(MultiwardenSettingsEvent.NavigateToTidy, awaitItem())
+        }
+    }
+
+    @Test
     fun `BackClick should navigate back`() = runTest {
         val viewModel = createViewModel()
         viewModel.eventFlow.test {

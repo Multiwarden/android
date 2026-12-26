@@ -79,6 +79,10 @@ class MultiwardenSettingsViewModel @Inject constructor(
                 )
             }
 
+            MultiwardenSettingsAction.TidyClick -> {
+                sendEvent(MultiwardenSettingsEvent.NavigateToTidy)
+            }
+
             MultiwardenSettingsAction.SourceClick -> {
                 openUrl(MULTIWARDEN_ANDROID_REPOSITORY_URL)
             }
@@ -149,6 +153,11 @@ sealed class MultiwardenSettingsEvent {
     data object NavigateBack : MultiwardenSettingsEvent()
 
     /**
+     * Open Tidy up vault.
+     */
+    data object NavigateToTidy : MultiwardenSettingsEvent()
+
+    /**
      * Open [url] in the browser.
      */
     data class NavigateToUrl(val url: String) : MultiwardenSettingsEvent()
@@ -177,6 +186,11 @@ sealed class MultiwardenSettingsAction {
      * "Show folder shortcuts and sorting above the list" was switched on or off.
      */
     data class FolderShortcutsToggle(val isEnabled: Boolean) : MultiwardenSettingsAction()
+
+    /**
+     * "Tidy up vault" was clicked.
+     */
+    data object TidyClick : MultiwardenSettingsAction()
 
     /**
      * "View on GitHub" was clicked.
