@@ -30,6 +30,7 @@ import com.x8bit.bitwarden.data.platform.manager.AssetManager
 import com.x8bit.bitwarden.data.platform.manager.ciphermatching.CipherMatchingManager
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -56,6 +57,8 @@ object CredentialProviderModule {
         dispatcherManager: DispatcherManager,
         pendingIntentManager: CredentialManagerPendingIntentManager,
         clock: Clock,
+        // Multiwarden: offers the other unlocked accounts while the active one is locked.
+        multiAccountVault: MultiAccountVault,
     ): CredentialProviderProcessor =
         CredentialProviderProcessorImpl(
             context = context,
@@ -64,6 +67,7 @@ object CredentialProviderModule {
             pendingIntentManager = pendingIntentManager,
             clock = clock,
             dispatcherManager = dispatcherManager,
+            multiAccountVault = multiAccountVault,
         )
 
     @Provides
@@ -77,6 +81,8 @@ object CredentialProviderModule {
         credentialEntryBuilder: CredentialEntryBuilder,
         cipherMatchingManager: CipherMatchingManager,
         passkeyAttestationOptionsSanitizer: PasskeyAttestationOptionsSanitizer,
+        // Multiwarden: passkeys and passwords of the other unlocked accounts.
+        multiAccountVault: MultiAccountVault,
     ): BitwardenCredentialManager =
         BitwardenCredentialManagerImpl(
             vaultSdkSource = vaultSdkSource,
@@ -87,6 +93,7 @@ object CredentialProviderModule {
             cipherMatchingManager = cipherMatchingManager,
             passkeyAttestationOptionsSanitizer = passkeyAttestationOptionsSanitizer,
             dispatcherManager = dispatcherManager,
+            multiAccountVault = multiAccountVault,
         )
 
     @Provides

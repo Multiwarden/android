@@ -34,6 +34,7 @@ import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.credentials.manager.BitwardenCredentialManager
 import com.x8bit.bitwarden.data.credentials.manager.CredentialManagerPendingIntentManager
 import com.x8bit.bitwarden.data.credentials.model.GetCredentialsRequest
+import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -53,6 +54,8 @@ class CredentialProviderProcessorImpl(
     private val pendingIntentManager: CredentialManagerPendingIntentManager,
     private val clock: Clock,
     dispatcherManager: DispatcherManager,
+    // Multiwarden: offers the other unlocked accounts while the active one is locked.
+    private val multiAccountVault: MultiAccountVault? = null,
 ) : CredentialProviderProcessor {
 
     private val ioScope = CoroutineScope(dispatcherManager.io)
@@ -111,6 +114,18 @@ class CredentialProviderProcessorImpl(
                 ),
             )
 
+            // Multiwarden: the other unlocked accounts can still sign in.
+            if (!multiAccountVault?.otherUnlockedAccounts().isNullOrEmpty()) {
+                processOtherAccounts(
+                    request = request,
+                    userId = userState.activeUserId,
+                    authenticationAction = authenticationAction,
+                    cancellationSignal = cancellationSignal,
+                    callback = callback,
+                )
+                return
+            }
+
             callback.onResult(
                 BeginGetCredentialResponse(
                     authenticationActions = listOf(authenticationAction),
@@ -141,6 +156,34 @@ class CredentialProviderProcessorImpl(
             Timber.d("Get credential request cancelled by system.")
             callback.onError(GetCredentialCancellationException())
             getCredentialJob.cancel()
+        }
+    }
+
+    // Multiwarden: the other unlocked accounts' credentials, next to the unlock action.
+    private fun processOtherAccounts(
+        request: BeginGetCredentialRequest,
+        userId: String,
+        authenticationAction: AuthenticationAction,
+        cancellationSignal: CancellationSignal,
+        callback: OutcomeReceiver<BeginGetCredentialResponse, GetCredentialException>,
+    ) {
+        val otherAccountsJob = ioScope.launch {
+            callback.onResult(
+                BeginGetCredentialResponse(
+                    credentialEntries = bitwardenCredentialManager
+                        .getOtherAccountCredentialEntries(
+                            getCredentialsRequest = GetCredentialsRequest(
+                                userId = userId,
+                                BeginGetCredentialRequest.asBundle(request),
+                            ),
+                        ),
+                    authenticationActions = listOf(authenticationAction),
+                ),
+            )
+        }
+        cancellationSignal.setOnCancelListener {
+            callback.onError(GetCredentialCancellationException())
+            otherAccountsJob.cancel()
         }
     }
 

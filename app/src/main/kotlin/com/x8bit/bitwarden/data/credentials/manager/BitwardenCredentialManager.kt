@@ -96,4 +96,12 @@ interface BitwardenCredentialManager {
     suspend fun getCredentialEntries(
         getCredentialsRequest: GetCredentialsRequest,
     ): Result<List<CredentialEntry>>
+
+    /**
+     * Multiwarden: like [getCredentialEntries], but only for the unlocked accounts other than the
+     * active one. Works while the active account is locked.
+     */
+    suspend fun getOtherAccountCredentialEntries(
+        getCredentialsRequest: GetCredentialsRequest,
+    ): List<CredentialEntry>
 }

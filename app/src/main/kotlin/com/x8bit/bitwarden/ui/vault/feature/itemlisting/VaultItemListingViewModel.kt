@@ -86,7 +86,10 @@ import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
+import com.x8bit.bitwarden.multiwarden.holdOwnerOfCredential
+import com.x8bit.bitwarden.multiwarden.releaseOwnerOfCredential
 import com.x8bit.bitwarden.ui.credentials.manager.model.AssertFido2CredentialResult
 import com.x8bit.bitwarden.ui.credentials.manager.model.CreateCredentialResult
 import com.x8bit.bitwarden.ui.credentials.manager.model.GetCredentialsResult
@@ -168,8 +171,19 @@ class VaultItemListingViewModel @AssistedInject constructor(
     private val multiwardenCombinedVault: MultiwardenCombinedVault =
         MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
     private val multiwardenAccountSession: MultiwardenAccountSession = MultiwardenAccountSession(),
+    // Multiwarden: signs in with the account that owns the passkey or password.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<VaultItemListingState, VaultItemListingEvent, VaultItemListingsAction>(
     initialState = run {
+        // Multiwarden: before anything reads the active account.
+        multiwardenActiveAccount.holdOwnerOfCredential(
+            passkeyRequest = specialCircumstanceManager.specialCircumstance
+                ?.toFido2AssertionRequestOrNull(),
+            passwordRequest = specialCircumstanceManager.specialCircumstance
+                ?.toPasswordGetRequestOrNull(),
+        )
+
         val userState = authRepository.userStateFlow.value
         val accountSummaries = userState?.toAccountSummaries().orEmpty().toImmutableList()
         val activeAccount = userState?.activeAccount ?: run {
@@ -310,6 +324,15 @@ class VaultItemListingViewModel @AssistedInject constructor(
         } else {
             vaultRepository.vaultDataStateFlow
         }
+
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.releaseOwnerOfCredential(
+            passkeyRequest = state.fido2CredentialAssertionRequest,
+            passwordRequest = state.providerGetPasswordCredentialRequest,
+        )
+        super.onCleared()
+    }
 
     private fun observeVaultData() {
         multiwardenVaultDataStateFlow
@@ -2066,7 +2089,10 @@ class VaultItemListingViewModel @AssistedInject constructor(
         // Multiwarden: opening another account's item is not an account switch.
         val visibleUserState = multiwardenAccountSession
             .visibleUserState(userState = authRepository.userStateFlow.value)
-        if (state.activeAccountSummary.userId != visibleUserState?.activeUserId) {
+        if (
+            state.activeAccountSummary.userId != visibleUserState?.activeUserId &&
+            state.activeAccountSummary.userId != authRepository.userStateFlow.value?.activeUserId
+        ) {
             // We are in the process of switching accounts, so we should ignore any updates here
             // to avoid any unnecessary visual changes.
             return

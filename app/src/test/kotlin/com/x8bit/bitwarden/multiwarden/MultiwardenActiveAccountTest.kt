@@ -167,6 +167,20 @@ class MultiwardenActiveAccountTest {
     }
 
     @Test
+    fun `prepareForCredentialOf should leave the switch to the screen while both are unlocked`() {
+        activeAccount.prepareForCredentialOf(userId = OTHER_USER_ID)
+
+        assertEquals(HOME_USER_ID, authRepository.activeUserId)
+    }
+
+    @Test
+    fun `prepareForCredentialOf should switch to an account when one of the two is locked`() {
+        activeAccount.prepareForCredentialOf(userId = LOCKED_USER_ID)
+
+        assertEquals(LOCKED_USER_ID, authRepository.activeUserId)
+    }
+
+    @Test
     fun `restoreHomeAccount should return after the app was closed with an item open`() {
         activeAccount.holdOwnerOf(ITEM_SCREEN, OTHER_ITEM_ID)
 
