@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import com.bitwarden.core.data.manager.dispatcher.DispatcherManager
 import com.bitwarden.data.datasource.disk.di.UnencryptedPreferences
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
+import com.x8bit.bitwarden.data.platform.manager.ResourceCacheManager
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
@@ -14,12 +15,16 @@ import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccountImpl
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVaultImpl
+import com.x8bit.bitwarden.multiwarden.MultiwardenLastUsed
+import com.x8bit.bitwarden.multiwarden.MultiwardenSaveAccounts
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettingsImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import kotlinx.serialization.json.Json
+import java.time.Clock
 import javax.inject.Singleton
 
 /**
@@ -52,6 +57,8 @@ object MultiwardenModule {
         @UnencryptedPreferences sharedPreferences: SharedPreferences,
         dispatcherManager: DispatcherManager,
         session: MultiwardenAccountSession,
+        settings: MultiwardenSettings,
+        lastUsed: MultiwardenLastUsed,
     ): MultiwardenCombinedVault =
         MultiwardenCombinedVaultImpl(
             authRepository = authRepository,
@@ -61,6 +68,8 @@ object MultiwardenModule {
             sharedPreferences = sharedPreferences,
             dispatcherManager = dispatcherManager,
             session = session,
+            settings = settings,
+            lastUsed = lastUsed,
         )
 
     @Provides
@@ -72,6 +81,7 @@ object MultiwardenModule {
         session: MultiwardenAccountSession,
         vaultDiskSource: VaultDiskSource,
         @UnencryptedPreferences sharedPreferences: SharedPreferences,
+        saveAccounts: MultiwardenSaveAccounts,
     ): MultiwardenActiveAccount =
         MultiwardenActiveAccountImpl(
             authRepository = authRepository,
@@ -80,7 +90,32 @@ object MultiwardenModule {
             session = session,
             vaultDiskSource = vaultDiskSource,
             sharedPreferences = sharedPreferences,
+            saveAccounts = saveAccounts,
         )
+
+    @Provides
+    @Singleton
+    fun providesMultiwardenSaveAccounts(
+        settings: MultiwardenSettings,
+        resourceCacheManager: ResourceCacheManager,
+        @UnencryptedPreferences sharedPreferences: SharedPreferences,
+        json: Json,
+    ): MultiwardenSaveAccounts =
+        MultiwardenSaveAccounts(
+            settings = settings,
+            resourceCacheManager = resourceCacheManager,
+            sharedPreferences = sharedPreferences,
+            json = json,
+        )
+
+    @Provides
+    @Singleton
+    fun providesMultiwardenLastUsed(
+        clock: Clock,
+        @UnencryptedPreferences sharedPreferences: SharedPreferences,
+        json: Json,
+    ): MultiwardenLastUsed =
+        MultiwardenLastUsed(clock = clock, sharedPreferences = sharedPreferences, json = json)
 
     @Provides
     @Singleton

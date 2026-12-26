@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">統合</string>
     <string name="multiwarden_combined_description">ロック解除済みのすべてのアカウント</string>
     <string name="multiwarden_save_to_account">アカウントに保存</string>
+    <string name="multiwarden_settings_accounts">アカウント</string>
+    <string name="multiwarden_remember_save_account">保存先のアカウントを記憶</string>
+    <string name="multiwarden_remember_save_account_hint">新しいログインを保存するとき、Multiwarden はそのサイトで前回使ったアカウントを選択します。いつでも別のアカウントを選べます。</string>
     <string name="multiwarden_settings_interface">表示</string>
+    <string name="multiwarden_folder_shortcuts">リストの上にフォルダーのショートカットと並べ替えを表示</string>
+    <string name="multiwarden_folder_shortcuts_hint">フォルダーをワンクリックのチップとして表示し、すべてのアイテムを名前または日付で並べ替えるボタンを追加します。</string>
+    <string name="multiwarden_sort_items">アイテムを並べ替え</string>
+    <string name="multiwarden_sort_name">名前</string>
+    <string name="multiwarden_sort_modified">最近変更</string>
+    <string name="multiwarden_sort_created">最近追加</string>
+    <string name="multiwarden_sort_last_used">最近使用</string>
     <string name="multiwarden_hide_premium_notices">Premium の案内を非表示</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium へのアップグレードを促すバナー、ヒント、バッジを非表示にします。</string>
     <string name="multiwarden_settings_about">Multiwarden について</string>

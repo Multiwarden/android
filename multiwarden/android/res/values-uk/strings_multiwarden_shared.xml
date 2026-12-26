@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Спільний</string>
     <string name="multiwarden_combined_description">Усі розблоковані облікові записи разом</string>
     <string name="multiwarden_save_to_account">Зберегти в обліковий запис</string>
+    <string name="multiwarden_settings_accounts">Облікові записи</string>
+    <string name="multiwarden_remember_save_account">Запам\'ятовувати, у який обліковий запис зберігати</string>
+    <string name="multiwarden_remember_save_account_hint">Коли ви зберігаєте новий вхід, Multiwarden вибирає обліковий запис, який ви використовували на цьому сайті минулого разу. Ви завжди можете вибрати інший.</string>
     <string name="multiwarden_settings_interface">Вигляд</string>
+    <string name="multiwarden_folder_shortcuts">Показувати ярлики папок і сортування над списком</string>
+    <string name="multiwarden_folder_shortcuts_hint">Ваші папки у вигляді кнопок в один клік і кнопка для сортування розділу «Усі записи» за назвою або датою.</string>
+    <string name="multiwarden_sort_items">Сортування записів</string>
+    <string name="multiwarden_sort_name">Назва</string>
+    <string name="multiwarden_sort_modified">Нещодавно змінені</string>
+    <string name="multiwarden_sort_created">Нещодавно додані</string>
+    <string name="multiwarden_sort_last_used">Нещодавно використані</string>
     <string name="multiwarden_hide_premium_notices">Приховувати сповіщення про Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Приховує банери, підказки та значки про перехід на Premium.</string>
     <string name="multiwarden_settings_about">Про Multiwarden</string>

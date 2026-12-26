@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Обединен</string>
     <string name="multiwarden_combined_description">Всички отключени акаунти заедно</string>
     <string name="multiwarden_save_to_account">Запазване в акаунт</string>
+    <string name="multiwarden_settings_accounts">Акаунти</string>
+    <string name="multiwarden_remember_save_account">Запомняне в кой акаунт да се запазва</string>
+    <string name="multiwarden_remember_save_account_hint">Когато запазвате нов вход, Multiwarden избира акаунта, който сте използвали последния път на този сайт. Винаги можете да изберете друг.</string>
     <string name="multiwarden_settings_interface">Изглед</string>
+    <string name="multiwarden_folder_shortcuts">Показване на преки пътища към папки и сортиране над списъка</string>
+    <string name="multiwarden_folder_shortcuts_hint">Вашите папки като чипове с едно щракване и бутон за сортиране на Всички елементи по име или дата.</string>
+    <string name="multiwarden_sort_items">Сортиране на елементи</string>
+    <string name="multiwarden_sort_name">Име</string>
+    <string name="multiwarden_sort_modified">Наскоро променени</string>
+    <string name="multiwarden_sort_created">Наскоро добавени</string>
+    <string name="multiwarden_sort_last_used">Наскоро използвани</string>
     <string name="multiwarden_hide_premium_notices">Скриване на известията за Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Скрива банери, съвети и значки за надграждане до Premium.</string>
     <string name="multiwarden_settings_about">За Multiwarden</string>

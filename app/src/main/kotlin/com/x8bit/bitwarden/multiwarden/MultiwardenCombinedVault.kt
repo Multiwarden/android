@@ -33,7 +33,7 @@ interface MultiwardenCombinedVault {
     /**
      * The active account's vault data, plus, in the combined vault, every other unlocked
      * account's items, folders, collections and Sends. Everything but the collections is labelled
-     * with its account.
+     * with its account. The items are in the order of [listOptionsFlow].
      */
     val vaultDataStateFlow: StateFlow<DataState<VaultData>>
 
@@ -41,6 +41,16 @@ interface MultiwardenCombinedVault {
      * The active account's Sends, plus, in the combined vault, every other unlocked account's.
      */
     val sendDataFlow: Flow<DataState<SendData>>
+
+    /**
+     * The order of the items, and whether the vault screens show Multiwarden's shortcuts.
+     */
+    val listOptionsFlow: StateFlow<MultiwardenListOptions>
+
+    /**
+     * Changes the order of the items.
+     */
+    fun setItemSort(itemSort: MultiwardenItemSort)
 
     /**
      * Switches the combined vault on or off.
@@ -88,6 +98,10 @@ interface MultiwardenCombinedVault {
                 override val sendDataFlow: Flow<DataState<SendData>>
                     get() = vaultRepository.sendDataStateFlow
 
+                override val listOptionsFlow: StateFlow<MultiwardenListOptions> =
+                    MutableStateFlow(MultiwardenListOptions()).asStateFlow()
+
+                override fun setItemSort(itemSort: MultiwardenItemSort) = Unit
                 override fun setCombinedModeOn(isOn: Boolean) = Unit
                 override fun otherOwnerOf(itemId: String): MultiwardenAccount? = null
                 override fun sendUrlOnOwnServer(sendUrl: String): String = sendUrl

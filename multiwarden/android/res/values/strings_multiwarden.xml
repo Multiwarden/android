@@ -13,8 +13,28 @@
     <string name="multiwarden_combined_description">All unlocked accounts together</string>
     <!-- multiwardenSaveToAccount: which account a new item goes into. -->
     <string name="multiwarden_save_to_account">Save to account</string>
+    <!-- multiwardenAccountsSection -->
+    <string name="multiwarden_settings_accounts">Accounts</string>
+    <!-- multiwardenRememberSaveAccount -->
+    <string name="multiwarden_remember_save_account">Remember which account to save to</string>
+    <!-- multiwardenRememberSaveAccountHint -->
+    <string name="multiwarden_remember_save_account_hint">When you save a new login, Multiwarden picks the account you used last time on that website. You can always choose a different one.</string>
     <!-- multiwardenInterfaceSection -->
     <string name="multiwarden_settings_interface">Interface</string>
+    <!-- multiwardenFolderShortcutsSetting -->
+    <string name="multiwarden_folder_shortcuts">Show folder shortcuts and sorting above the list</string>
+    <!-- multiwardenFolderShortcutsHint -->
+    <string name="multiwarden_folder_shortcuts_hint">Your folders as one-click chips, and a button to sort All items by name or by date.</string>
+    <!-- multiwardenSortItems: the button and the title of its menu. -->
+    <string name="multiwarden_sort_items">Sort items</string>
+    <!-- multiwardenSortName -->
+    <string name="multiwarden_sort_name">Name</string>
+    <!-- multiwardenSortModified -->
+    <string name="multiwarden_sort_modified">Recently modified</string>
+    <!-- multiwardenSortCreated -->
+    <string name="multiwarden_sort_created">Recently added</string>
+    <!-- multiwardenSortLastUsed -->
+    <string name="multiwarden_sort_last_used">Recently used</string>
     <!-- multiwardenHidePremiumNotices -->
     <string name="multiwarden_hide_premium_notices">Hide Premium notices</string>
     <!-- multiwardenHidePremiumNoticesHint -->

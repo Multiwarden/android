@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Combinat</string>
     <string name="multiwarden_combined_description">Toate conturile deblocate împreună</string>
     <string name="multiwarden_save_to_account">Salvează în cont</string>
+    <string name="multiwarden_settings_accounts">Conturi</string>
+    <string name="multiwarden_remember_save_account">Reține în ce cont salvezi</string>
+    <string name="multiwarden_remember_save_account_hint">Când salvezi o autentificare nouă, Multiwarden alege contul pe care l-ai folosit ultima dată pe acel site. Poți oricând să alegi altul.</string>
     <string name="multiwarden_settings_interface">Aspect</string>
+    <string name="multiwarden_folder_shortcuts">Afișează comenzi rapide pentru foldere și sortarea deasupra listei</string>
+    <string name="multiwarden_folder_shortcuts_hint">Folderele tale ca butoane cu un singur clic și un buton pentru a sorta Toate elementele după nume sau după dată.</string>
+    <string name="multiwarden_sort_items">Sortează elementele</string>
+    <string name="multiwarden_sort_name">Nume</string>
+    <string name="multiwarden_sort_modified">Modificate recent</string>
+    <string name="multiwarden_sort_created">Adăugate recent</string>
+    <string name="multiwarden_sort_last_used">Folosite recent</string>
     <string name="multiwarden_hide_premium_notices">Ascunde notificările Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Ascunde bannerele, sfaturile și insignele de upgrade la Premium.</string>
     <string name="multiwarden_settings_about">Despre Multiwarden</string>

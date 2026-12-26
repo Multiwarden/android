@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Kombinerad</string>
     <string name="multiwarden_combined_description">Alla upplåsta konton tillsammans</string>
     <string name="multiwarden_save_to_account">Spara i konto</string>
+    <string name="multiwarden_settings_accounts">Konton</string>
+    <string name="multiwarden_remember_save_account">Kom ihåg vilket konto som sparas i</string>
+    <string name="multiwarden_remember_save_account_hint">När du sparar en ny inloggning väljer Multiwarden kontot du använde senast på den webbplatsen. Du kan alltid välja ett annat.</string>
     <string name="multiwarden_settings_interface">Utseende</string>
+    <string name="multiwarden_folder_shortcuts">Visa mappgenvägar och sortering ovanför listan</string>
+    <string name="multiwarden_folder_shortcuts_hint">Dina mappar som chips med ett klick och en knapp för att sortera Alla objekt efter namn eller datum.</string>
+    <string name="multiwarden_sort_items">Sortera objekt</string>
+    <string name="multiwarden_sort_name">Namn</string>
+    <string name="multiwarden_sort_modified">Senast ändrade</string>
+    <string name="multiwarden_sort_created">Senast tillagda</string>
+    <string name="multiwarden_sort_last_used">Senast använda</string>
     <string name="multiwarden_hide_premium_notices">Dölj Premium-meddelanden</string>
     <string name="multiwarden_hide_premium_notices_hint">Döljer banners, tips och märken för uppgradering till Premium.</string>
     <string name="multiwarden_settings_about">Om Multiwarden</string>

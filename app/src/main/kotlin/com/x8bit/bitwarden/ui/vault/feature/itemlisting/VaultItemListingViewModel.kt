@@ -88,6 +88,8 @@ import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
+import com.x8bit.bitwarden.multiwarden.MultiwardenListOptions
 import com.x8bit.bitwarden.multiwarden.holdOwnerOfCredential
 import com.x8bit.bitwarden.multiwarden.releaseOwnerOfCredential
 import com.x8bit.bitwarden.ui.credentials.manager.model.AssertFido2CredentialResult
@@ -270,6 +272,15 @@ class VaultItemListingViewModel @AssistedInject constructor(
             .onEach(::sendAction)
             .launchIn(viewModelScope)
 
+        // Multiwarden: the order of the items and whether its shortcuts are shown.
+        multiwardenCombinedVault
+            .listOptionsFlow
+            .map {
+                VaultItemListingsAction.Internal.MultiwardenListOptionsReceive(listOptions = it)
+            }
+            .onEach(::sendAction)
+            .launchIn(viewModelScope)
+
         policyManager
             .getActivePoliciesFlow(type = PolicyType.RESTRICTED_ITEM_TYPES)
             .map { policies -> policies.map { it.organizationId } }
@@ -357,6 +368,11 @@ class VaultItemListingViewModel @AssistedInject constructor(
             // Multiwarden: "Combined" in the autofill account switcher.
             is VaultItemListingsAction.MultiwardenCombinedClick -> {
                 multiwardenCombinedVault.setCombinedModeOn(isOn = true)
+            }
+
+            // Multiwarden: the order of the items.
+            is VaultItemListingsAction.MultiwardenItemSortSelect -> {
+                multiwardenCombinedVault.setItemSort(itemSort = action.itemSort)
             }
 
             is VaultItemListingsAction.DismissDialogClick -> handleDismissDialogClick()
@@ -1802,6 +1818,11 @@ class VaultItemListingViewModel @AssistedInject constructor(
                 handleIconsSettingReceived(action)
             }
 
+            // Multiwarden: the order of the items and whether its shortcuts are shown.
+            is VaultItemListingsAction.Internal.MultiwardenListOptionsReceive -> {
+                mutableStateFlow.update { it.copy(multiwardenListOptions = action.listOptions) }
+            }
+
             // Multiwarden: the combined vault's setting and availability.
             is VaultItemListingsAction.Internal.MultiwardenCombinedModeReceive -> {
                 mutableStateFlow.update {
@@ -3104,6 +3125,7 @@ data class VaultItemListingState(
     // Multiwarden: the combined vault is on / can be offered (more than one account unlocked).
     val isMultiwardenCombinedOn: Boolean = false,
     val isMultiwardenCombinedAvailable: Boolean = false,
+    val multiwardenListOptions: MultiwardenListOptions = MultiwardenListOptions(),
 ) {
     /**
      * Multiwarden: whether the account switcher offers "Combined". Only where an item is picked
@@ -3117,6 +3139,13 @@ data class VaultItemListingState(
      */
     val isMultiwardenCombinedShown: Boolean
         get() = shouldShowMultiwardenCombined && isMultiwardenCombinedOn
+
+    /**
+     * Multiwarden: whether the button to sort the items is shown. Sends can't be sorted.
+     */
+    val shouldShowMultiwardenSort: Boolean
+        get() = multiwardenListOptions.areShortcutsShown &&
+            itemListingType is ItemListingType.Vault
 
     /**
      * Indicates what action card to display.
@@ -3909,6 +3938,13 @@ sealed class VaultItemListingsAction {
     data object MultiwardenCombinedClick : VaultItemListingsAction()
 
     /**
+     * Multiwarden: the user chose the order of the items.
+     */
+    data class MultiwardenItemSortSelect(
+        val itemSort: MultiwardenItemSort,
+    ) : VaultItemListingsAction()
+
+    /**
      * Click to dismiss the dialog.
      */
     data object DismissDialogClick : VaultItemListingsAction()
@@ -4113,6 +4149,13 @@ sealed class VaultItemListingsAction {
      * Models actions that the [VaultItemListingViewModel] itself might send.
      */
     sealed class Internal : VaultItemListingsAction() {
+        /**
+         * Multiwarden: the order of the items or the shortcuts' setting changed.
+         */
+        data class MultiwardenListOptionsReceive(
+            val listOptions: MultiwardenListOptions,
+        ) : Internal()
+
         /**
          * Multiwarden: the combined vault's setting or availability changed.
          */

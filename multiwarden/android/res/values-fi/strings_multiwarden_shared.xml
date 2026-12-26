@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Yhdistetty</string>
     <string name="multiwarden_combined_description">Kaikki avatut tilit yhdessä</string>
     <string name="multiwarden_save_to_account">Tallenna tiliin</string>
+    <string name="multiwarden_settings_accounts">Tilit</string>
+    <string name="multiwarden_remember_save_account">Muista, mille tilille tallennetaan</string>
+    <string name="multiwarden_remember_save_account_hint">Kun tallennat uuden kirjautumistiedon, Multiwarden valitsee tilin, jota käytit viimeksi tällä sivustolla. Voit aina valita toisen tilin.</string>
     <string name="multiwarden_settings_interface">Ulkoasu</string>
+    <string name="multiwarden_folder_shortcuts">Näytä kansioiden pikavalinnat ja lajittelu luettelon yläpuolella</string>
+    <string name="multiwarden_folder_shortcuts_hint">Kansiosi yhden napsautuksen siruina ja painike, jolla Kaikki kohteet lajitellaan nimen tai päivämäärän mukaan.</string>
+    <string name="multiwarden_sort_items">Lajittele kohteet</string>
+    <string name="multiwarden_sort_name">Nimi</string>
+    <string name="multiwarden_sort_modified">Viimeksi muokatut</string>
+    <string name="multiwarden_sort_created">Viimeksi lisätyt</string>
+    <string name="multiwarden_sort_last_used">Viimeksi käytetyt</string>
     <string name="multiwarden_hide_premium_notices">Piilota Premium-ilmoitukset</string>
     <string name="multiwarden_hide_premium_notices_hint">Piilottaa Premium-päivityksen bannerit, vinkit ja merkit.</string>
     <string name="multiwarden_settings_about">Tietoja Multiwardenista</string>

@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
+import com.x8bit.bitwarden.data.autofill.model.AutofillSaveItem
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 
 /**
@@ -14,7 +15,7 @@ private const val HOME_USER_ID_KEY: String = "multiwarden:homeUserId"
 /**
  * Multiwarden: the default [MultiwardenActiveAccount].
  */
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions", "LongParameterList")
 class MultiwardenActiveAccountImpl(
     private val authRepository: AuthRepository,
     private val multiAccountVault: MultiAccountVault,
@@ -22,6 +23,7 @@ class MultiwardenActiveAccountImpl(
     private val session: MultiwardenAccountSession,
     private val vaultDiskSource: VaultDiskSource,
     private val sharedPreferences: SharedPreferences,
+    private val saveAccounts: MultiwardenSaveAccounts,
 ) : MultiwardenActiveAccount {
     override fun holdOwnerOf(holder: Any, vararg itemIds: String?) {
         val userId = itemIds
@@ -130,6 +132,24 @@ class MultiwardenActiveAccountImpl(
                 )
             },
             selectedUserId = activeUserId,
+        )
+    }
+
+    override fun holdSaveAccountOf(holder: Any, saveItem: AutofillSaveItem?) {
+        saveAccounts.accountFor(saveItem = saveItem)?.let { hold(holder = holder, userId = it) }
+    }
+
+    override fun rememberSaveAccountOf(saveItem: AutofillSaveItem?) {
+        saveAccounts.remember(
+            saveItem = saveItem,
+            userId = authRepository.activeUserId ?: return,
+            knownUserIds = authRepository
+                .userStateFlow
+                .value
+                ?.accounts
+                .orEmpty()
+                .map { it.userId }
+                .toSet(),
         )
     }
 

@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Kombinert</string>
     <string name="multiwarden_combined_description">Alle opplåste kontoer samlet</string>
     <string name="multiwarden_save_to_account">Lagre i konto</string>
+    <string name="multiwarden_settings_accounts">Kontoer</string>
+    <string name="multiwarden_remember_save_account">Husk hvilken konto det lagres i</string>
+    <string name="multiwarden_remember_save_account_hint">Når du lagrer en ny pålogging, velger Multiwarden kontoen du brukte sist på det nettstedet. Du kan alltid velge en annen.</string>
     <string name="multiwarden_settings_interface">Utseende</string>
+    <string name="multiwarden_folder_shortcuts">Vis mappesnarveier og sortering over listen</string>
+    <string name="multiwarden_folder_shortcuts_hint">Mappene dine som brikker med ett klikk, og en knapp for å sortere Alle elementer etter navn eller dato.</string>
+    <string name="multiwarden_sort_items">Sorter elementer</string>
+    <string name="multiwarden_sort_name">Navn</string>
+    <string name="multiwarden_sort_modified">Nylig endret</string>
+    <string name="multiwarden_sort_created">Nylig lagt til</string>
+    <string name="multiwarden_sort_last_used">Nylig brukt</string>
     <string name="multiwarden_hide_premium_notices">Skjul Premium-meldinger</string>
     <string name="multiwarden_hide_premium_notices_hint">Skjuler bannere, tips og merker om oppgradering til Premium.</string>
     <string name="multiwarden_settings_about">Om Multiwarden</string>

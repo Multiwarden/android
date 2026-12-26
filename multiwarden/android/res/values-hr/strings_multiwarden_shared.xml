@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Kombinirano</string>
     <string name="multiwarden_combined_description">Svi otključani računi zajedno</string>
     <string name="multiwarden_save_to_account">Spremi u račun</string>
+    <string name="multiwarden_settings_accounts">Računi</string>
+    <string name="multiwarden_remember_save_account">Zapamti u koji račun spremaš</string>
+    <string name="multiwarden_remember_save_account_hint">Kada spremate novu prijavu, Multiwarden odabire račun koji ste prošli put koristili na tom web-mjestu. Uvijek možete odabrati drugi.</string>
     <string name="multiwarden_settings_interface">Izgled</string>
+    <string name="multiwarden_folder_shortcuts">Prikaži prečace mapa i sortiranje iznad popisa</string>
+    <string name="multiwarden_folder_shortcuts_hint">Vaše mape kao čipovi na jedan klik i gumb za sortiranje Svih stavki po nazivu ili datumu.</string>
+    <string name="multiwarden_sort_items">Sortiraj stavke</string>
+    <string name="multiwarden_sort_name">Naziv</string>
+    <string name="multiwarden_sort_modified">Nedavno izmijenjeno</string>
+    <string name="multiwarden_sort_created">Nedavno dodano</string>
+    <string name="multiwarden_sort_last_used">Nedavno korišteno</string>
     <string name="multiwarden_hide_premium_notices">Sakrij obavijesti o Premiumu</string>
     <string name="multiwarden_hide_premium_notices_hint">Skriva natpise, savjete i oznake za nadogradnju na Premium.</string>
     <string name="multiwarden_settings_about">O Multiwardenu</string>

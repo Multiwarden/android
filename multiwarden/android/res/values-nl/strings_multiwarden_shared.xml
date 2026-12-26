@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Gecombineerd</string>
     <string name="multiwarden_combined_description">Alle ontgrendelde accounts samen</string>
     <string name="multiwarden_save_to_account">Opslaan in account</string>
+    <string name="multiwarden_settings_accounts">Accounts</string>
+    <string name="multiwarden_remember_save_account">Onthoud in welk account je opslaat</string>
+    <string name="multiwarden_remember_save_account_hint">Sla je een nieuwe login op, dan kiest Multiwarden het account dat je de vorige keer op die website gebruikte. Je kunt altijd een ander account kiezen.</string>
     <string name="multiwarden_settings_interface">Weergave</string>
+    <string name="multiwarden_folder_shortcuts">Mapsnelkoppelingen en sorteren boven de lijst tonen</string>
+    <string name="multiwarden_folder_shortcuts_hint">Je mappen als knoppen die met één klik filteren, en een knop om Alle items op naam of datum te sorteren.</string>
+    <string name="multiwarden_sort_items">Items sorteren</string>
+    <string name="multiwarden_sort_name">Naam</string>
+    <string name="multiwarden_sort_modified">Laatst gewijzigd</string>
+    <string name="multiwarden_sort_created">Laatst toegevoegd</string>
+    <string name="multiwarden_sort_last_used">Laatst gebruikt</string>
     <string name="multiwarden_hide_premium_notices">Premium-meldingen verbergen</string>
     <string name="multiwarden_hide_premium_notices_hint">Verbergt Premium-upgradebanners, -tips en -labels.</string>
     <string name="multiwarden_settings_about">Over Multiwarden</string>

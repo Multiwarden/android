@@ -1,6 +1,7 @@
 package com.x8bit.bitwarden.multiwarden
 
 import android.os.Parcelable
+import com.x8bit.bitwarden.data.autofill.model.AutofillSaveItem
 import kotlinx.parcelize.Parcelize
 
 /**
@@ -64,6 +65,17 @@ interface MultiwardenActiveAccount {
     fun newItemAccounts(isAutofillSave: Boolean): MultiwardenNewItemAccounts?
 
     /**
+     * Makes the account that was last used for the website or app of [saveItem] active until
+     * [holder] is [released][release], so that the new login starts in that account.
+     */
+    fun holdSaveAccountOf(holder: Any, saveItem: AutofillSaveItem?)
+
+    /**
+     * Remembers that [saveItem] was saved in the active account.
+     */
+    fun rememberSaveAccountOf(saveItem: AutofillSaveItem?)
+
+    /**
      * A [MultiwardenActiveAccount] for a single account. Used as the default in Bitwarden's
      * classes, so their own tests keep testing Bitwarden's behaviour.
      */
@@ -78,6 +90,8 @@ interface MultiwardenActiveAccount {
         override fun prepareForCredentialOf(userId: String) = Unit
         override fun restoreHomeAccount() = Unit
         override fun newItemAccounts(isAutofillSave: Boolean): MultiwardenNewItemAccounts? = null
+        override fun holdSaveAccountOf(holder: Any, saveItem: AutofillSaveItem?) = Unit
+        override fun rememberSaveAccountOf(saveItem: AutofillSaveItem?) = Unit
     }
 }
 

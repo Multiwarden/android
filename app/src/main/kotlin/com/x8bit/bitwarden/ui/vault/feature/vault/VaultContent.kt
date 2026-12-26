@@ -26,12 +26,16 @@ import com.bitwarden.ui.platform.components.model.CardStyle
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.x8bit.bitwarden.data.platform.repository.model.VaultSection
+import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
+import com.x8bit.bitwarden.multiwarden.MultiwardenListOptions
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenVaultBar
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenMasterPasswordDialog
 import com.x8bit.bitwarden.ui.platform.components.listitem.BitwardenGroupItem
 import com.x8bit.bitwarden.ui.platform.composition.util.vfo1Foundation
 import com.x8bit.bitwarden.ui.vault.feature.itemlisting.model.ListingItemOverflowAction
 import com.x8bit.bitwarden.ui.vault.feature.vault.handlers.VaultHandlers
 import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.toImmutableList
 
 private const val TOTP_TYPES_COUNT: Int = 1
 private const val HIDDEN_TYPES_COUNT: Int = 2
@@ -47,6 +51,8 @@ fun VaultContent(
     collapsedSections: ImmutableSet<VaultSection>,
     vaultHandlers: VaultHandlers,
     modifier: Modifier = Modifier,
+    multiwardenListOptions: MultiwardenListOptions = MultiwardenListOptions(),
+    onMultiwardenItemSortSelect: (MultiwardenItemSort) -> Unit = {},
 ) {
     // Handles the master password prompt for the row click
     var masterPasswordRepromptItem by rememberSaveable {
@@ -129,6 +135,22 @@ fun VaultContent(
     LazyColumn(
         modifier = modifier,
     ) {
+        // Multiwarden: one-tap folders and the order of the items.
+        if (multiwardenListOptions.areShortcutsShown) {
+            item(key = "multiwarden_vault_bar") {
+                MultiwardenVaultBar(
+                    folders = state.folderItems.toImmutableList(),
+                    itemSort = multiwardenListOptions.itemSort,
+                    onFolderClick = vaultHandlers.folderClick,
+                    onItemSortSelect = onMultiwardenItemSortSelect,
+                    modifier = Modifier
+                        .animateItem()
+                        .fillMaxWidth()
+                        .standardHorizontalMargin(),
+                )
+            }
+        }
+
         actionCardState?.let {
             item(key = "action_card") {
                 Spacer(modifier = Modifier.height(height = 12.dp))

@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Gabungan</string>
     <string name="multiwarden_combined_description">Semua akun yang tidak terkunci</string>
     <string name="multiwarden_save_to_account">Simpan ke akun</string>
+    <string name="multiwarden_settings_accounts">Akun</string>
+    <string name="multiwarden_remember_save_account">Ingat akun tempat menyimpan</string>
+    <string name="multiwarden_remember_save_account_hint">Saat Anda menyimpan login baru, Multiwarden memilih akun yang terakhir Anda gunakan di situs tersebut. Anda selalu bisa memilih akun lain.</string>
     <string name="multiwarden_settings_interface">Tampilan</string>
+    <string name="multiwarden_folder_shortcuts">Tampilkan pintasan folder dan pengurutan di atas daftar</string>
+    <string name="multiwarden_folder_shortcuts_hint">Folder Anda sebagai chip sekali klik, dan tombol untuk mengurutkan Semua item berdasarkan nama atau tanggal.</string>
+    <string name="multiwarden_sort_items">Urutkan item</string>
+    <string name="multiwarden_sort_name">Nama</string>
+    <string name="multiwarden_sort_modified">Baru diubah</string>
+    <string name="multiwarden_sort_created">Baru ditambahkan</string>
+    <string name="multiwarden_sort_last_used">Baru digunakan</string>
     <string name="multiwarden_hide_premium_notices">Sembunyikan pemberitahuan Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Menyembunyikan banner, tips, dan lencana peningkatan ke Premium.</string>
     <string name="multiwarden_settings_about">Tentang Multiwarden</string>

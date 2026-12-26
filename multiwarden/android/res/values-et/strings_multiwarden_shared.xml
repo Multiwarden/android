@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Ühendatud</string>
     <string name="multiwarden_combined_description">Kõik lukust avatud kontod koos</string>
     <string name="multiwarden_save_to_account">Salvesta kontole</string>
+    <string name="multiwarden_settings_accounts">Kontod</string>
+    <string name="multiwarden_remember_save_account">Jäta meelde, millisesse kontosse salvestada</string>
+    <string name="multiwarden_remember_save_account_hint">Kui salvestad uue sisselogimise, valib Multiwarden konto, mida sellel saidil eelmisel korral kasutasid. Alati saad valida ka teise konto.</string>
     <string name="multiwarden_settings_interface">Välimus</string>
+    <string name="multiwarden_folder_shortcuts">Näita kaustade otseteid ja sortimist loendi kohal</string>
+    <string name="multiwarden_folder_shortcuts_hint">Sinu kaustad ühe klõpsuga kiipidena ja nupp, millega sortida Kõik kirjed nime või kuupäeva järgi.</string>
+    <string name="multiwarden_sort_items">Sordi kirjed</string>
+    <string name="multiwarden_sort_name">Nimi</string>
+    <string name="multiwarden_sort_modified">Hiljuti muudetud</string>
+    <string name="multiwarden_sort_created">Hiljuti lisatud</string>
+    <string name="multiwarden_sort_last_used">Hiljuti kasutatud</string>
     <string name="multiwarden_hide_premium_notices">Peida Premiumi teated</string>
     <string name="multiwarden_hide_premium_notices_hint">Peidab Premiumile üleminekut pakkuvad bännerid, nõuanded ja märgid.</string>
     <string name="multiwarden_settings_about">Multiwardeni teave</string>

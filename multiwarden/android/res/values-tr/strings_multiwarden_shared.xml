@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Birleşik</string>
     <string name="multiwarden_combined_description">Kilidi açık tüm hesaplar birlikte</string>
     <string name="multiwarden_save_to_account">Hesaba kaydet</string>
+    <string name="multiwarden_settings_accounts">Hesaplar</string>
+    <string name="multiwarden_remember_save_account">Hangi hesaba kaydedileceğini hatırla</string>
+    <string name="multiwarden_remember_save_account_hint">Yeni bir giriş bilgisini kaydettiğinizde Multiwarden, o sitede en son kullandığınız hesabı seçer. Her zaman başka bir hesap seçebilirsiniz.</string>
     <string name="multiwarden_settings_interface">Görünüm</string>
+    <string name="multiwarden_folder_shortcuts">Klasör kısayollarını ve sıralamayı listenin üstünde göster</string>
+    <string name="multiwarden_folder_shortcuts_hint">Klasörleriniz tek tıklamalık çipler olarak ve Tüm öğeleri ada veya tarihe göre sıralamak için bir düğme.</string>
+    <string name="multiwarden_sort_items">Öğeleri sırala</string>
+    <string name="multiwarden_sort_name">Ad</string>
+    <string name="multiwarden_sort_modified">Son değiştirilenler</string>
+    <string name="multiwarden_sort_created">Son eklenenler</string>
+    <string name="multiwarden_sort_last_used">Son kullanılanlar</string>
     <string name="multiwarden_hide_premium_notices">Premium bildirimlerini gizle</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium yükseltme afişlerini, ipuçlarını ve rozetlerini gizler.</string>
     <string name="multiwarden_settings_about">Multiwarden hakkında</string>

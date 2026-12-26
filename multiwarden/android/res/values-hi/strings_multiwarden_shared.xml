@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">संयुक्त</string>
     <string name="multiwarden_combined_description">सभी अनलॉक खाते एक साथ</string>
     <string name="multiwarden_save_to_account">खाते में सहेजें</string>
+    <string name="multiwarden_settings_accounts">खाते</string>
+    <string name="multiwarden_remember_save_account">याद रखें कि किस खाते में सहेजना है</string>
+    <string name="multiwarden_remember_save_account_hint">नया लॉगिन सहेजते समय Multiwarden वह खाता चुनता है जिसका आपने उस साइट पर पिछली बार उपयोग किया था। आप कभी भी कोई दूसरा खाता चुन सकते हैं।</string>
     <string name="multiwarden_settings_interface">दिखावट</string>
+    <string name="multiwarden_folder_shortcuts">सूची के ऊपर फ़ोल्डर शॉर्टकट और क्रम दिखाएँ</string>
+    <string name="multiwarden_folder_shortcuts_hint">आपके फ़ोल्डर एक क्लिक वाले चिप के रूप में, और सभी आइटम को नाम या तारीख के अनुसार क्रमबद्ध करने का एक बटन।</string>
+    <string name="multiwarden_sort_items">आइटम क्रमबद्ध करें</string>
+    <string name="multiwarden_sort_name">नाम</string>
+    <string name="multiwarden_sort_modified">हाल ही में बदले गए</string>
+    <string name="multiwarden_sort_created">हाल ही में जोड़े गए</string>
+    <string name="multiwarden_sort_last_used">हाल ही में उपयोग किए गए</string>
     <string name="multiwarden_hide_premium_notices">Premium सूचनाएँ छिपाएँ</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium में अपग्रेड करने वाले बैनर, सुझाव और बैज छिपाता है।</string>
     <string name="multiwarden_settings_about">Multiwarden के बारे में</string>

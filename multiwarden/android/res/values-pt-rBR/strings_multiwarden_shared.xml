@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">Combinada</string>
     <string name="multiwarden_combined_description">Todas as contas desbloqueadas juntas</string>
     <string name="multiwarden_save_to_account">Salvar na conta</string>
+    <string name="multiwarden_settings_accounts">Contas</string>
+    <string name="multiwarden_remember_save_account">Lembrar em qual conta salvar</string>
+    <string name="multiwarden_remember_save_account_hint">Quando você salva um novo login, o Multiwarden escolhe a conta que você usou da última vez naquele site. Você sempre pode escolher outra.</string>
     <string name="multiwarden_settings_interface">Aparência</string>
+    <string name="multiwarden_folder_shortcuts">Mostrar atalhos de pastas e ordenação acima da lista</string>
+    <string name="multiwarden_folder_shortcuts_hint">Suas pastas como chips de um clique e um botão para ordenar Todos os itens por nome ou por data.</string>
+    <string name="multiwarden_sort_items">Ordenar itens</string>
+    <string name="multiwarden_sort_name">Nome</string>
+    <string name="multiwarden_sort_modified">Modificados recentemente</string>
+    <string name="multiwarden_sort_created">Adicionados recentemente</string>
+    <string name="multiwarden_sort_last_used">Usados recentemente</string>
     <string name="multiwarden_hide_premium_notices">Ocultar avisos do Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Oculta banners, dicas e selos de upgrade para o Premium.</string>
     <string name="multiwarden_settings_about">Sobre o Multiwarden</string>

@@ -5,7 +5,17 @@
     <string name="multiwarden_combined">కలిపి</string>
     <string name="multiwarden_combined_description">అన్‌లాక్ చేసిన అన్ని ఖాతాలు కలిపి</string>
     <string name="multiwarden_save_to_account">ఖాతాలో సేవ్ చేయండి</string>
+    <string name="multiwarden_settings_accounts">ఖాతాలు</string>
+    <string name="multiwarden_remember_save_account">ఏ ఖాతాలో సేవ్ చేయాలో గుర్తుంచుకోండి</string>
+    <string name="multiwarden_remember_save_account_hint">కొత్త లాగిన్‌ను సేవ్ చేసేటప్పుడు, ఆ సైట్‌లో మీరు గత సారి ఉపయోగించిన ఖాతాను Multiwarden ఎంచుకుంటుంది. మీరు ఎప్పుడైనా వేరే ఖాతాను ఎంచుకోవచ్చు.</string>
     <string name="multiwarden_settings_interface">రూపం</string>
+    <string name="multiwarden_folder_shortcuts">జాబితా పైన ఫోల్డర్ షార్ట్‌కట్‌లు మరియు క్రమీకరణను చూపించు</string>
+    <string name="multiwarden_folder_shortcuts_hint">మీ ఫోల్డర్‌లు ఒక్క క్లిక్ చిప్‌లుగా, మరియు అన్ని అంశాలను పేరు లేదా తేదీ ప్రకారం క్రమీకరించే బటన్.</string>
+    <string name="multiwarden_sort_items">అంశాలను క్రమీకరించు</string>
+    <string name="multiwarden_sort_name">పేరు</string>
+    <string name="multiwarden_sort_modified">ఇటీవల మార్చినవి</string>
+    <string name="multiwarden_sort_created">ఇటీవల జోడించినవి</string>
+    <string name="multiwarden_sort_last_used">ఇటీవల ఉపయోగించినవి</string>
     <string name="multiwarden_hide_premium_notices">Premium నోటీసులను దాచండి</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium అప్‌గ్రేడ్ బ్యానర్‌లు, సూచనలు మరియు బ్యాడ్జ్‌లను దాచుతుంది.</string>
     <string name="multiwarden_settings_about">Multiwarden గురించి</string>
