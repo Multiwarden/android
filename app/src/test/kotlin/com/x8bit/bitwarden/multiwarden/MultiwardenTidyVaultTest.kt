@@ -18,12 +18,15 @@ import io.mockk.coVerify
 import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class MultiwardenTidyVaultTest {
     private val authRepository: AuthRepository = mockk {
         every { userStateFlow } returns MutableStateFlow<UserState?>(
@@ -56,17 +59,19 @@ class MultiwardenTidyVaultTest {
     private val activeAccount: MultiwardenActiveAccount = mockk(relaxed = true) {
         every { hold(holder = any(), userId = any()) } returns true
     }
+    // The flow runs on the io dispatcher, which has to share the test's scheduler.
+    private val testDispatcher = UnconfinedTestDispatcher()
     private val tidyVault = MultiwardenTidyVault(
         authRepository = authRepository,
         vaultRepository = vaultRepository,
         vaultDiskSource = vaultDiskSource,
         vaultSdkSource = vaultSdkSource,
         activeAccount = activeAccount,
-        dispatcherManager = FakeDispatcherManager(),
+        dispatcherManager = FakeDispatcherManager(io = testDispatcher),
     )
 
     @Test
-    fun `ciphersFlow should have the items of every unlocked account`() = runTest {
+    fun `ciphersFlow should have the items of every unlocked account`() = runTest(testDispatcher) {
         tidyVault.ciphersFlow.test {
             assertEquals(
                 listOf(
