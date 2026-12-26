@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Pamatovat si, do kterého účtu ukládat</string>
     <string name="multiwarden_remember_save_account_hint">Když ukládáte nové přihlášení, Multiwarden vybere účet, který jste na tomto webu použili naposledy. Vždy můžete zvolit jiný.</string>
     <string name="multiwarden_settings_interface">Vzhled</string>
-    <string name="multiwarden_folder_shortcuts">Zobrazit zkratky složek a řazení nad seznamem</string>
-    <string name="multiwarden_folder_shortcuts_hint">Vaše složky jako čipy na jedno kliknutí a tlačítko pro řazení Všech položek podle názvu nebo data.</string>
     <string name="multiwarden_sort_items">Seřadit položky</string>
     <string name="multiwarden_sort_name">Název</string>
     <string name="multiwarden_sort_modified">Nedávno změněné</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Skrýt upozornění na Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Skryje bannery, tipy a odznaky pro upgrade na Premium.</string>
     <string name="multiwarden_tidy_title">Uklidit trezor</string>
-    <string name="multiwarden_tidy_hint">Najděte duplikáty, staré hesla a položky, kterým brzy vyprší platnost.</string>
-    <string name="multiwarden_tidy_intro">Duplikáty, stará hesla a položky, kterým brzy vyprší platnost.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplikáty, stará hesla a položky, kterým brzy vyprší platnost, ve všech odemčených účtech.</string>
     <string name="multiwarden_duplicates">Duplikáty</string>
     <string name="multiwarden_no_duplicates">Nebyla nalezena žádná duplicitní přihlášení.</string>
     <string name="multiwarden_duplicates_hint">Přihlášení pro stejný web a uživatelské jméno. Sloučení ponechá nejnovější kopii, přidá do ní weby ostatních kopií a ostatní kopie ve stejném účtu přesune do koše.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Sloučeno. Kopie přesunuté do koše: %1$s.</string>
     <string name="multiwarden_changed">Změněno %1$s</string>
     <string name="multiwarden_show_all">Zobrazit vše (%1$s)</string>
-    <string name="multiwarden_expiring">Brzy vyprší</string>
-    <string name="multiwarden_expiring_hint">Přidejte vlastní pole s názvem „Expires“ a datem, například 2027-01-31, a 30 dní předem vám to zde připomeneme.</string>
-    <string name="multiwarden_expires_on">Vyprší %1$s</string>
-    <string name="multiwarden_old_passwords">Stará hesla</string>
-    <string name="multiwarden_no_old_passwords">Všechna hesla byla změněna během posledních 12 měsíců.</string>
-    <string name="multiwarden_old_passwords_hint">Hesla, která nebyla změněna déle než 12 měsíců.</string>
-    <string name="multiwarden_password_since">Beze změny od %1$s</string>
     <string name="multiwarden_settings_about">O aplikaci Multiwarden</string>
     <string name="multiwarden_settings_version">Verze</string>
     <string name="multiwarden_settings_based_on">Založeno na Bitwardenu</string>

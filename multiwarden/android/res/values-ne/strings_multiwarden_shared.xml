@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">कुन खातामा सुरक्षित गर्ने भनेर सम्झनुहोस्</string>
     <string name="multiwarden_remember_save_account_hint">नयाँ लगइन सुरक्षित गर्दा Multiwarden ले त्यो साइटमा तपाईंले पछिल्लो पटक प्रयोग गरेको खाता छान्छ। तपाईं जहिले पनि अर्को खाता छान्न सक्नुहुन्छ।</string>
     <string name="multiwarden_settings_interface">रूप</string>
-    <string name="multiwarden_folder_shortcuts">सूचीमाथि फोल्डर सर्टकट र क्रमबद्धता देखाउनुहोस्</string>
-    <string name="multiwarden_folder_shortcuts_hint">तपाईंका फोल्डरहरू एक क्लिकका चिपका रूपमा, र सबै वस्तुहरू नाम वा मितिअनुसार क्रमबद्ध गर्ने बटन।</string>
     <string name="multiwarden_sort_items">वस्तुहरू क्रमबद्ध गर्नुहोस्</string>
     <string name="multiwarden_sort_name">नाम</string>
     <string name="multiwarden_sort_modified">हालै परिवर्तन गरिएका</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium सूचनाहरू लुकाउनुहोस्</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium मा अपग्रेड गर्ने ब्यानर, सुझाव र ब्याजहरू लुकाउँछ।</string>
     <string name="multiwarden_tidy_title">भल्ट मिलाउनुहोस्</string>
-    <string name="multiwarden_tidy_hint">दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू खोज्नुहोस्।</string>
-    <string name="multiwarden_tidy_intro">दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू।</string>
-    <string name="multiwarden_tidy_intro_accounts">अनलक गरिएका सबै खाताहरूमा दोहोरिएका, पुराना पासवर्ड र चाँडै म्याद सकिने वस्तुहरू।</string>
     <string name="multiwarden_duplicates">दोहोरिएका</string>
     <string name="multiwarden_no_duplicates">कुनै दोहोरिएको लगइन भेटिएन।</string>
     <string name="multiwarden_duplicates_hint">एउटै वेबसाइट र प्रयोगकर्ता नामका लगइनहरू। मर्ज गर्दा सबैभन्दा नयाँ प्रति राखिन्छ, अरू प्रतिका वेबसाइटहरू त्यसमा थपिन्छन् र एउटै खाताका अरू प्रतिहरू रद्दीटोकरीमा सारिन्छन्।</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">मर्ज भयो। %1$s प्रति रद्दीटोकरीमा सारियो।</string>
     <string name="multiwarden_changed">%1$s मा परिवर्तन गरियो</string>
     <string name="multiwarden_show_all">सबै देखाउनुहोस् (%1$s)</string>
-    <string name="multiwarden_expiring">म्याद सकिँदै</string>
-    <string name="multiwarden_expiring_hint">\"Expires\" नामको अनुकूल फिल्ड मितिसहित थप्नुहोस्, जस्तै 2027-01-31, ताकि 30 दिनअघि यहाँ सम्झाइयोस्।</string>
-    <string name="multiwarden_expires_on">%1$s मा म्याद सकिन्छ</string>
-    <string name="multiwarden_old_passwords">पुराना पासवर्ड</string>
-    <string name="multiwarden_no_old_passwords">हरेक पासवर्ड पछिल्लो 12 महिनामा परिवर्तन भएको छ।</string>
-    <string name="multiwarden_old_passwords_hint">12 महिनाभन्दा बढी समयदेखि परिवर्तन नभएका पासवर्डहरू।</string>
-    <string name="multiwarden_password_since">%1$s देखि अपरिवर्तित</string>
     <string name="multiwarden_settings_about">Multiwarden बारे</string>
     <string name="multiwarden_settings_version">संस्करण</string>
     <string name="multiwarden_settings_based_on">Bitwarden मा आधारित</string>

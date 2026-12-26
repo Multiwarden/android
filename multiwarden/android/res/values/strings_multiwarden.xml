@@ -21,10 +21,6 @@
     <string name="multiwarden_remember_save_account_hint">When you save a new login, Multiwarden picks the account you used last time on that website. You can always choose a different one.</string>
     <!-- multiwardenInterfaceSection -->
     <string name="multiwarden_settings_interface">Interface</string>
-    <!-- multiwardenFolderShortcutsSetting -->
-    <string name="multiwarden_folder_shortcuts">Show folder shortcuts and sorting above the list</string>
-    <!-- multiwardenFolderShortcutsHint -->
-    <string name="multiwarden_folder_shortcuts_hint">Your folders as one-click chips, and a button to sort All items by name or by date.</string>
     <!-- multiwardenSortItems: the button and the title of its menu. -->
     <string name="multiwarden_sort_items">Sort items</string>
     <!-- multiwardenSortName -->
@@ -41,12 +37,6 @@
     <string name="multiwarden_hide_premium_notices_hint">Hides Premium upgrade banners, spotlights and badges.</string>
     <!-- multiwardenTidyTitle -->
     <string name="multiwarden_tidy_title">Tidy up vault</string>
-    <!-- multiwardenTidyButtonHint -->
-    <string name="multiwarden_tidy_hint">Find duplicates, old passwords and items that are about to expire.</string>
-    <!-- multiwardenTidyIntro -->
-    <string name="multiwarden_tidy_intro">Duplicates, old passwords and items that are about to expire.</string>
-    <!-- multiwardenTidyIntroAccounts -->
-    <string name="multiwarden_tidy_intro_accounts">Duplicates, old passwords and items that are about to expire, across all unlocked accounts.</string>
     <!-- multiwardenDuplicates -->
     <string name="multiwarden_duplicates">Duplicates</string>
     <!-- multiwardenNoDuplicates -->
@@ -69,20 +59,6 @@
     <string name="multiwarden_changed">Changed %1$s</string>
     <!-- multiwardenShowAll -->
     <string name="multiwarden_show_all">Show all (%1$s)</string>
-    <!-- multiwardenExpiring -->
-    <string name="multiwarden_expiring">Expiring</string>
-    <!-- multiwardenExpiringHint -->
-    <string name="multiwarden_expiring_hint">Add a custom field named \"Expires\" with a date, such as 2027-01-31, to be reminded here 30 days before.</string>
-    <!-- multiwardenExpiresOn -->
-    <string name="multiwarden_expires_on">Expires %1$s</string>
-    <!-- multiwardenOldPasswords -->
-    <string name="multiwarden_old_passwords">Old passwords</string>
-    <!-- multiwardenNoOldPasswords -->
-    <string name="multiwarden_no_old_passwords">Every password has changed in the last 12 months.</string>
-    <!-- multiwardenOldPasswordsHint -->
-    <string name="multiwarden_old_passwords_hint">Passwords that haven\'t changed in more than 12 months.</string>
-    <!-- multiwardenPasswordSince -->
-    <string name="multiwarden_password_since">Unchanged since %1$s</string>
     <!-- multiwardenAboutSection -->
     <string name="multiwarden_settings_about">About Multiwarden</string>
     <!-- multiwardenVersion -->

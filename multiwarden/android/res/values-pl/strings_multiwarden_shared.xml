@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Zapamiętaj, na którym koncie zapisywać</string>
     <string name="multiwarden_remember_save_account_hint">Gdy zapisujesz nowe dane logowania, Multiwarden wybiera konto, którego ostatnio używano na tej witrynie. Zawsze możesz wybrać inne.</string>
     <string name="multiwarden_settings_interface">Wygląd</string>
-    <string name="multiwarden_folder_shortcuts">Pokaż skróty folderów i sortowanie nad listą</string>
-    <string name="multiwarden_folder_shortcuts_hint">Twoje foldery jako chipy dostępne jednym kliknięciem oraz przycisk do sortowania Wszystkich elementów według nazwy lub daty.</string>
     <string name="multiwarden_sort_items">Sortuj elementy</string>
     <string name="multiwarden_sort_name">Nazwa</string>
     <string name="multiwarden_sort_modified">Ostatnio zmienione</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Ukryj powiadomienia Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Ukrywa banery, wskazówki i plakietki zachęcające do Premium.</string>
     <string name="multiwarden_tidy_title">Uporządkuj sejf</string>
-    <string name="multiwarden_tidy_hint">Znajdź duplikaty, stare hasła i elementy, które wkrótce wygasną.</string>
-    <string name="multiwarden_tidy_intro">Duplikaty, stare hasła i elementy, które wkrótce wygasną.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplikaty, stare hasła i elementy, które wkrótce wygasną, we wszystkich odblokowanych kontach.</string>
     <string name="multiwarden_duplicates">Duplikaty</string>
     <string name="multiwarden_no_duplicates">Nie znaleziono zduplikowanych danych logowania.</string>
     <string name="multiwarden_duplicates_hint">Dane logowania do tej samej strony i z tą samą nazwą użytkownika. Scal zachowuje najnowszą kopię, dodaje do niej strony z pozostałych kopii i przenosi pozostałe kopie z tego samego konta do kosza.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Scalono. Przeniesiono kopie do kosza: %1$s.</string>
     <string name="multiwarden_changed">Zmieniono %1$s</string>
     <string name="multiwarden_show_all">Pokaż wszystkie (%1$s)</string>
-    <string name="multiwarden_expiring">Wygasające</string>
-    <string name="multiwarden_expiring_hint">Dodaj pole niestandardowe o nazwie „Expires” z datą, np. 2027-01-31, aby otrzymać tu przypomnienie 30 dni wcześniej.</string>
-    <string name="multiwarden_expires_on">Wygasa %1$s</string>
-    <string name="multiwarden_old_passwords">Stare hasła</string>
-    <string name="multiwarden_no_old_passwords">Każde hasło zostało zmienione w ciągu ostatnich 12 miesięcy.</string>
-    <string name="multiwarden_old_passwords_hint">Hasła, które nie były zmieniane od ponad 12 miesięcy.</string>
-    <string name="multiwarden_password_since">Bez zmian od %1$s</string>
     <string name="multiwarden_settings_about">O Multiwarden</string>
     <string name="multiwarden_settings_version">Wersja</string>
     <string name="multiwarden_settings_based_on">Oparty na Bitwarden</string>

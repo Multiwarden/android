@@ -16,10 +16,6 @@ import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.multiwarden.MultiwardenTidyVault
 import com.x8bit.bitwarden.multiwarden.OwnedCipher
 import com.x8bit.bitwarden.multiwarden.findDuplicateGroups
-import com.x8bit.bitwarden.multiwarden.findExpiring
-import com.x8bit.bitwarden.multiwarden.findOldPasswords
-import com.x8bit.bitwarden.multiwarden.minusMonths
-import com.x8bit.bitwarden.multiwarden.passwordChangedAt
 import com.x8bit.bitwarden.multiwarden.toMergePlanOrNull
 import com.x8bit.bitwarden.ui.vault.model.VaultItemCipherType
 import com.x8bit.bitwarden.ui.vault.util.toVaultItemCipherType
@@ -30,13 +26,9 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Clock
-import java.time.LocalDate
 import java.time.format.FormatStyle
 import java.time.temporal.TemporalAccessor
 import javax.inject.Inject
-
-private const val OLD_PASSWORD_MONTHS: Long = 12
-private const val EXPIRING_DAYS: Long = 30
 
 /**
  * Multiwarden: view model for Settings → Multiwarden → Tidy up vault.
@@ -160,31 +152,8 @@ class MultiwardenTidyViewModel @Inject constructor(
         mutableStateFlow.update { state ->
             state.copy(
                 isLoading = false,
-                hasSeveralAccounts = multiAccountVault.otherUnlockedAccounts().isNotEmpty(),
                 duplicates = groups.map { it.toState() },
                 mergeableCount = plans.size,
-                expiring = action
-                    .ciphers
-                    .findExpiring(limit = LocalDate.now(clock).plusDays(EXPIRING_DAYS))
-                    .mapNotNull { (item, expires) ->
-                        item.toStateOrNull(
-                            labelRes = R.string.multiwarden_expires_on,
-                            date = expires,
-                        )
-                    },
-                oldPasswords = action
-                    .ciphers
-                    .findOldPasswords(
-                        cutoff = clock
-                            .instant()
-                            .minusMonths(months = OLD_PASSWORD_MONTHS, zone = clock.zone),
-                    )
-                    .mapNotNull {
-                        it.toStateOrNull(
-                            labelRes = R.string.multiwarden_password_since,
-                            date = it.cipher.passwordChangedAt,
-                        )
-                    },
             )
         }
     }
@@ -231,11 +200,8 @@ class MultiwardenTidyViewModel @Inject constructor(
  */
 data class MultiwardenTidyState(
     val isLoading: Boolean = true,
-    val hasSeveralAccounts: Boolean = false,
     val duplicates: List<Group> = emptyList(),
     val mergeableCount: Int = 0,
-    val expiring: List<Item> = emptyList(),
-    val oldPasswords: List<Item> = emptyList(),
     val dialog: Dialog? = null,
 ) {
     /**
@@ -250,7 +216,7 @@ data class MultiwardenTidyState(
     )
 
     /**
-     * An item in one of the lists.
+     * An item in a [Group].
      */
     data class Item(
         val id: String,

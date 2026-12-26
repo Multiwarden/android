@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -58,7 +57,7 @@ private const val PREVIEW_COUNT: Int = 5
 
 /**
  * Multiwarden: Settings → Multiwarden → Tidy up vault. Duplicate logins across every unlocked
- * account, items that expire and old passwords.
+ * account, with a merge for the copies in the same account.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -147,46 +146,12 @@ private fun MultiwardenTidyContent(
     modifier: Modifier = Modifier,
 ) {
     var areAllDuplicatesShown by rememberSaveable { mutableStateOf(value = false) }
-    var areAllExpiringShown by rememberSaveable { mutableStateOf(value = false) }
-    var areAllOldPasswordsShown by rememberSaveable { mutableStateOf(value = false) }
     LazyColumn(modifier = modifier) {
-        item(key = "intro") {
-            Hint(
-                textRes = if (state.hasSeveralAccounts) {
-                    R.string.multiwarden_tidy_intro_accounts
-                } else {
-                    R.string.multiwarden_tidy_intro
-                },
-            )
-        }
-
         duplicatesSection(
             state = state,
             onAction = onAction,
             areAllShown = areAllDuplicatesShown,
             onShowAllClick = { areAllDuplicatesShown = true },
-        )
-
-        itemsSection(
-            titleRes = R.string.multiwarden_expiring,
-            hintRes = R.string.multiwarden_expiring_hint.takeIf { state.expiring.isEmpty() },
-            items = state.expiring,
-            onAction = onAction,
-            areAllShown = areAllExpiringShown,
-            onShowAllClick = { areAllExpiringShown = true },
-        )
-
-        itemsSection(
-            titleRes = R.string.multiwarden_old_passwords,
-            hintRes = if (state.oldPasswords.isEmpty()) {
-                R.string.multiwarden_no_old_passwords
-            } else {
-                R.string.multiwarden_old_passwords_hint
-            },
-            items = state.oldPasswords,
-            onAction = onAction,
-            areAllShown = areAllOldPasswordsShown,
-            onShowAllClick = { areAllOldPasswordsShown = true },
         )
 
         item(key = "bottom_padding") {
@@ -238,38 +203,6 @@ private fun LazyListScope.duplicatesSection(
     showAllButton(
         key = "duplicates",
         count = state.duplicates.size,
-        areAllShown = areAllShown,
-        onClick = onShowAllClick,
-    )
-}
-
-@Suppress("LongParameterList")
-private fun LazyListScope.itemsSection(
-    @StringRes titleRes: Int,
-    @StringRes hintRes: Int?,
-    items: List<MultiwardenTidyState.Item>,
-    onAction: (MultiwardenTidyAction) -> Unit,
-    areAllShown: Boolean,
-    onShowAllClick: () -> Unit,
-) {
-    item(key = titleRes) {
-        SectionHeader(labelRes = titleRes, count = items.size)
-        hintRes?.let { Hint(textRes = it) }
-    }
-    val shownItems = if (areAllShown) items else items.take(n = PREVIEW_COUNT)
-    itemsIndexed(
-        items = shownItems,
-        key = { _, item -> "${titleRes}_${item.userId}_${item.id}" },
-    ) { index, item ->
-        ItemRow(
-            item = item,
-            cardStyle = shownItems.toListItemCardStyle(index = index),
-            onAction = onAction,
-        )
-    }
-    showAllButton(
-        key = titleRes.toString(),
-        count = items.size,
         areAllShown = areAllShown,
         onClick = onShowAllClick,
     )

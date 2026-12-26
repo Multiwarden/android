@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Запамти у који налог чуваш</string>
     <string name="multiwarden_remember_save_account_hint">Када сачувате нову пријаву, Multiwarden бира налог који сте прошли пут користили на том сајту. Увек можете изабрати други.</string>
     <string name="multiwarden_settings_interface">Изглед</string>
-    <string name="multiwarden_folder_shortcuts">Прикажи пречице фасцикли и сортирање изнад листе</string>
-    <string name="multiwarden_folder_shortcuts_hint">Ваше фасцикле као чипови на један клик и дугме за сортирање Свих ставки по имену или датуму.</string>
     <string name="multiwarden_sort_items">Сортирај ставке</string>
     <string name="multiwarden_sort_name">Име</string>
     <string name="multiwarden_sort_modified">Недавно измењено</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Сакриј обавештења о Premium-у</string>
     <string name="multiwarden_hide_premium_notices_hint">Сакрива банере, савете и ознаке за надоградњу на Premium.</string>
     <string name="multiwarden_tidy_title">Среди сеф</string>
-    <string name="multiwarden_tidy_hint">Пронађите дупликате, старе лозинке и ставке којима ускоро истиче важење.</string>
-    <string name="multiwarden_tidy_intro">Дупликати, старе лозинке и ставке којима ускоро истиче важење.</string>
-    <string name="multiwarden_tidy_intro_accounts">Дупликати, старе лозинке и ставке којима ускоро истиче важење, у свим откључаним налозима.</string>
     <string name="multiwarden_duplicates">Дупликати</string>
     <string name="multiwarden_no_duplicates">Нису пронађене дуплиране пријаве.</string>
     <string name="multiwarden_duplicates_hint">Пријаве за исти веб-сајт и корисничко име. Спајање задржава најновију копију, додаје јој веб-сајтове осталих копија и премешта остале копије у истом налогу у отпад.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Спојено. Копије премештене у отпад: %1$s.</string>
     <string name="multiwarden_changed">Измењено %1$s</string>
     <string name="multiwarden_show_all">Прикажи све (%1$s)</string>
-    <string name="multiwarden_expiring">Ускоро истиче</string>
-    <string name="multiwarden_expiring_hint">Додајте прилагођено поље под именом „Expires” са датумом, нпр. 2027-01-31, да вас овде подсетимо 30 дана раније.</string>
-    <string name="multiwarden_expires_on">Истиче %1$s</string>
-    <string name="multiwarden_old_passwords">Старе лозинке</string>
-    <string name="multiwarden_no_old_passwords">Све лозинке су промењене у последњих 12 месеци.</string>
-    <string name="multiwarden_old_passwords_hint">Лозинке које нису промењене више од 12 месеци.</string>
-    <string name="multiwarden_password_since">Непромењено од %1$s</string>
     <string name="multiwarden_settings_about">О Multiwarden-у</string>
     <string name="multiwarden_settings_version">Верзија</string>
     <string name="multiwarden_settings_based_on">Засновано на Bitwarden-у</string>

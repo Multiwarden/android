@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">कोणत्या खात्यात जतन करायचे ते लक्षात ठेवा</string>
     <string name="multiwarden_remember_save_account_hint">नवीन लॉगिन जतन करताना, Multiwarden त्या साइटवर तुम्ही मागच्या वेळी वापरलेले खाते निवडते. तुम्ही नेहमी दुसरे खाते निवडू शकता.</string>
     <string name="multiwarden_settings_interface">स्वरूप</string>
-    <string name="multiwarden_folder_shortcuts">सूचीच्या वर फोल्डर शॉर्टकट आणि क्रमवारी दाखवा</string>
-    <string name="multiwarden_folder_shortcuts_hint">तुमचे फोल्डर एका क्लिकच्या चिप म्हणून, आणि सर्व आयटम नाव किंवा तारखेनुसार क्रमवारी लावण्यासाठी एक बटण.</string>
     <string name="multiwarden_sort_items">आयटमची क्रमवारी लावा</string>
     <string name="multiwarden_sort_name">नाव</string>
     <string name="multiwarden_sort_modified">अलीकडे बदललेले</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium सूचना लपवा</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium मध्ये अपग्रेड करण्याचे बॅनर, टिपा आणि बॅज लपवते.</string>
     <string name="multiwarden_tidy_title">तिजोरी नीटनेटकी करा</string>
-    <string name="multiwarden_tidy_hint">डुप्लिकेट, जुने पासवर्ड आणि लवकरच कालबाह्य होणारे आयटम शोधा.</string>
-    <string name="multiwarden_tidy_intro">डुप्लिकेट, जुने पासवर्ड आणि लवकरच कालबाह्य होणारे आयटम.</string>
-    <string name="multiwarden_tidy_intro_accounts">सर्व अनलॉक खात्यांमधील डुप्लिकेट, जुने पासवर्ड आणि लवकरच कालबाह्य होणारे आयटम.</string>
     <string name="multiwarden_duplicates">डुप्लिकेट</string>
     <string name="multiwarden_no_duplicates">कोणतेही डुप्लिकेट लॉगिन सापडले नाहीत.</string>
     <string name="multiwarden_duplicates_hint">एकाच वेबसाइट आणि वापरकर्ता नावासाठीचे लॉगिन. एकत्र केल्याने सर्वात नवीन प्रत ठेवली जाते, इतर प्रतींच्या वेबसाइट तिच्यात जोडल्या जातात आणि त्याच खात्यातील इतर प्रती कचऱ्यात हलवल्या जातात.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">एकत्र केले. %1$s प्रती कचऱ्यात हलवल्या.</string>
     <string name="multiwarden_changed">%1$s रोजी बदलले</string>
     <string name="multiwarden_show_all">सर्व दाखवा (%1$s)</string>
-    <string name="multiwarden_expiring">लवकरच कालबाह्य</string>
-    <string name="multiwarden_expiring_hint">\"Expires\" नावाचे सानुकूल फील्ड तारखेसह जोडा, उदा. 2027-01-31, म्हणजे 30 दिवस आधी इथे आठवण करून दिली जाईल.</string>
-    <string name="multiwarden_expires_on">%1$s रोजी कालबाह्य</string>
-    <string name="multiwarden_old_passwords">जुने पासवर्ड</string>
-    <string name="multiwarden_no_old_passwords">प्रत्येक पासवर्ड गेल्या 12 महिन्यांत बदलला आहे.</string>
-    <string name="multiwarden_old_passwords_hint">12 महिन्यांपेक्षा जास्त काळ न बदललेले पासवर्ड.</string>
-    <string name="multiwarden_password_since">%1$s पासून बदल नाही</string>
     <string name="multiwarden_settings_about">Multiwarden बद्दल</string>
     <string name="multiwarden_settings_version">आवृत्ती</string>
     <string name="multiwarden_settings_based_on">Bitwarden वर आधारित</string>

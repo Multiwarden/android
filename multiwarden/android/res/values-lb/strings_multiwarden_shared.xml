@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Erënneren, a wéi engem Kont gespäichert gëtt</string>
     <string name="multiwarden_remember_save_account_hint">Wann s de en neie Login späichers, wielt Multiwarden de Kont, deen s de déi leschte Kéier op där Websäit benotzt hues. Du kanns ëmmer en anere wielen.</string>
     <string name="multiwarden_settings_interface">Ausgesinn</string>
-    <string name="multiwarden_folder_shortcuts">Dossier-Ofkierzungen a Sortéierung iwwer der Lëscht weisen</string>
-    <string name="multiwarden_folder_shortcuts_hint">Deng Dossiere als Chips mat engem Klick, an e Knäppchen, fir All Elementer no Numm oder Datum ze sortéieren.</string>
     <string name="multiwarden_sort_items">Elementer sortéieren</string>
     <string name="multiwarden_sort_name">Numm</string>
     <string name="multiwarden_sort_modified">Rezent geännert</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium-Hiwäiser verstoppen</string>
     <string name="multiwarden_hide_premium_notices_hint">Verstoppt Premium-Upgrade-Banneren, -Tipps an -Badges.</string>
     <string name="multiwarden_tidy_title">Tresor opraumen</string>
-    <string name="multiwarden_tidy_hint">Duplikater, al Passwierder an Elementer, déi geschwë oflafen, fannen.</string>
-    <string name="multiwarden_tidy_intro">Duplikater, al Passwierder an Elementer, déi geschwë oflafen.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplikater, al Passwierder an Elementer, déi geschwë oflafen, an alle entspaarte Konten.</string>
     <string name="multiwarden_duplicates">Duplikater</string>
     <string name="multiwarden_no_duplicates">Keng duebel Login-Donnéeë fonnt.</string>
     <string name="multiwarden_duplicates_hint">Login-Donnéeë fir déiselwecht Websäit an dee selwechte Benotzernumm. Zesummeféieren hält déi neist Kopie, setzt d\'Websäite vun den anere Kopien derbäi a réckelt déi aner Kopien am selwechte Kont an d\'Dreckskëscht.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Zesummegefouert. %1$s Kopien an d\'Dreckskëscht geréckelt.</string>
     <string name="multiwarden_changed">Geännert de(n) %1$s</string>
     <string name="multiwarden_show_all">All weisen (%1$s)</string>
-    <string name="multiwarden_expiring">Leeft geschwë of</string>
-    <string name="multiwarden_expiring_hint">Setz e personaliséiert Feld mam Numm „Expires\" an engem Datum, z. B. 2027-01-31, derbäi, fir hei 30 Deeg virdru erënnert ze ginn.</string>
-    <string name="multiwarden_expires_on">Leeft of de(n) %1$s</string>
-    <string name="multiwarden_old_passwords">Al Passwierder</string>
-    <string name="multiwarden_no_old_passwords">All Passwuert gouf an de leschten 12 Méint geännert.</string>
-    <string name="multiwarden_old_passwords_hint">Passwierder, déi zënter méi wéi 12 Méint net geännert goufen.</string>
-    <string name="multiwarden_password_since">Onverännert zënter %1$s</string>
     <string name="multiwarden_settings_about">Iwwer Multiwarden</string>
     <string name="multiwarden_settings_version">Versioun</string>
     <string name="multiwarden_settings_based_on">Baséiert op Bitwarden</string>

@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Zapomni si, v kateri račun shranjevati</string>
     <string name="multiwarden_remember_save_account_hint">Ko shranite novo prijavo, Multiwarden izbere račun, ki ste ga na tem mestu uporabili zadnjič. Vedno lahko izberete drugega.</string>
     <string name="multiwarden_settings_interface">Videz</string>
-    <string name="multiwarden_folder_shortcuts">Prikaži bližnjice map in razvrščanje nad seznamom</string>
-    <string name="multiwarden_folder_shortcuts_hint">Vaše mape kot čipi z enim klikom in gumb za razvrščanje Vseh elementov po imenu ali datumu.</string>
     <string name="multiwarden_sort_items">Razvrsti elemente</string>
     <string name="multiwarden_sort_name">Ime</string>
     <string name="multiwarden_sort_modified">Nedavno spremenjeni</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Skrij obvestila Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Skrije pasice, namige in značke za nadgradnjo na Premium.</string>
     <string name="multiwarden_tidy_title">Pospravi trezor</string>
-    <string name="multiwarden_tidy_hint">Poiščite dvojnike, stara gesla in elemente, ki bodo kmalu potekli.</string>
-    <string name="multiwarden_tidy_intro">Dvojniki, stara gesla in elementi, ki bodo kmalu potekli.</string>
-    <string name="multiwarden_tidy_intro_accounts">Dvojniki, stara gesla in elementi, ki bodo kmalu potekli, v vseh odklenjenih računih.</string>
     <string name="multiwarden_duplicates">Dvojniki</string>
     <string name="multiwarden_no_duplicates">Ni najdenih podvojenih prijav.</string>
     <string name="multiwarden_duplicates_hint">Prijave za isto spletno mesto in uporabniško ime. Združi obdrži najnovejšo kopijo, ji doda spletna mesta drugih kopij in druge kopije v istem računu premakne v smeti.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Združeno. Kopije, premaknjene v smeti: %1$s.</string>
     <string name="multiwarden_changed">Spremenjeno %1$s</string>
     <string name="multiwarden_show_all">Prikaži vse (%1$s)</string>
-    <string name="multiwarden_expiring">Kmalu poteče</string>
-    <string name="multiwarden_expiring_hint">Dodajte polje po meri z imenom »Expires« in datumom, npr. 2027-01-31, da vas tukaj opomnimo 30 dni prej.</string>
-    <string name="multiwarden_expires_on">Poteče %1$s</string>
-    <string name="multiwarden_old_passwords">Stara gesla</string>
-    <string name="multiwarden_no_old_passwords">Vsa gesla so bila spremenjena v zadnjih 12 mesecih.</string>
-    <string name="multiwarden_old_passwords_hint">Gesla, ki niso bila spremenjena več kot 12 mesecev.</string>
-    <string name="multiwarden_password_since">Nespremenjeno od %1$s</string>
     <string name="multiwarden_settings_about">O Multiwardnu</string>
     <string name="multiwarden_settings_version">Različica</string>
     <string name="multiwarden_settings_based_on">Temelji na Bitwardnu</string>

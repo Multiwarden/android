@@ -64,6 +64,7 @@ import com.bitwarden.ui.util.asText
 import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
 import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAllAccountsItem
 import com.x8bit.bitwarden.multiwarden.ui.MultiwardenCombinedActionItem
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenSortActionItem
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenMasterPasswordDialog
 import com.x8bit.bitwarden.ui.platform.composition.LocalAppReviewManager
 import com.x8bit.bitwarden.ui.platform.feature.search.model.SearchType
@@ -264,6 +265,13 @@ private fun VaultScreenScaffold(
                             },
                         )
                     }
+                    // Multiwarden: the order of the items.
+                    if (state.viewState is VaultState.ViewState.Content) {
+                        MultiwardenSortActionItem(
+                            itemSort = state.multiwardenListOptions.itemSort,
+                            onItemSortSelect = onMultiwardenItemSortSelect,
+                        )
+                    }
                     BitwardenSearchActionItem(
                         contentDescription = stringResource(id = BitwardenString.search_vault),
                         isDisplayed = state.shouldShowSearchIcon,
@@ -378,9 +386,6 @@ private fun VaultScreenScaffold(
                     collapsedSections = state.collapsedSections,
                     vaultHandlers = vaultHandlers,
                     modifier = Modifier.fillMaxSize(),
-                    // Multiwarden: one-tap folders and the order of the items.
-                    multiwardenListOptions = state.multiwardenListOptions,
-                    onMultiwardenItemSortSelect = onMultiwardenItemSortSelect,
                 )
 
                 is VaultState.ViewState.Loading -> BitwardenLoadingContent(

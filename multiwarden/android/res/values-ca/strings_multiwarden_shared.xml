@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Recorda a quin compte deses</string>
     <string name="multiwarden_remember_save_account_hint">Quan deseu un inici de sessió nou, Multiwarden tria el compte que vau fer servir l\'última vegada en aquest lloc. Sempre en podeu triar un altre.</string>
     <string name="multiwarden_settings_interface">Aparença</string>
-    <string name="multiwarden_folder_shortcuts">Mostra les dreceres de carpetes i l\'ordenació a sobre de la llista</string>
-    <string name="multiwarden_folder_shortcuts_hint">Les teves carpetes com a xips d\'un clic i un botó per ordenar Tots els elements per nom o per data.</string>
     <string name="multiwarden_sort_items">Ordena els elements</string>
     <string name="multiwarden_sort_name">Nom</string>
     <string name="multiwarden_sort_modified">Modificats recentment</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Amaga els avisos Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Amaga els bàners, consells i insígnies per passar a Premium.</string>
     <string name="multiwarden_tidy_title">Endreça la caixa forta</string>
-    <string name="multiwarden_tidy_hint">Troba duplicats, contrasenyes antigues i elements a punt de caducar.</string>
-    <string name="multiwarden_tidy_intro">Duplicats, contrasenyes antigues i elements a punt de caducar.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplicats, contrasenyes antigues i elements a punt de caducar, a tots els comptes desbloquejats.</string>
     <string name="multiwarden_duplicates">Duplicats</string>
     <string name="multiwarden_no_duplicates">No s\'han trobat inicis de sessió duplicats.</string>
     <string name="multiwarden_duplicates_hint">Inicis de sessió per al mateix lloc web i nom d\'usuari. Fusiona conserva la còpia més nova, hi afegeix els llocs web de les altres còpies i mou les altres còpies del mateix compte a la paperera.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Fusionat. %1$s còpies s\'han mogut a la paperera.</string>
     <string name="multiwarden_changed">Modificat el %1$s</string>
     <string name="multiwarden_show_all">Mostra-ho tot (%1$s)</string>
-    <string name="multiwarden_expiring">A punt de caducar</string>
-    <string name="multiwarden_expiring_hint">Afegeix un camp personalitzat anomenat «Expires» amb una data, com ara 2027-01-31, per rebre un avís aquí 30 dies abans.</string>
-    <string name="multiwarden_expires_on">Caduca el %1$s</string>
-    <string name="multiwarden_old_passwords">Contrasenyes antigues</string>
-    <string name="multiwarden_no_old_passwords">Totes les contrasenyes s\'han canviat en els últims 12 mesos.</string>
-    <string name="multiwarden_old_passwords_hint">Contrasenyes que no s\'han canviat en més de 12 mesos.</string>
-    <string name="multiwarden_password_since">Sense canvis des del %1$s</string>
     <string name="multiwarden_settings_about">Quant a Multiwarden</string>
     <string name="multiwarden_settings_version">Versió</string>
     <string name="multiwarden_settings_based_on">Basat en Bitwarden</string>

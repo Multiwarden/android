@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Recordar en qué cuenta guardar</string>
     <string name="multiwarden_remember_save_account_hint">Cuando guardas un nuevo inicio de sesión, Multiwarden elige la cuenta que usaste la última vez en ese sitio. Siempre puedes elegir otra.</string>
     <string name="multiwarden_settings_interface">Apariencia</string>
-    <string name="multiwarden_folder_shortcuts">Mostrar accesos directos a carpetas y orden encima de la lista</string>
-    <string name="multiwarden_folder_shortcuts_hint">Tus carpetas como chips de un clic y un botón para ordenar Todos los elementos por nombre o por fecha.</string>
     <string name="multiwarden_sort_items">Ordenar elementos</string>
     <string name="multiwarden_sort_name">Nombre</string>
     <string name="multiwarden_sort_modified">Modificados recientemente</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Ocultar avisos de Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Oculta los banners, sugerencias e insignias de mejora a Premium.</string>
     <string name="multiwarden_tidy_title">Ordenar la caja fuerte</string>
-    <string name="multiwarden_tidy_hint">Encuentra duplicados, contraseñas antiguas y elementos a punto de caducar.</string>
-    <string name="multiwarden_tidy_intro">Duplicados, contraseñas antiguas y elementos a punto de caducar.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplicados, contraseñas antiguas y elementos a punto de caducar, en todas las cuentas desbloqueadas.</string>
     <string name="multiwarden_duplicates">Duplicados</string>
     <string name="multiwarden_no_duplicates">No se encontraron inicios de sesión duplicados.</string>
     <string name="multiwarden_duplicates_hint">Inicios de sesión para el mismo sitio web y nombre de usuario. Combinar conserva la copia más reciente, le añade los sitios web de las otras copias y mueve las otras copias de la misma cuenta a la papelera.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Combinado. %1$s copias movidas a la papelera.</string>
     <string name="multiwarden_changed">Modificado el %1$s</string>
     <string name="multiwarden_show_all">Mostrar todo (%1$s)</string>
-    <string name="multiwarden_expiring">Por caducar</string>
-    <string name="multiwarden_expiring_hint">Añade un campo personalizado llamado «Expires» con una fecha, como 2027-01-31, para recibir un aviso aquí 30 días antes.</string>
-    <string name="multiwarden_expires_on">Caduca el %1$s</string>
-    <string name="multiwarden_old_passwords">Contraseñas antiguas</string>
-    <string name="multiwarden_no_old_passwords">Todas las contraseñas se han cambiado en los últimos 12 meses.</string>
-    <string name="multiwarden_old_passwords_hint">Contraseñas que no se han cambiado en más de 12 meses.</string>
-    <string name="multiwarden_password_since">Sin cambios desde el %1$s</string>
     <string name="multiwarden_settings_about">Acerca de Multiwarden</string>
     <string name="multiwarden_settings_version">Versión</string>
     <string name="multiwarden_settings_based_on">Basado en Bitwarden</string>

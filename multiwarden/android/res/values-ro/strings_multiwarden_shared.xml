@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Reține în ce cont salvezi</string>
     <string name="multiwarden_remember_save_account_hint">Când salvezi o autentificare nouă, Multiwarden alege contul pe care l-ai folosit ultima dată pe acel site. Poți oricând să alegi altul.</string>
     <string name="multiwarden_settings_interface">Aspect</string>
-    <string name="multiwarden_folder_shortcuts">Afișează comenzi rapide pentru foldere și sortarea deasupra listei</string>
-    <string name="multiwarden_folder_shortcuts_hint">Folderele tale ca butoane cu un singur clic și un buton pentru a sorta Toate elementele după nume sau după dată.</string>
     <string name="multiwarden_sort_items">Sortează elementele</string>
     <string name="multiwarden_sort_name">Nume</string>
     <string name="multiwarden_sort_modified">Modificate recent</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Ascunde notificările Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Ascunde bannerele, sfaturile și insignele de upgrade la Premium.</string>
     <string name="multiwarden_tidy_title">Pune ordine în seif</string>
-    <string name="multiwarden_tidy_hint">Găsește duplicate, parole vechi și elemente care expiră în curând.</string>
-    <string name="multiwarden_tidy_intro">Duplicate, parole vechi și elemente care expiră în curând.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplicate, parole vechi și elemente care expiră în curând, în toate conturile deblocate.</string>
     <string name="multiwarden_duplicates">Duplicate</string>
     <string name="multiwarden_no_duplicates">Nu s-au găsit autentificări duplicate.</string>
     <string name="multiwarden_duplicates_hint">Autentificări pentru același site și același nume de utilizator. Combinarea păstrează cea mai nouă copie, îi adaugă site-urile celorlalte copii și mută celelalte copii din același cont în coșul de gunoi.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Combinat. Copii mutate în coșul de gunoi: %1$s.</string>
     <string name="multiwarden_changed">Modificat pe %1$s</string>
     <string name="multiwarden_show_all">Afișează tot (%1$s)</string>
-    <string name="multiwarden_expiring">Expiră curând</string>
-    <string name="multiwarden_expiring_hint">Adaugă un câmp personalizat numit „Expires” cu o dată, de exemplu 2027-01-31, pentru a primi aici un memento cu 30 de zile înainte.</string>
-    <string name="multiwarden_expires_on">Expiră pe %1$s</string>
-    <string name="multiwarden_old_passwords">Parole vechi</string>
-    <string name="multiwarden_no_old_passwords">Toate parolele au fost schimbate în ultimele 12 luni.</string>
-    <string name="multiwarden_old_passwords_hint">Parole care nu au fost schimbate de peste 12 luni.</string>
-    <string name="multiwarden_password_since">Neschimbată din %1$s</string>
     <string name="multiwarden_settings_about">Despre Multiwarden</string>
     <string name="multiwarden_settings_version">Versiune</string>
     <string name="multiwarden_settings_based_on">Bazat pe Bitwarden</string>

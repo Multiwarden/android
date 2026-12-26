@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Atcerēties, kurā kontā saglabāt</string>
     <string name="multiwarden_remember_save_account_hint">Kad saglabājat jaunu pieteikšanos, Multiwarden izvēlas kontu, ko iepriekšējo reizi izmantojāt šajā vietnē. Jūs vienmēr varat izvēlēties citu.</string>
     <string name="multiwarden_settings_interface">Izskats</string>
-    <string name="multiwarden_folder_shortcuts">Rādīt mapju saīsnes un kārtošanu virs saraksta</string>
-    <string name="multiwarden_folder_shortcuts_hint">Jūsu mapes kā viena klikšķa pogas un poga, ar ko kārtot Visus vienumus pēc nosaukuma vai datuma.</string>
     <string name="multiwarden_sort_items">Kārtot vienumus</string>
     <string name="multiwarden_sort_name">Nosaukums</string>
     <string name="multiwarden_sort_modified">Nesen mainītie</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Paslēpt Premium paziņojumus</string>
     <string name="multiwarden_hide_premium_notices_hint">Paslēpj Premium jaunināšanas reklāmkarogus, padomus un nozīmītes.</string>
     <string name="multiwarden_tidy_title">Sakārtot glabātavu</string>
-    <string name="multiwarden_tidy_hint">Atrodiet dublikātus, vecas paroles un vienumus, kuru derīgums drīz beigsies.</string>
-    <string name="multiwarden_tidy_intro">Dublikāti, vecas paroles un vienumi, kuru derīgums drīz beigsies.</string>
-    <string name="multiwarden_tidy_intro_accounts">Dublikāti, vecas paroles un vienumi, kuru derīgums drīz beigsies, visos atslēgtajos kontos.</string>
     <string name="multiwarden_duplicates">Dublikāti</string>
     <string name="multiwarden_no_duplicates">Netika atrasti dublēti pieteikšanās vienumi.</string>
     <string name="multiwarden_duplicates_hint">Pieteikšanās vienumi tai pašai vietnei un lietotājvārdam. Apvienošana saglabā jaunāko kopiju, pievieno tai pārējo kopiju vietnes un pārvieto pārējās tā paša konta kopijas uz atkritni.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Apvienots. Uz atkritni pārvietotas kopijas: %1$s.</string>
     <string name="multiwarden_changed">Mainīts %1$s</string>
     <string name="multiwarden_show_all">Rādīt visus (%1$s)</string>
-    <string name="multiwarden_expiring">Drīz beigsies</string>
-    <string name="multiwarden_expiring_hint">Pievienojiet pielāgotu lauku ar nosaukumu “Expires” un datumu, piemēram, 2027-01-31, lai šeit saņemtu atgādinājumu 30 dienas iepriekš.</string>
-    <string name="multiwarden_expires_on">Beidzas %1$s</string>
-    <string name="multiwarden_old_passwords">Vecas paroles</string>
-    <string name="multiwarden_no_old_passwords">Visas paroles ir mainītas pēdējo 12 mēnešu laikā.</string>
-    <string name="multiwarden_old_passwords_hint">Paroles, kas nav mainītas vairāk nekā 12 mēnešus.</string>
-    <string name="multiwarden_password_since">Nemainīts kopš %1$s</string>
     <string name="multiwarden_settings_about">Par Multiwarden</string>
     <string name="multiwarden_settings_version">Versija</string>
     <string name="multiwarden_settings_based_on">Balstīts uz Bitwarden</string>

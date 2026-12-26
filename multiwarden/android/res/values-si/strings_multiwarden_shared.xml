@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">කුමන ගිණුමට සුරකින්නේද යන්න මතක තබාගන්න</string>
     <string name="multiwarden_remember_save_account_hint">නව පිවිසුමක් සුරකින විට, Multiwarden එම අඩවියේ ඔබ පසුගිය වතාවේ භාවිත කළ ගිණුම තෝරයි. ඔබට ඕනෑම වේලාවක වෙනත් ගිණුමක් තෝරාගත හැක.</string>
     <string name="multiwarden_settings_interface">පෙනුම</string>
-    <string name="multiwarden_folder_shortcuts">ලැයිස්තුවට ඉහළින් ෆෝල්ඩර කෙටිමං සහ පිළිවෙළ පෙන්වන්න</string>
-    <string name="multiwarden_folder_shortcuts_hint">ඔබේ ෆෝල්ඩර එක ක්ලික් චිප ලෙස, සහ සියලු අයිතම නම හෝ දිනය අනුව පිළිවෙළට සැකසීමට බොත්තමක්.</string>
     <string name="multiwarden_sort_items">අයිතම පිළිවෙළට සකසන්න</string>
     <string name="multiwarden_sort_name">නම</string>
     <string name="multiwarden_sort_modified">මෑතකදී වෙනස් කළ</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium දැනුම්දීම් සඟවන්න</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium උත්ශ්‍රේණි බැනර, ඉඟි සහ ලාංඡන සඟවයි.</string>
     <string name="multiwarden_tidy_title">සුරක්ෂිතාගාරය පිළිවෙළ කරන්න</string>
-    <string name="multiwarden_tidy_hint">අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම සොයන්න.</string>
-    <string name="multiwarden_tidy_intro">අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම.</string>
-    <string name="multiwarden_tidy_intro_accounts">අගුළු හරින ලද සියලු ගිණුම්වල අනුපිටපත්, පැරණි මුරපද සහ ඉක්මනින් කල් ඉකුත් වන අයිතම.</string>
     <string name="multiwarden_duplicates">අනුපිටපත්</string>
     <string name="multiwarden_no_duplicates">අනුපිටපත් පිවිසුම් හමු නොවීය.</string>
     <string name="multiwarden_duplicates_hint">එකම වෙබ් අඩවිය සහ පරිශීලක නාමය සඳහා පිවිසුම්. ඒකාබද්ධ කිරීම නවතම පිටපත තබා, අනෙක් පිටපත්වල වෙබ් අඩවි එයට එක් කර, එම ගිණුමේම අනෙක් පිටපත් කුණු බඳුනට ගෙන යයි.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">ඒකාබද්ධ කළා. පිටපත් %1$sක් කුණු බඳුනට ගෙන ගියා.</string>
     <string name="multiwarden_changed">%1$s දින වෙනස් කළා</string>
     <string name="multiwarden_show_all">සියල්ල පෙන්වන්න (%1$s)</string>
-    <string name="multiwarden_expiring">කල් ඉකුත් වෙමින්</string>
-    <string name="multiwarden_expiring_hint">දින 30කට පෙර මෙහි මතක් කිරීමට, \"Expires\" නමින් අභිරුචි ක්ෂේත්‍රයක් 2027-01-31 වැනි දිනයක් සමඟ එක් කරන්න.</string>
-    <string name="multiwarden_expires_on">%1$s දින කල් ඉකුත් වේ</string>
-    <string name="multiwarden_old_passwords">පැරණි මුරපද</string>
-    <string name="multiwarden_no_old_passwords">පසුගිය මාස 12 තුළ සෑම මුරපදයක්ම වෙනස් කර ඇත.</string>
-    <string name="multiwarden_old_passwords_hint">මාස 12කට වඩා වෙනස් නොකළ මුරපද.</string>
-    <string name="multiwarden_password_since">%1$s සිට නොවෙනස්ව</string>
     <string name="multiwarden_settings_about">Multiwarden ගැන</string>
     <string name="multiwarden_settings_version">අනුවාදය</string>
     <string name="multiwarden_settings_based_on">Bitwarden මත පදනම්ව</string>

@@ -4,19 +4,6 @@ import com.bitwarden.vault.CipherType
 import com.bitwarden.vault.CipherView
 import com.bitwarden.vault.LoginUriView
 import com.x8bit.bitwarden.data.platform.util.getHostOrNull
-import java.time.DateTimeException
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
-
-/**
- * The names a custom field with an expiry date can have, as in the browser extension.
- */
-private val EXPIRY_FIELD_NAMES: Set<String> =
-    setOf("expires", "expiry", "expiration", "expiry date", "verloopt")
-
-private val YEAR_FIRST_DATE = Regex("""^(\d{4})-(\d{1,2})-(\d{1,2})$""")
-private val DAY_FIRST_DATE = Regex("""^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$""")
 
 /**
  * Multiwarden: a decrypted item and the account it belongs to.
@@ -96,54 +83,6 @@ fun DuplicateGroup.toMergePlanOrNull(): MergePlan? {
             },
         remove = remove,
     )
-}
-
-/**
- * The logins whose password last changed before [cutoff], oldest first.
- */
-fun List<OwnedCipher>.findOldPasswords(cutoff: Instant): List<OwnedCipher> =
-    filter { it.isActiveLogin && !it.cipher.login?.password.isNullOrEmpty() }
-        .filter { it.cipher.passwordChangedAt.isBefore(cutoff) }
-        .sortedBy { it.cipher.passwordChangedAt }
-
-/**
- * The items whose expiry date is on or before [limit], soonest first.
- */
-fun List<OwnedCipher>.findExpiring(limit: LocalDate): List<Pair<OwnedCipher, LocalDate>> =
-    filter { it.cipher.deletedDate == null }
-        .mapNotNull { item -> item.cipher.expiryDateOrNull()?.let { item to it } }
-        .filter { (_, expires) -> !expires.isAfter(limit) }
-        .sortedBy { (_, expires) -> expires }
-
-/**
- * When the password last changed, or else when the item was created.
- */
-val CipherView.passwordChangedAt: Instant
-    get() = login?.passwordRevisionDate ?: creationDate
-
-/**
- * The first day after which a password unchanged for [months] months counts as old.
- */
-fun Instant.minusMonths(months: Long, zone: ZoneId): Instant =
-    atZone(zone).minusMonths(months).toInstant()
-
-/**
- * The date in the item's "Expires" field: 2027-01-31 or 31-01-2027.
- */
-internal fun CipherView.expiryDateOrNull(): LocalDate? {
-    val value = fields
-        ?.firstOrNull { it.name?.trim()?.lowercase() in EXPIRY_FIELD_NAMES }
-        ?.value
-        ?.trim()
-        ?: return null
-    val (year, month, day) = YEAR_FIRST_DATE.find(value)?.destructured?.toList()
-        ?: DAY_FIRST_DATE.find(value)?.destructured?.toList()?.reversed()
-        ?: return null
-    return try {
-        LocalDate.of(year.toInt(), month.toInt(), day.toInt())
-    } catch (_: DateTimeException) {
-        null
-    }
 }
 
 private val OwnedCipher.isActiveLogin: Boolean

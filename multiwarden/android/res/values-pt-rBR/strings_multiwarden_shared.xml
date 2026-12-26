@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Lembrar em qual conta salvar</string>
     <string name="multiwarden_remember_save_account_hint">Quando você salva um novo login, o Multiwarden escolhe a conta que você usou da última vez naquele site. Você sempre pode escolher outra.</string>
     <string name="multiwarden_settings_interface">Aparência</string>
-    <string name="multiwarden_folder_shortcuts">Mostrar atalhos de pastas e ordenação acima da lista</string>
-    <string name="multiwarden_folder_shortcuts_hint">Suas pastas como chips de um clique e um botão para ordenar Todos os itens por nome ou por data.</string>
     <string name="multiwarden_sort_items">Ordenar itens</string>
     <string name="multiwarden_sort_name">Nome</string>
     <string name="multiwarden_sort_modified">Modificados recentemente</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Ocultar avisos do Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Oculta banners, dicas e selos de upgrade para o Premium.</string>
     <string name="multiwarden_tidy_title">Organizar o cofre</string>
-    <string name="multiwarden_tidy_hint">Encontre duplicados, senhas antigas e itens prestes a expirar.</string>
-    <string name="multiwarden_tidy_intro">Duplicados, senhas antigas e itens prestes a expirar.</string>
-    <string name="multiwarden_tidy_intro_accounts">Duplicados, senhas antigas e itens prestes a expirar, em todas as contas desbloqueadas.</string>
     <string name="multiwarden_duplicates">Duplicados</string>
     <string name="multiwarden_no_duplicates">Nenhum login duplicado encontrado.</string>
     <string name="multiwarden_duplicates_hint">Logins para o mesmo site e nome de usuário. Mesclar mantém a cópia mais recente, adiciona a ela os sites das outras cópias e move as outras cópias da mesma conta para a lixeira.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Mesclado. %1$s cópias movidas para a lixeira.</string>
     <string name="multiwarden_changed">Alterado em %1$s</string>
     <string name="multiwarden_show_all">Mostrar tudo (%1$s)</string>
-    <string name="multiwarden_expiring">Expirando</string>
-    <string name="multiwarden_expiring_hint">Adicione um campo personalizado chamado \"Expires\" com uma data, como 2027-01-31, para ser lembrado aqui 30 dias antes.</string>
-    <string name="multiwarden_expires_on">Expira em %1$s</string>
-    <string name="multiwarden_old_passwords">Senhas antigas</string>
-    <string name="multiwarden_no_old_passwords">Todas as senhas foram alteradas nos últimos 12 meses.</string>
-    <string name="multiwarden_old_passwords_hint">Senhas que não são alteradas há mais de 12 meses.</string>
-    <string name="multiwarden_password_since">Sem alterações desde %1$s</string>
     <string name="multiwarden_settings_about">Sobre o Multiwarden</string>
     <string name="multiwarden_settings_version">Versão</string>
     <string name="multiwarden_settings_based_on">Baseado no Bitwarden</string>

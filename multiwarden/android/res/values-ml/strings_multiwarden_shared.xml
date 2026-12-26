@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">ഏത് അക്കൗണ്ടിലേക്ക് സംരക്ഷിക്കണമെന്ന് ഓർമ്മിക്കുക</string>
     <string name="multiwarden_remember_save_account_hint">പുതിയ ലോഗിൻ സംരക്ഷിക്കുമ്പോൾ, ആ സൈറ്റിൽ കഴിഞ്ഞ തവണ നിങ്ങൾ ഉപയോഗിച്ച അക്കൗണ്ട് Multiwarden തിരഞ്ഞെടുക്കുന്നു. നിങ്ങൾക്ക് എപ്പോഴും മറ്റൊരു അക്കൗണ്ട് തിരഞ്ഞെടുക്കാം.</string>
     <string name="multiwarden_settings_interface">രൂപം</string>
-    <string name="multiwarden_folder_shortcuts">ലിസ്റ്റിന് മുകളിൽ ഫോൾഡർ കുറുക്കുവഴികളും ക്രമീകരണവും കാണിക്കുക</string>
-    <string name="multiwarden_folder_shortcuts_hint">നിങ്ങളുടെ ഫോൾഡറുകൾ ഒറ്റ ക്ലിക്ക് ചിപ്പുകളായി, കൂടാതെ എല്ലാ ഇനങ്ങളും പേര് അല്ലെങ്കിൽ തീയതി പ്രകാരം ക്രമീകരിക്കാനുള്ള ബട്ടൺ.</string>
     <string name="multiwarden_sort_items">ഇനങ്ങൾ ക്രമീകരിക്കുക</string>
     <string name="multiwarden_sort_name">പേര്</string>
     <string name="multiwarden_sort_modified">അടുത്തിടെ മാറ്റിയവ</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Premium അറിയിപ്പുകൾ മറയ്ക്കുക</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium അപ്‌ഗ്രേഡ് ബാനറുകൾ, നുറുങ്ങുകൾ, ബാഡ്‌ജുകൾ എന്നിവ മറയ്ക്കുന്നു.</string>
     <string name="multiwarden_tidy_title">വോൾട്ട് വൃത്തിയാക്കുക</string>
-    <string name="multiwarden_tidy_hint">തനിപ്പകർപ്പുകൾ, പഴയ പാസ്‌വേഡുകൾ, ഉടൻ കാലഹരണപ്പെടുന്ന ഇനങ്ങൾ എന്നിവ കണ്ടെത്തുക.</string>
-    <string name="multiwarden_tidy_intro">തനിപ്പകർപ്പുകൾ, പഴയ പാസ്‌വേഡുകൾ, ഉടൻ കാലഹരണപ്പെടുന്ന ഇനങ്ങൾ.</string>
-    <string name="multiwarden_tidy_intro_accounts">അൺലോക്ക് ചെയ്ത എല്ലാ അക്കൗണ്ടുകളിലെയും തനിപ്പകർപ്പുകൾ, പഴയ പാസ്‌വേഡുകൾ, ഉടൻ കാലഹരണപ്പെടുന്ന ഇനങ്ങൾ.</string>
     <string name="multiwarden_duplicates">തനിപ്പകർപ്പുകൾ</string>
     <string name="multiwarden_no_duplicates">തനിപ്പകർപ്പ് ലോഗിനുകളൊന്നും കണ്ടെത്തിയില്ല.</string>
     <string name="multiwarden_duplicates_hint">ഒരേ വെബ്‌സൈറ്റിനും ഉപയോക്തൃനാമത്തിനുമുള്ള ലോഗിനുകൾ. ലയിപ്പിക്കൽ ഏറ്റവും പുതിയ പകർപ്പ് നിലനിർത്തി, മറ്റ് പകർപ്പുകളുടെ വെബ്‌സൈറ്റുകൾ അതിൽ ചേർത്ത്, അതേ അക്കൗണ്ടിലെ മറ്റ് പകർപ്പുകൾ ട്രാഷിലേക്ക് നീക്കുന്നു.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">ലയിപ്പിച്ചു. %1$s പകർപ്പുകൾ ട്രാഷിലേക്ക് നീക്കി.</string>
     <string name="multiwarden_changed">%1$s ന് മാറ്റി</string>
     <string name="multiwarden_show_all">എല്ലാം കാണിക്കുക (%1$s)</string>
-    <string name="multiwarden_expiring">കാലഹരണപ്പെടുന്നു</string>
-    <string name="multiwarden_expiring_hint">30 ദിവസം മുമ്പ് ഇവിടെ ഓർമ്മപ്പെടുത്താൻ, \"Expires\" എന്ന പേരിൽ ഒരു ഇഷ്‌ടാനുസൃത ഫീൽഡ് 2027-01-31 പോലുള്ള തീയതിയോടെ ചേർക്കുക.</string>
-    <string name="multiwarden_expires_on">%1$s ന് കാലഹരണപ്പെടും</string>
-    <string name="multiwarden_old_passwords">പഴയ പാസ്‌വേഡുകൾ</string>
-    <string name="multiwarden_no_old_passwords">കഴിഞ്ഞ 12 മാസത്തിനുള്ളിൽ എല്ലാ പാസ്‌വേഡുകളും മാറ്റിയിട്ടുണ്ട്.</string>
-    <string name="multiwarden_old_passwords_hint">12 മാസത്തിലേറെയായി മാറ്റാത്ത പാസ്‌വേഡുകൾ.</string>
-    <string name="multiwarden_password_since">%1$s മുതൽ മാറ്റമില്ല</string>
     <string name="multiwarden_settings_about">Multiwarden-നെ കുറിച്ച്</string>
     <string name="multiwarden_settings_version">പതിപ്പ്</string>
     <string name="multiwarden_settings_based_on">Bitwarden അടിസ്ഥാനമാക്കിയത്</string>

@@ -3144,8 +3144,7 @@ data class VaultItemListingState(
      * Multiwarden: whether the button to sort the items is shown. Sends can't be sorted.
      */
     val shouldShowMultiwardenSort: Boolean
-        get() = multiwardenListOptions.areShortcutsShown &&
-            itemListingType is ItemListingType.Vault
+        get() = itemListingType is ItemListingType.Vault
 
     /**
      * Indicates what action card to display.

@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Запоминать, в какой аккаунт сохранять</string>
     <string name="multiwarden_remember_save_account_hint">При сохранении нового входа Multiwarden выбирает аккаунт, который вы использовали на этом сайте в прошлый раз. Вы всегда можете выбрать другой.</string>
     <string name="multiwarden_settings_interface">Внешний вид</string>
-    <string name="multiwarden_folder_shortcuts">Показывать ярлыки папок и сортировку над списком</string>
-    <string name="multiwarden_folder_shortcuts_hint">Ваши папки в виде кнопок в один клик и кнопка для сортировки раздела «Все элементы» по имени или дате.</string>
     <string name="multiwarden_sort_items">Сортировка элементов</string>
     <string name="multiwarden_sort_name">Название</string>
     <string name="multiwarden_sort_modified">Недавно изменённые</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Скрывать уведомления о Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Скрывает баннеры, подсказки и значки о переходе на Premium.</string>
     <string name="multiwarden_tidy_title">Навести порядок в хранилище</string>
-    <string name="multiwarden_tidy_hint">Найдите дубликаты, старые пароли и элементы, срок действия которых скоро истекает.</string>
-    <string name="multiwarden_tidy_intro">Дубликаты, старые пароли и элементы, срок действия которых скоро истекает.</string>
-    <string name="multiwarden_tidy_intro_accounts">Дубликаты, старые пароли и элементы, срок действия которых скоро истекает, во всех разблокированных аккаунтах.</string>
     <string name="multiwarden_duplicates">Дубликаты</string>
     <string name="multiwarden_no_duplicates">Повторяющиеся логины не найдены.</string>
     <string name="multiwarden_duplicates_hint">Логины для одного и того же сайта и имени пользователя. Объединение сохраняет самую новую копию, добавляет к ней сайты из других копий и перемещает остальные копии в том же аккаунте в корзину.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Объединено. Копий перемещено в корзину: %1$s.</string>
     <string name="multiwarden_changed">Изменено %1$s</string>
     <string name="multiwarden_show_all">Показать все (%1$s)</string>
-    <string name="multiwarden_expiring">Скоро истекает</string>
-    <string name="multiwarden_expiring_hint">Добавьте пользовательское поле с именем «Expires» и датой, например 2027-01-31, чтобы получить здесь напоминание за 30 дней.</string>
-    <string name="multiwarden_expires_on">Истекает %1$s</string>
-    <string name="multiwarden_old_passwords">Старые пароли</string>
-    <string name="multiwarden_no_old_passwords">Все пароли были изменены за последние 12 месяцев.</string>
-    <string name="multiwarden_old_passwords_hint">Пароли, которые не менялись более 12 месяцев.</string>
-    <string name="multiwarden_password_since">Без изменений с %1$s</string>
     <string name="multiwarden_settings_about">О Multiwarden</string>
     <string name="multiwarden_settings_version">Версия</string>
     <string name="multiwarden_settings_based_on">Основано на Bitwarden</string>

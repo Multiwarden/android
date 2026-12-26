@@ -9,8 +9,6 @@
     <string name="multiwarden_remember_save_account">Gogoratu zein kontutan gorde</string>
     <string name="multiwarden_remember_save_account_hint">Saio-hasiera berri bat gordetzean, Multiwarden-ek gune horretan azken aldiz erabili zenuen kontua hautatzen du. Beti aukera dezakezu beste bat.</string>
     <string name="multiwarden_settings_interface">Itxura</string>
-    <string name="multiwarden_folder_shortcuts">Erakutsi karpeta-lasterbideak eta ordenatzea zerrendaren gainean</string>
-    <string name="multiwarden_folder_shortcuts_hint">Zure karpetak klik bakarreko txip gisa, eta botoi bat Elementu guztiak izenaren edo dataren arabera ordenatzeko.</string>
     <string name="multiwarden_sort_items">Ordenatu elementuak</string>
     <string name="multiwarden_sort_name">Izena</string>
     <string name="multiwarden_sort_modified">Azkenaldian aldatuak</string>
@@ -19,9 +17,6 @@
     <string name="multiwarden_hide_premium_notices">Ezkutatu Premium jakinarazpenak</string>
     <string name="multiwarden_hide_premium_notices_hint">Premiumera eguneratzeko bannerrak, aholkuak eta txapak ezkutatzen ditu.</string>
     <string name="multiwarden_tidy_title">Txukundu kutxa gotorra</string>
-    <string name="multiwarden_tidy_hint">Aurkitu bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak.</string>
-    <string name="multiwarden_tidy_intro">Bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak.</string>
-    <string name="multiwarden_tidy_intro_accounts">Bikoiztuak, pasahitz zaharrak eta iraungitzear dauden elementuak, desblokeatutako kontu guztietan.</string>
     <string name="multiwarden_duplicates">Bikoiztuak</string>
     <string name="multiwarden_no_duplicates">Ez da saio-hasiera bikoizturik aurkitu.</string>
     <string name="multiwarden_duplicates_hint">Webgune eta erabiltzaile-izen bereko saio-hasierak. Bateratu aukerak kopia berriena gordetzen du, beste kopien webguneak gehitzen dizkio eta kontu bereko beste kopiak zakarrontzira eramaten ditu.</string>
@@ -33,13 +28,6 @@
     <string name="multiwarden_merged">Bateratuta. %1$s kopia zakarrontzira eraman dira.</string>
     <string name="multiwarden_changed">Aldatua: %1$s</string>
     <string name="multiwarden_show_all">Erakutsi guztiak (%1$s)</string>
-    <string name="multiwarden_expiring">Iraungitzear</string>
-    <string name="multiwarden_expiring_hint">Gehitu \"Expires\" izeneko eremu pertsonalizatua data batekin, adibidez 2027-01-31, hemen 30 egun lehenago gogorarazteko.</string>
-    <string name="multiwarden_expires_on">Iraungitze-data: %1$s</string>
-    <string name="multiwarden_old_passwords">Pasahitz zaharrak</string>
-    <string name="multiwarden_no_old_passwords">Pasahitz guztiak azken 12 hilabeteetan aldatu dira.</string>
-    <string name="multiwarden_old_passwords_hint">12 hilabete baino gehiagoan aldatu ez diren pasahitzak.</string>
-    <string name="multiwarden_password_since">Aldatu gabe %1$s geroztik</string>
     <string name="multiwarden_settings_about">Multiwarden-i buruz</string>
     <string name="multiwarden_settings_version">Bertsioa</string>
     <string name="multiwarden_settings_based_on">Bitwardenen oinarritua</string>
