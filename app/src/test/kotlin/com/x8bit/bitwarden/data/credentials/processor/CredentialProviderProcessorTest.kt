@@ -597,9 +597,11 @@ class CredentialProviderProcessorTest {
     fun `processGetCredentialRequest should offer other accounts while the active one is locked`() {
         val request: BeginGetCredentialRequest = mockk {
             every { beginGetCredentialOptions } returns listOf(
-                mockk<BeginGetPasswordOption> {
-                    every { candidateQueryData } returns Bundle()
-                },
+                BeginGetPublicKeyCredentialOption(
+                    candidateQueryData = Bundle(),
+                    id = "",
+                    requestJson = "{}",
+                ),
             )
             every { callingAppInfo } returns mockk(relaxed = true)
         }
