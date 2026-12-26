@@ -116,24 +116,13 @@ class CredentialProviderProcessorImpl(
 
             // Multiwarden: the other unlocked accounts can still sign in.
             if (!multiAccountVault?.otherUnlockedAccounts().isNullOrEmpty()) {
-                val otherAccountsJob = ioScope.launch {
-                    callback.onResult(
-                        BeginGetCredentialResponse(
-                            credentialEntries = bitwardenCredentialManager
-                                .getOtherAccountCredentialEntries(
-                                    getCredentialsRequest = GetCredentialsRequest(
-                                        userId = userState.activeUserId,
-                                        BeginGetCredentialRequest.asBundle(request),
-                                    ),
-                                ),
-                            authenticationActions = listOf(authenticationAction),
-                        ),
-                    )
-                }
-                cancellationSignal.setOnCancelListener {
-                    callback.onError(GetCredentialCancellationException())
-                    otherAccountsJob.cancel()
-                }
+                processOtherAccounts(
+                    request = request,
+                    userId = userState.activeUserId,
+                    authenticationAction = authenticationAction,
+                    cancellationSignal = cancellationSignal,
+                    callback = callback,
+                )
                 return
             }
 
@@ -167,6 +156,34 @@ class CredentialProviderProcessorImpl(
             Timber.d("Get credential request cancelled by system.")
             callback.onError(GetCredentialCancellationException())
             getCredentialJob.cancel()
+        }
+    }
+
+    // Multiwarden: the other unlocked accounts' credentials, next to the unlock action.
+    private fun processOtherAccounts(
+        request: BeginGetCredentialRequest,
+        userId: String,
+        authenticationAction: AuthenticationAction,
+        cancellationSignal: CancellationSignal,
+        callback: OutcomeReceiver<BeginGetCredentialResponse, GetCredentialException>,
+    ) {
+        val otherAccountsJob = ioScope.launch {
+            callback.onResult(
+                BeginGetCredentialResponse(
+                    credentialEntries = bitwardenCredentialManager
+                        .getOtherAccountCredentialEntries(
+                            getCredentialsRequest = GetCredentialsRequest(
+                                userId = userId,
+                                BeginGetCredentialRequest.asBundle(request),
+                            ),
+                        ),
+                    authenticationActions = listOf(authenticationAction),
+                ),
+            )
+        }
+        cancellationSignal.setOnCancelListener {
+            callback.onError(GetCredentialCancellationException())
+            otherAccountsJob.cancel()
         }
     }
 

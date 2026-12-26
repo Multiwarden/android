@@ -60,8 +60,8 @@
     "references": 11
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/credentials/processor/CredentialProviderProcessorImpl.kt": {
-    "markers": 2,
-    "references": 3
+    "markers": 3,
+    "references": 4
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/platform/datasource/network/util/HeaderUtils.kt": {
     "markers": 2,
