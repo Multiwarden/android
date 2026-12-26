@@ -21,10 +21,12 @@ import com.x8bit.bitwarden.data.platform.manager.SpecialCircumstanceManager
 import com.x8bit.bitwarden.data.platform.manager.model.SpecialCircumstance
 import com.x8bit.bitwarden.data.vault.manager.VaultMigrationManager
 import com.x8bit.bitwarden.data.vault.manager.model.VaultMigrationData
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import com.x8bit.bitwarden.ui.tools.feature.send.model.SendItemType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.parcelize.Parcelize
@@ -38,13 +40,16 @@ class RootNavViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     specialCircumstanceManager: SpecialCircumstanceManager,
     vaultMigrationManager: VaultMigrationManager,
+    // Multiwarden: opening another account's item is not an account switch.
+    multiwardenAccountSession: MultiwardenAccountSession = MultiwardenAccountSession(),
 ) : BaseViewModel<RootNavState, Unit, RootNavAction>(
     initialState = RootNavState.Splash,
 ) {
     init {
         combine(
             authRepository.authStateFlow,
-            authRepository.userStateFlow,
+            // Multiwarden: the account the user works in, not one that is only active for an item.
+            authRepository.userStateFlow.map(multiwardenAccountSession::visibleUserState),
             specialCircumstanceManager.specialCircumstanceStateFlow,
             vaultMigrationManager.vaultMigrationDataStateFlow,
         ) { authState, userState, specialCircumstance, vaultMigrationData ->

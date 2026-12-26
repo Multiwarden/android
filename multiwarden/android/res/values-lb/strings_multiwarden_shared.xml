@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Kombinéiert</string>
     <string name="multiwarden_combined_description">All entspaart Konten zesummen</string>
+    <string name="multiwarden_save_to_account">Am Kont späicheren</string>
     <string name="multiwarden_settings_interface">Ausgesinn</string>
     <string name="multiwarden_hide_premium_notices">Premium-Hiwäiser verstoppen</string>
     <string name="multiwarden_hide_premium_notices_hint">Verstoppt Premium-Upgrade-Banneren, -Tipps an -Badges.</string>

@@ -53,6 +53,7 @@ import com.x8bit.bitwarden.data.vault.repository.util.statusFor
 import com.x8bit.bitwarden.data.vault.repository.util.toV2UpgradeToken
 import com.x8bit.bitwarden.data.vault.repository.util.toVaultUnlockResult
 import com.x8bit.bitwarden.data.vault.repository.util.update
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -106,6 +107,8 @@ internal class VaultLockManagerImpl(
     private val keyRotationManager: KeyRotationManager,
     dispatcherManager: DispatcherManager,
     context: Context,
+    // Multiwarden: which accounts are in use while another account's item is open.
+    private val multiwardenAccountSession: MultiwardenAccountSession = MultiwardenAccountSession(),
 ) : VaultLockManager {
     private val unconfinedScope = CoroutineScope(dispatcherManager.unconfined)
     private val ioScope = CoroutineScope(dispatcherManager.io)
@@ -473,16 +476,22 @@ internal class VaultLockManagerImpl(
     }
 
     private fun handleOnBackground() {
-        val userId = activeUserId ?: return
-        checkForVaultTimeout(
-            userId = userId,
-            checkTimeoutReason = CheckTimeoutReason.AppBackgrounded,
-        )
+        val activeUserId = activeUserId ?: return
+        // Multiwarden: also the account the user returns to when they close another account's item.
+        multiwardenAccountSession.userIdsInUse(activeUserId = activeUserId).forEach { userId ->
+            checkForVaultTimeout(
+                userId = userId,
+                checkTimeoutReason = CheckTimeoutReason.AppBackgrounded,
+            )
+        }
     }
 
     private fun handleOnForeground() {
-        val userId = activeUserId ?: return
-        userIdTimerJobMap.remove(key = userId)?.job?.cancel()
+        val activeUserId = activeUserId ?: return
+        // Multiwarden: every account that handleOnBackground started a timeout for.
+        multiwardenAccountSession.userIdsInUse(activeUserId = activeUserId).forEach { userId ->
+            userIdTimerJobMap.remove(key = userId)?.job?.cancel()
+        }
     }
 
     private fun observeUserSwitchingChanges() {
@@ -579,6 +588,15 @@ internal class VaultLockManagerImpl(
     ) {
         // Make sure to clear the now-active user's timeout job.
         userIdTimerJobMap.remove(key = currentActiveUserId)?.job?.cancel()
+        // Multiwarden: opening another account's item does not leave the account.
+        if (
+            multiwardenAccountSession.isStillInUse(
+                previousUserId = previousActiveUserId,
+                currentUserId = currentActiveUserId,
+            )
+        ) {
+            return
+        }
         // Check if the user's timeout action should be performed as we switch away.
         checkForVaultTimeout(
             userId = previousActiveUserId,

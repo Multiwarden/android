@@ -1,0 +1,130 @@
+package com.x8bit.bitwarden.multiwarden
+
+import android.content.SharedPreferences
+import androidx.core.content.edit
+import com.x8bit.bitwarden.data.auth.repository.AuthRepository
+import com.x8bit.bitwarden.data.auth.repository.model.UserState
+import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
+
+/**
+ * Where the account to return to is stored, in case the app is closed before it does.
+ */
+private const val HOME_USER_ID_KEY: String = "multiwarden:homeUserId"
+
+/**
+ * Multiwarden: the default [MultiwardenActiveAccount].
+ */
+class MultiwardenActiveAccountImpl(
+    private val authRepository: AuthRepository,
+    private val multiAccountVault: MultiAccountVault,
+    private val combinedVault: MultiwardenCombinedVault,
+    private val session: MultiwardenAccountSession,
+    private val vaultDiskSource: VaultDiskSource,
+    private val sharedPreferences: SharedPreferences,
+) : MultiwardenActiveAccount {
+    override fun holdOwnerOf(holder: Any, vararg itemIds: String?) {
+        val userId = itemIds
+            .firstNotNullOfOrNull { itemId ->
+                itemId?.let { combinedVault.otherOwnerOf(itemId = it) }
+            }
+            ?.userId
+            // A screen opened from another account's screen stays in that account.
+            ?: session.heldUserId
+            ?: return
+        hold(holder = holder, userId = userId)
+    }
+
+    @Synchronized
+    override fun hold(holder: Any, userId: String): Boolean {
+        val activeUserId = authRepository.activeUserId ?: return false
+        if (userId != activeUserId &&
+            multiAccountVault.otherUnlockedAccounts().none { it.userId == userId }
+        ) {
+            return false
+        }
+        // Before the switch, so that everything that reacts to it already knows why.
+        session.hold(holder = holder, userId = userId, activeUserId = activeUserId)
+        sharedPreferences.edit { putString(HOME_USER_ID_KEY, session.homeUserId) }
+        if (userId != activeUserId) authRepository.switchAccount(userId = userId)
+        return true
+    }
+
+    @Synchronized
+    override fun release(holder: Any) {
+        val heldUserId = session.heldUserId
+        if (!session.release(holder = holder)) return
+        val nextUserId = session.heldUserId ?: session.homeUserId
+        // When something else changed the active account, such as a logout, leave it alone.
+        if (nextUserId != null &&
+            nextUserId != heldUserId &&
+            authRepository.activeUserId == heldUserId
+        ) {
+            authRepository.switchAccount(userId = nextUserId)
+        }
+        if (session.heldUserId == null) {
+            session.clear()
+            sharedPreferences.edit { remove(HOME_USER_ID_KEY) }
+        }
+    }
+
+    @Synchronized
+    override fun restoreHomeAccount() {
+        // A screen is using another account right now.
+        if (session.homeUserId != null) return
+        val homeUserId = sharedPreferences.getString(HOME_USER_ID_KEY, null) ?: return
+        sharedPreferences.edit { remove(HOME_USER_ID_KEY) }
+        if (homeUserId != authRepository.activeUserId) {
+            authRepository.switchAccount(userId = homeUserId)
+        }
+    }
+
+    override suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T {
+        val owner = findOtherOwnerOrNull(cipherId = cipherId) ?: return block()
+        val holder = Any()
+        hold(holder = holder, userId = owner.userId)
+        return try {
+            block()
+        } finally {
+            release(holder = holder)
+        }
+    }
+
+    override fun newItemAccounts(isAutofillSave: Boolean): MultiwardenNewItemAccounts? {
+        if (!isAutofillSave && !combinedVault.isCombinedModeOnFlow.value) return null
+        val activeUserId = authRepository.activeUserId ?: return null
+        val accounts = authRepository
+            .userStateFlow
+            .value
+            ?.accounts
+            .orEmpty()
+            .filter { it.isLoggedIn && it.isVaultUnlocked }
+            .sortedByDescending { it.userId == activeUserId }
+        if (accounts.size < 2) return null
+        return MultiwardenNewItemAccounts(
+            accounts = accounts.map { account ->
+                MultiwardenNewItemAccounts.Account(
+                    userId = account.userId,
+                    label = account.labelAmong(accounts = accounts),
+                )
+            },
+            selectedUserId = activeUserId,
+        )
+    }
+
+    /** The unlocked account that owns the item, or `null` when the active account has it. */
+    private suspend fun findOtherOwnerOrNull(cipherId: String): MultiwardenAccount? {
+        val activeUserId = authRepository.activeUserId ?: return null
+        if (vaultDiskSource.getCipher(userId = activeUserId, cipherId = cipherId) != null) {
+            return null
+        }
+        return multiAccountVault.findOtherOwner(cipherId = cipherId)
+    }
+
+    /** The email address, with the server when another account has the same address. */
+    private fun UserState.Account.labelAmong(accounts: List<UserState.Account>): String =
+        if (accounts.count { it.email == email } > 1) {
+            "$email (${environment.label})"
+        } else {
+            email
+        }
+}

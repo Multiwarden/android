@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Combiné</string>
     <string name="multiwarden_combined_description">Tous les comptes déverrouillés ensemble</string>
+    <string name="multiwarden_save_to_account">Enregistrer dans le compte</string>
     <string name="multiwarden_settings_interface">Affichage</string>
     <string name="multiwarden_hide_premium_notices">Masquer les annonces Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Masque les bannières, suggestions et badges de mise à niveau Premium.</string>

@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Kombinert</string>
     <string name="multiwarden_combined_description">Alle opplåste kontoer samlet</string>
+    <string name="multiwarden_save_to_account">Lagre i konto</string>
     <string name="multiwarden_settings_interface">Utseende</string>
     <string name="multiwarden_hide_premium_notices">Skjul Premium-meldinger</string>
     <string name="multiwarden_hide_premium_notices_hint">Skjuler bannere, tips og merker om oppgradering til Premium.</string>

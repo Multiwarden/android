@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">مدمج</string>
     <string name="multiwarden_combined_description">جميع الحسابات غير المقفلة معًا</string>
+    <string name="multiwarden_save_to_account">الحفظ في الحساب</string>
     <string name="multiwarden_settings_interface">المظهر</string>
     <string name="multiwarden_hide_premium_notices">إخفاء إشعارات Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">يخفي لافتات وتلميحات وشارات الترقية إلى Premium.</string>

@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">統合</string>
     <string name="multiwarden_combined_description">ロック解除済みのすべてのアカウント</string>
+    <string name="multiwarden_save_to_account">アカウントに保存</string>
     <string name="multiwarden_settings_interface">表示</string>
     <string name="multiwarden_hide_premium_notices">Premium の案内を非表示</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium へのアップグレードを促すバナー、ヒント、バッジを非表示にします。</string>

@@ -27,7 +27,6 @@ import com.bitwarden.ui.util.asText
 import com.bitwarden.ui.util.concat
 import com.bitwarden.vault.CipherView
 import com.bitwarden.vault.FolderView
-import com.x8bit.bitwarden.R
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.BreachCountResult
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
@@ -46,7 +45,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.DeleteCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.DownloadAttachmentResult
 import com.x8bit.bitwarden.data.vault.repository.model.RestoreCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
-import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.vault.feature.item.model.TotpCodeItemData
@@ -110,12 +109,15 @@ class VaultItemViewModel @AssistedInject constructor(
     private val snackbarRelayManager: SnackbarRelayManager<SnackbarRelay>,
     private val premiumStateManager: PremiumStateManager,
     private val featureFlagManager: FeatureFlagManager,
-    // Multiwarden: items of other accounts in the combined vault are view-only.
-    private val multiwardenCombinedVault: MultiwardenCombinedVault =
-        MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
+    // Multiwarden: works in the account that owns the item while this screen is open.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<VaultItemState, VaultItemEvent, VaultItemAction>(
     // We load the state from the savedStateHandle for testing purposes.
-    initialState = savedStateHandle[KEY_STATE] ?: VaultItemState(
+    initialState = savedStateHandle
+        // Multiwarden: before anything reads the active account.
+        .also { multiwardenActiveAccount.holdOwnerOf(it, route.vaultItemId) }
+        .get<VaultItemState>(KEY_STATE) ?: VaultItemState(
         vaultItemId = route.vaultItemId,
         cipherType = route.cipherType,
         viewState = VaultItemState.ViewState.Loading,
@@ -315,6 +317,12 @@ class VaultItemViewModel @AssistedInject constructor(
             .launchIn(viewModelScope)
     }
 
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.release(holder = savedStateHandle)
+        super.onCleared()
+    }
+
     override fun handleAction(action: VaultItemAction) {
         when (action) {
             is VaultItemAction.ItemType.Login -> handleLoginTypeActions(action)
@@ -399,7 +407,6 @@ class VaultItemViewModel @AssistedInject constructor(
     }
 
     private fun handleDeleteClick() {
-        if (multiwardenIsOtherAccountItem()) return
         updateDialogState(
             dialog = VaultItemState.DialogState.DeleteConfirmationPrompt(
                 message = state.deletionConfirmationText,
@@ -407,23 +414,7 @@ class VaultItemViewModel @AssistedInject constructor(
         )
     }
 
-    /**
-     * Multiwarden: an item of another account in the combined vault can only be changed from that
-     * account. Returns `true`, after saying so, when this item is such an item.
-     */
-    private fun multiwardenIsOtherAccountItem(): Boolean {
-        val owner = multiwardenCombinedVault.otherOwnerOf(cipherId = state.vaultItemId)
-            ?: return false
-        sendEvent(
-            VaultItemEvent.ShowSnackbar(
-                message = R.string.multiwarden_switch_account_to_edit.asText(owner.email),
-            ),
-        )
-        return true
-    }
-
     private fun handleEditClick() {
-        if (multiwardenIsOtherAccountItem()) return
         sendEvent(
             VaultItemEvent.NavigateToAddEdit(
                 itemId = state.vaultItemId,
@@ -788,7 +779,6 @@ class VaultItemViewModel @AssistedInject constructor(
     }
 
     private fun handleArchiveClick() {
-        if (multiwardenIsOtherAccountItem()) return
         if (!state.hasPremium) {
             mutableStateFlow.update {
                 it.copy(
@@ -824,7 +814,6 @@ class VaultItemViewModel @AssistedInject constructor(
     }
 
     private fun handleUnarchiveClick() {
-        if (multiwardenIsOtherAccountItem()) return
         mutableStateFlow.update {
             it.copy(
                 dialog = VaultItemState.DialogState.Loading(
@@ -1695,7 +1684,6 @@ class VaultItemViewModel @AssistedInject constructor(
     }
 
     private fun handleRestoreItemClicked() {
-        if (multiwardenIsOtherAccountItem()) return
         updateDialogState(VaultItemState.DialogState.RestoreItemDialog)
     }
 

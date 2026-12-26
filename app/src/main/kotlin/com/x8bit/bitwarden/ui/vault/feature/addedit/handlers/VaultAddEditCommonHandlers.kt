@@ -29,6 +29,7 @@ import com.x8bit.bitwarden.ui.vault.model.VaultCollection
  * @property onChangeToExistingFolder Handles the action when the folder is changed.
  * @property onOnAddFolder Handles the action when a new folder is added.
  * @property onDismissBottomSheet Handles when the current bottom sheet is dismissed.
+ * @property onMultiwardenAccountSelect Multiwarden: handles choosing the new item's account.
  */
 @Suppress("LongParameterList")
 data class VaultAddEditCommonHandlers(
@@ -48,6 +49,7 @@ data class VaultAddEditCommonHandlers(
     val onChangeToExistingFolder: (String?) -> Unit,
     val onOnAddFolder: (String) -> Unit,
     val onDismissBottomSheet: () -> Unit,
+    val onMultiwardenAccountSelect: (String) -> Unit,
 ) {
     @Suppress("UndocumentedPublicClass")
     companion object {
@@ -59,6 +61,11 @@ data class VaultAddEditCommonHandlers(
         @Suppress("LongMethod")
         fun create(viewModel: VaultAddEditViewModel): VaultAddEditCommonHandlers {
             return VaultAddEditCommonHandlers(
+                onMultiwardenAccountSelect = { userId ->
+                    viewModel.trySendAction(
+                        VaultAddEditAction.Common.MultiwardenAccountSelect(userId = userId),
+                    )
+                },
                 onNameTextChange = { newName ->
                     viewModel.trySendAction(
                         VaultAddEditAction.Common.NameTextChange(newName),

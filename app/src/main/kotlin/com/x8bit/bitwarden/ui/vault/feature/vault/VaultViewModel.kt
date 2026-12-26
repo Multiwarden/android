@@ -60,6 +60,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.ArchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.GenerateTotpResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.vault.components.model.CreateVaultItemType
@@ -132,6 +133,7 @@ class VaultViewModel @Inject constructor(
     // Multiwarden: the combined vault (every unlocked account's items and folders).
     private val multiwardenCombinedVault: MultiwardenCombinedVault =
         MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
+    multiwardenAccountSession: MultiwardenAccountSession = MultiwardenAccountSession(),
 ) : BaseViewModel<VaultState, VaultEvent, VaultAction>(
     initialState = run {
         val userState = authRepository.userStateFlow.value
@@ -256,6 +258,8 @@ class VaultViewModel @Inject constructor(
 
         authRepository
             .userStateFlow
+            // Multiwarden: keep the user's own account while another account's item is open.
+            .map(multiwardenAccountSession::visibleUserState)
             .map { VaultAction.Internal.UserStateUpdateReceive(it) }
             .onEach(::sendAction)
             .launchIn(viewModelScope)

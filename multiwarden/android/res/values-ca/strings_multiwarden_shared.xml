@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Combinada</string>
     <string name="multiwarden_combined_description">Tots els comptes desbloquejats junts</string>
+    <string name="multiwarden_save_to_account">Desa al compte</string>
     <string name="multiwarden_settings_interface">Aparença</string>
     <string name="multiwarden_hide_premium_notices">Amaga els avisos Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Amaga els bàners, consells i insígnies per passar a Premium.</string>

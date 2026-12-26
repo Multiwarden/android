@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Combinada</string>
     <string name="multiwarden_combined_description">Todas as contas desbloqueadas em conjunto</string>
+    <string name="multiwarden_save_to_account">Guardar na conta</string>
     <string name="multiwarden_settings_interface">Aspeto</string>
     <string name="multiwarden_hide_premium_notices">Ocultar avisos Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Oculta faixas, sugestões e emblemas de atualização para Premium.</string>

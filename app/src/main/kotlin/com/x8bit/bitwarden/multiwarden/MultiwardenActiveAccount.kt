@@ -1,0 +1,89 @@
+package com.x8bit.bitwarden.multiwarden
+
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
+
+/**
+ * Multiwarden: opens, changes and creates items in the account they belong to.
+ *
+ * Bitwarden's screens and repositories work in the active account. Instead of teaching all of
+ * them about accounts, Multiwarden makes the item's account the active one for as long as a
+ * screen for it is open, without a visible switch, and returns to the user's own choice when the
+ * screen closes.
+ */
+interface MultiwardenActiveAccount {
+    /**
+     * Makes the account that owns any of the given items active until [holder] is
+     * [released][release]. Does nothing when they are the active account's.
+     *
+     * @param itemIds The IDs of items, folders or collections in the combined vault.
+     */
+    fun holdOwnerOf(holder: Any, vararg itemIds: String?)
+
+    /**
+     * Makes the account with the given [userId] active until [holder] is [released][release].
+     * Returns whether it is, which it is not when it is locked by now.
+     */
+    fun hold(holder: Any, userId: String): Boolean
+
+    /**
+     * Ends what [holder] started with [hold] or [holdOwnerOf].
+     */
+    fun release(holder: Any)
+
+    /**
+     * Runs [block] while the account that owns the item with the given [cipherId] is active.
+     */
+    suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T
+
+    /**
+     * Returns to the user's own account when the app was closed while another account's item was
+     * open. To be called when the app starts.
+     */
+    fun restoreHomeAccount()
+
+    /**
+     * The accounts a new item can go into, or `null` when there is nothing to choose.
+     *
+     * @param isAutofillSave Whether the item is a login that autofill offered to save, for which
+     * the choice is also offered outside the combined vault.
+     */
+    fun newItemAccounts(isAutofillSave: Boolean): MultiwardenNewItemAccounts?
+
+    /**
+     * A [MultiwardenActiveAccount] for a single account. Used as the default in Bitwarden's
+     * classes, so their own tests keep testing Bitwarden's behaviour.
+     */
+    object SingleAccount : MultiwardenActiveAccount {
+        override fun holdOwnerOf(holder: Any, vararg itemIds: String?) = Unit
+        override fun hold(holder: Any, userId: String): Boolean = false
+        override fun release(holder: Any) = Unit
+        override suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T = block()
+        override fun restoreHomeAccount() = Unit
+        override fun newItemAccounts(isAutofillSave: Boolean): MultiwardenNewItemAccounts? = null
+    }
+}
+
+/**
+ * Multiwarden: the accounts a new item can go into.
+ *
+ * @property accounts The unlocked accounts, active account first.
+ * @property selectedUserId The account the item goes into.
+ */
+@Parcelize
+data class MultiwardenNewItemAccounts(
+    val accounts: List<Account>,
+    val selectedUserId: String,
+) : Parcelable {
+    /**
+     * An account in the list.
+     *
+     * @property userId The account's user ID.
+     * @property label How the list names the account; different for every account.
+     */
+    @Parcelize
+    data class Account(
+        val userId: String,
+        val label: String,
+    ) : Parcelable
+}

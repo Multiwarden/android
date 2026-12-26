@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Połączony</string>
     <string name="multiwarden_combined_description">Wszystkie odblokowane konta razem</string>
+    <string name="multiwarden_save_to_account">Zapisz na koncie</string>
     <string name="multiwarden_settings_interface">Wygląd</string>
     <string name="multiwarden_hide_premium_notices">Ukryj powiadomienia Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Ukrywa banery, wskazówki i plakietki zachęcające do Premium.</string>

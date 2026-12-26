@@ -85,6 +85,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.GenerateTotpResult
 import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.credentials.manager.model.AssertFido2CredentialResult
 import com.x8bit.bitwarden.ui.credentials.manager.model.CreateCredentialResult
@@ -166,6 +167,7 @@ class VaultItemListingViewModel @AssistedInject constructor(
     // Multiwarden: the combined vault (every unlocked account's items and folders).
     private val multiwardenCombinedVault: MultiwardenCombinedVault =
         MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
+    private val multiwardenAccountSession: MultiwardenAccountSession = MultiwardenAccountSession(),
 ) : BaseViewModel<VaultItemListingState, VaultItemListingEvent, VaultItemListingsAction>(
     initialState = run {
         val userState = authRepository.userStateFlow.value
@@ -2058,7 +2060,10 @@ class VaultItemListingViewModel @AssistedInject constructor(
     private fun handleVaultDataReceive(
         action: VaultItemListingsAction.Internal.VaultDataReceive,
     ) {
-        if (state.activeAccountSummary.userId != authRepository.userStateFlow.value?.activeUserId) {
+        // Multiwarden: opening another account's item is not an account switch.
+        val visibleUserState = multiwardenAccountSession
+            .visibleUserState(userState = authRepository.userStateFlow.value)
+        if (state.activeAccountSummary.userId != visibleUserState?.activeUserId) {
             // We are in the process of switching accounts, so we should ignore any updates here
             // to avoid any unnecessary visual changes.
             return

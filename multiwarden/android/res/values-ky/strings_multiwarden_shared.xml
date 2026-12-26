@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Бириккен</string>
     <string name="multiwarden_combined_description">Кулпусу ачылган бардык аккаунттар чогуу</string>
+    <string name="multiwarden_save_to_account">Аккаунтка сактоо</string>
     <string name="multiwarden_settings_interface">Көрүнүш</string>
     <string name="multiwarden_hide_premium_notices">Premium эскертүүлөрүн жашыруу</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium\'га өтүү баннерлерин, кеңештерин жана белгилерин жашырат.</string>

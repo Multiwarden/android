@@ -471,6 +471,7 @@ fun VaultAddEditScreen(
                         },
                         onCoachMarkDismissed = scrollBackToTop,
                         shouldShowLearnAboutLoginsCard = state.shouldShowLearnAboutNewLogins,
+                        multiwardenAccounts = state.multiwardenAccounts,
                         modifier = Modifier
                             .fillMaxSize(),
                     )

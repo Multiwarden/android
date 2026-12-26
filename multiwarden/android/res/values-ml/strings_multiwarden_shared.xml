@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">സംയോജിതം</string>
     <string name="multiwarden_combined_description">അൺലോക്ക് ചെയ്ത എല്ലാ അക്കൗണ്ടുകളും ഒരുമിച്ച്</string>
+    <string name="multiwarden_save_to_account">അക്കൗണ്ടിൽ സംരക്ഷിക്കുക</string>
     <string name="multiwarden_settings_interface">രൂപം</string>
     <string name="multiwarden_hide_premium_notices">Premium അറിയിപ്പുകൾ മറയ്ക്കുക</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium അപ്‌ഗ്രേഡ് ബാനറുകൾ, നുറുങ്ങുകൾ, ബാഡ്‌ജുകൾ എന്നിവ മറയ്ക്കുന്നു.</string>

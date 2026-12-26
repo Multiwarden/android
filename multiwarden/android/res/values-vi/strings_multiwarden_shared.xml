@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Kết hợp</string>
     <string name="multiwarden_combined_description">Tất cả tài khoản đã mở khóa</string>
+    <string name="multiwarden_save_to_account">Lưu vào tài khoản</string>
     <string name="multiwarden_settings_interface">Giao diện</string>
     <string name="multiwarden_hide_premium_notices">Ẩn thông báo Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Ẩn các biểu ngữ, gợi ý và huy hiệu nâng cấp Premium.</string>

@@ -11,6 +11,10 @@
     "markers": 2,
     "references": 3
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/MainViewModel.kt": {
+    "markers": 3,
+    "references": 15
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/accessibility/util/AccessibilityNodeInfoExtensions.kt": {
     "markers": 1,
     "references": 5
@@ -51,17 +55,29 @@
     "markers": 2,
     "references": 10
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/VaultLockManagerImpl.kt": {
+    "markers": 4,
+    "references": 12
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/di/VaultManagerModule.kt": {
+    "markers": 1,
+    "references": 7
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/repository/VaultRepositoryImpl.kt": {
-    "markers": 3,
-    "references": 6
+    "markers": 7,
+    "references": 19
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/repository/di/VaultRepositoryModule.kt": {
     "markers": 1,
-    "references": 2
+    "references": 8
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/auth/feature/login/LoginViewModel.kt": {
     "markers": 3,
     "references": 12
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/rootnav/RootNavViewModel.kt": {
+    "markers": 2,
+    "references": 8
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/search/SearchViewModel.kt": {
     "markers": 2,
@@ -87,25 +103,37 @@
     "markers": 1,
     "references": 1
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/VaultAddEditItemContent.kt": {
+    "markers": 1,
+    "references": 10
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/VaultAddEditViewModel.kt": {
+    "markers": 9,
+    "references": 33
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/handlers/VaultAddEditCommonHandlers.kt": {
+    "markers": 1,
+    "references": 5
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/item/VaultItemViewModel.kt": {
-    "markers": 2,
-    "references": 15
+    "markers": 3,
+    "references": 10
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingScreen.kt": {
     "markers": 3,
     "references": 17
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModel.kt": {
-    "markers": 13,
-    "references": 46
+    "markers": 14,
+    "references": 53
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultScreen.kt": {
     "markers": 3,
     "references": 18
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt": {
-    "markers": 8,
-    "references": 33
+    "markers": 9,
+    "references": 40
   },
   "app/src/test/kotlin/com/x8bit/bitwarden/AutofillCallbackViewModelTest.kt": {
     "markers": 1,

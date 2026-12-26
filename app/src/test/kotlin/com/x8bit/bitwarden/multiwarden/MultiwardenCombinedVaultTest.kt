@@ -12,6 +12,7 @@ import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherListView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherView
+import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCollectionView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockDecryptCipherListResult
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockFolderView
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
@@ -47,6 +48,7 @@ class MultiwardenCombinedVaultTest {
     private val vaultDiskSource: VaultDiskSource = mockk {
         every { getCiphersFlow(userId = OTHER_USER_ID) } returns flowOf(emptyList())
         every { getFoldersFlow(userId = OTHER_USER_ID) } returns flowOf(emptyList())
+        every { getCollectionsFlow(userId = OTHER_USER_ID) } returns flowOf(emptyList())
     }
     private val vaultSdkSource: VaultSdkSource = mockk {
         coEvery {
@@ -57,8 +59,12 @@ class MultiwardenCombinedVaultTest {
         coEvery {
             decryptFolderList(userId = OTHER_USER_ID, folderList = emptyList())
         } returns Result.success(listOf(OTHER_FOLDER))
+        coEvery {
+            decryptCollectionList(userId = OTHER_USER_ID, collectionList = emptyList())
+        } returns Result.success(listOf(SHARED_COLLECTION, OTHER_COLLECTION))
     }
     private val sharedPreferences = FakeSharedPreferences()
+    private val session = MultiwardenAccountSession()
 
     private fun createCombinedVault(): MultiwardenCombinedVault = MultiwardenCombinedVaultImpl(
         authRepository = authRepository,
@@ -67,6 +73,7 @@ class MultiwardenCombinedVaultTest {
         vaultSdkSource = vaultSdkSource,
         sharedPreferences = sharedPreferences,
         dispatcherManager = FakeDispatcherManager(),
+        session = session,
     )
 
     @Test
@@ -101,7 +108,7 @@ class MultiwardenCombinedVaultTest {
             combinedVault.vaultDataStateFlow.test {
                 assertEquals(DataState.Loaded(ACTIVE_VAULT_DATA), expectMostRecentItem())
             }
-            assertNull(combinedVault.otherOwnerOf(cipherId = OTHER_CIPHER_ID))
+            assertNull(combinedVault.otherOwnerOf(itemId = OTHER_CIPHER_ID))
         }
 
     @Test
@@ -125,9 +132,61 @@ class MultiwardenCombinedVaultTest {
                 )
                 assertEquals(
                     OTHER_USER_ID,
-                    combinedVault.otherOwnerOf(cipherId = OTHER_CIPHER_ID)?.userId,
+                    combinedVault.otherOwnerOf(itemId = OTHER_CIPHER_ID)?.userId,
                 )
-                assertNull(combinedVault.otherOwnerOf(cipherId = ACTIVE_CIPHER_ID))
+                assertNull(combinedVault.otherOwnerOf(itemId = ACTIVE_CIPHER_ID))
+            }
+        }
+
+    @Test
+    fun `vaultDataStateFlow should add the other accounts' collections, shared ones once`() =
+        runTest {
+            val combinedVault = createCombinedVault()
+            combinedVault.setCombinedModeOn(isOn = true)
+
+            combinedVault.vaultDataStateFlow.test {
+                val vaultData = (expectMostRecentItem() as DataState.Loaded).data
+                assertEquals(
+                    listOf(SHARED_COLLECTION, OTHER_COLLECTION),
+                    vaultData.collectionViewList,
+                )
+                assertEquals(
+                    OTHER_USER_ID,
+                    combinedVault.otherOwnerOf(itemId = OTHER_COLLECTION_ID)?.userId,
+                )
+                assertNull(combinedVault.otherOwnerOf(itemId = SHARED_COLLECTION.id.orEmpty()))
+            }
+        }
+
+    @Test
+    fun `vaultDataStateFlow should keep its data while another account's item is opened`() =
+        runTest {
+            val combinedVault = createCombinedVault()
+            combinedVault.setCombinedModeOn(isOn = true)
+
+            combinedVault.vaultDataStateFlow.test {
+                val combinedData = expectMostRecentItem()
+                session.hold(
+                    holder = "itemScreen",
+                    userId = OTHER_USER_ID,
+                    activeUserId = ACTIVE_USER_ID,
+                )
+                mutableVaultDataStateFlow.value = DataState.Loading
+                expectNoEvents()
+                assertEquals(combinedData, combinedVault.vaultDataStateFlow.value)
+            }
+        }
+
+    @Test
+    fun `vaultDataStateFlow should show the active account loading while no item is open`() =
+        runTest {
+            val combinedVault = createCombinedVault()
+            combinedVault.setCombinedModeOn(isOn = true)
+
+            combinedVault.vaultDataStateFlow.test {
+                expectMostRecentItem()
+                mutableVaultDataStateFlow.value = DataState.Loading
+                assertEquals(DataState.Loading, awaitItem())
             }
         }
 
@@ -175,6 +234,7 @@ class MultiwardenCombinedVaultTest {
                     account = OTHER_ACCOUNT,
                     ciphers = listOf(shared, OTHER_CIPHER),
                     folders = emptyList(),
+                    collections = emptyList(),
                 ),
             ),
         )
@@ -206,10 +266,13 @@ private val OTHER_ACCOUNT = MultiwardenAccount(
     isPremium = false,
 )
 private val OTHER_CIPHER = createMockCipherListView(number = 2)
+private const val OTHER_COLLECTION_ID = "mockId-3"
+private val SHARED_COLLECTION = createMockCollectionView(number = 4)
+private val OTHER_COLLECTION = createMockCollectionView(number = 3)
 private val OTHER_FOLDER = createMockFolderView(number = 2)
 private val ACTIVE_VAULT_DATA = VaultData(
     decryptCipherListResult = createMockDecryptCipherListResult(number = 1),
-    collectionViewList = emptyList(),
+    collectionViewList = listOf(SHARED_COLLECTION),
     folderViewList = listOf(createMockFolderView(number = 1)),
     sendViewList = emptyList(),
 )

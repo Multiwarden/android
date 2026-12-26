@@ -50,6 +50,7 @@ import com.x8bit.bitwarden.data.vault.manager.VaultMigrationManagerImpl
 import com.x8bit.bitwarden.data.vault.manager.VaultSyncManager
 import com.x8bit.bitwarden.data.vault.manager.VaultSyncManagerImpl
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -185,6 +186,8 @@ object VaultManagerModule {
         pinProtectedUserKeyManager: PinProtectedUserKeyManager,
         passwordPolicyManager: PasswordPolicyManager,
         keyRotationManager: KeyRotationManager,
+        // Multiwarden: which accounts are in use while another account's item is open.
+        multiwardenAccountSession: MultiwardenAccountSession,
     ): VaultLockManager =
         VaultLockManagerImpl(
             context = context,
@@ -202,6 +205,7 @@ object VaultManagerModule {
             pinProtectedUserKeyManager = pinProtectedUserKeyManager,
             passwordPolicyManager = passwordPolicyManager,
             keyRotationManager = keyRotationManager,
+            multiwardenAccountSession = multiwardenAccountSession,
         )
 
     @Provides

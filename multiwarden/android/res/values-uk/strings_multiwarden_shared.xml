@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Спільний</string>
     <string name="multiwarden_combined_description">Усі розблоковані облікові записи разом</string>
+    <string name="multiwarden_save_to_account">Зберегти в обліковий запис</string>
     <string name="multiwarden_settings_interface">Вигляд</string>
     <string name="multiwarden_hide_premium_notices">Приховувати сповіщення про Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Приховує банери, підказки та значки про перехід на Premium.</string>

@@ -11,6 +11,8 @@
     <string name="multiwarden_combined">Combined</string>
     <!-- multiwardenCombinedDesc -->
     <string name="multiwarden_combined_description">All unlocked accounts together</string>
+    <!-- multiwardenSaveToAccount: which account a new item goes into. -->
+    <string name="multiwarden_save_to_account">Save to account</string>
     <!-- multiwardenInterfaceSection -->
     <string name="multiwarden_settings_interface">Interface</string>
     <!-- multiwardenHidePremiumNotices -->
@@ -34,6 +36,4 @@
     <string name="multiwarden_settings_title" translatable="false">Multiwarden</string>
     <!-- Like multiwardenAbout (extension) and multiwardenAboutDesktop (desktop). -->
     <string name="multiwarden_about_android">Multiwarden is an unofficial, open-source fork of the Bitwarden Android app. It is not affiliated with Bitwarden, Inc.</string>
-    <!-- Shown when editing an item that belongs to another unlocked account. -->
-    <string name="multiwarden_switch_account_to_edit">This item belongs to %1$s. Switch to that account to change it.</string>
 </resources>

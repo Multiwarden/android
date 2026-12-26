@@ -67,6 +67,8 @@ import com.x8bit.bitwarden.data.vault.repository.model.TotpCodeResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UpdateCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
+import com.x8bit.bitwarden.multiwarden.MultiwardenNewItemAccounts
 import com.x8bit.bitwarden.ui.credentials.manager.model.CreateCredentialResult
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
 import com.x8bit.bitwarden.ui.platform.manager.resource.ResourceManager
@@ -103,6 +105,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -133,7 +136,7 @@ private const val KEY_STATE = "state"
 @Suppress("TooManyFunctions", "LargeClass", "LongParameterList", "LongMethod")
 class VaultAddEditViewModel @AssistedInject constructor(
     @Assisted route: VaultUnlockedGraph.VaultAddEditRoute,
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     featureFlagManager: FeatureFlagManager,
     generatorRepository: GeneratorRepository,
     cardScanManager: CardScanManager,
@@ -154,9 +157,22 @@ class VaultAddEditViewModel @AssistedInject constructor(
     private val firstTimeActionManager: FirstTimeActionManager,
     private val environmentRepository: EnvironmentRepository,
     private val premiumStateManager: PremiumStateManager,
+    // Multiwarden: works in the account that owns the item, or that a new item goes into.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<VaultAddEditState, VaultAddEditEvent, VaultAddEditAction>(
     // We load the state from the savedStateHandle for testing purposes.
-    initialState = savedStateHandle[KEY_STATE]
+    initialState = savedStateHandle
+        // Multiwarden: before anything reads the active account.
+        .also {
+            multiwardenActiveAccount.holdOwnerOf(
+                it,
+                route.vaultAddEditType.vaultItemId,
+                route.selectedFolderId,
+                route.selectedCollectionId,
+            )
+        }
+        .get<VaultAddEditState>(KEY_STATE)
         ?: run {
             val vaultAddEditType = route.vaultAddEditType
             val vaultCipherType = route.vaultItemCipherType
@@ -237,6 +253,12 @@ class VaultAddEditViewModel @AssistedInject constructor(
                 shouldClearSpecialCircumstance = autofillSelectionData == null,
                 defaultUriMatchType = settingsRepository.defaultUriMatchType,
                 hasPremium = authRepository.userStateFlow.value?.activeAccount?.isPremium == true,
+                multiwardenAccounts = multiwardenActiveAccount
+                    .newItemAccounts(isAutofillSave = autofillSaveItem != null)
+                    .takeIf {
+                        vaultAddEditType is VaultAddEditType.AddItem &&
+                            providerCreateCredentialRequest == null
+                    },
             )
         },
 ) {
@@ -252,6 +274,9 @@ class VaultAddEditViewModel @AssistedInject constructor(
         fun create(route: VaultUnlockedGraph.VaultAddEditRoute): VaultAddEditViewModel
     }
 
+    // Multiwarden: see loadVaultData.
+    private var multiwardenVaultDataJob: Job? = null
+
     //region Initialization and Overrides
 
     init {
@@ -260,17 +285,7 @@ class VaultAddEditViewModel @AssistedInject constructor(
                 event = OrganizationEvent.CipherClientViewed(cipherId = it.vaultItemId),
             )
         }
-        vaultRepository
-            .vaultDataStateFlow
-            .takeUntilLoaded()
-            .map { vaultDataState ->
-                VaultAddEditAction.Internal.VaultDataReceive(
-                    vaultData = vaultDataState,
-                    userData = authRepository.userStateFlow.value,
-                )
-            }
-            .onEach(::sendAction)
-            .launchIn(viewModelScope)
+        loadVaultData()
 
         vaultRepository
             .totpCodeFlow
@@ -329,6 +344,28 @@ class VaultAddEditViewModel @AssistedInject constructor(
             .map { VaultAddEditAction.Internal.SnackbarDataReceived(it) }
             .onEach(::sendAction)
             .launchIn(viewModelScope)
+    }
+
+    // Multiwarden: moved out of init, because choosing another account loads the data again.
+    private fun loadVaultData() {
+        multiwardenVaultDataJob?.cancel()
+        multiwardenVaultDataJob = vaultRepository
+            .vaultDataStateFlow
+            .takeUntilLoaded()
+            .map { vaultDataState ->
+                VaultAddEditAction.Internal.VaultDataReceive(
+                    vaultData = vaultDataState,
+                    userData = authRepository.userStateFlow.value,
+                )
+            }
+            .onEach(::sendAction)
+            .launchIn(viewModelScope)
+    }
+
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.release(holder = savedStateHandle)
+        super.onCleared()
     }
 
     override fun handleAction(action: VaultAddEditAction) {
@@ -466,6 +503,11 @@ class VaultAddEditViewModel @AssistedInject constructor(
                 handleAddNewFolder(action)
             }
 
+            // Multiwarden: the account a new item goes into.
+            is VaultAddEditAction.Common.MultiwardenAccountSelect -> {
+                handleMultiwardenAccountSelect(action)
+            }
+
             VaultAddEditAction.Common.SelectOwnerForItem -> {
                 handleSelectOwnerForItem()
             }
@@ -474,6 +516,48 @@ class VaultAddEditViewModel @AssistedInject constructor(
                 handleDismissBottomSheet()
             }
         }
+    }
+
+    /**
+     * Multiwarden: continues with the new item in another account. Its folder, owner and
+     * collections belong to the previous account, so they start over.
+     */
+    private fun handleMultiwardenAccountSelect(
+        action: VaultAddEditAction.Common.MultiwardenAccountSelect,
+    ) {
+        val accounts = state.multiwardenAccounts ?: return
+        if (action.userId == accounts.selectedUserId) return
+        val isActive = multiwardenActiveAccount.hold(
+            holder = savedStateHandle,
+            userId = action.userId,
+        )
+        if (!isActive) return
+        mutableStateFlow.update {
+            it.copy(
+                multiwardenAccounts = accounts.copy(selectedUserId = action.userId),
+                hasPremium = authRepository
+                    .userStateFlow
+                    .value
+                    ?.activeAccount
+                    ?.isPremium == true,
+            )
+        }
+        val isIndividualVaultDisabled = policyManager
+            .getActivePolicies(type = PolicyType.ORGANIZATION_DATA_OWNERSHIP)
+            .any()
+        updateContent {
+            it.copy(
+                common = it.common.copy(
+                    selectedFolderId = null,
+                    selectedCollectionId = null,
+                    selectedOwnerId = null,
+                    availableFolders = emptyList(),
+                    availableOwners = persistentListOf(),
+                ),
+                isIndividualVaultDisabled = isIndividualVaultDisabled,
+            )
+        }
+        loadVaultData()
     }
 
     @Suppress("LongMethod")
@@ -2809,6 +2893,8 @@ data class VaultAddEditState(
     private val shouldShowCoachMarkTour: Boolean,
     val isCardScannerEnabled: Boolean,
     val isVfo1FoundationEnabled: Boolean,
+    // Multiwarden: the accounts a new item can go into, when there is a choice.
+    val multiwardenAccounts: MultiwardenNewItemAccounts? = null,
 ) : Parcelable {
 
     /**
@@ -3673,6 +3759,13 @@ sealed class VaultAddEditAction {
          * Represents the action when the save button is clicked.
          */
         data object SaveClick : Common()
+
+        /**
+         * Multiwarden: the user chose the account with the given [userId] for the new item.
+         */
+        data class MultiwardenAccountSelect(
+            val userId: String,
+        ) : Common()
 
         /**
          * User clicked close.

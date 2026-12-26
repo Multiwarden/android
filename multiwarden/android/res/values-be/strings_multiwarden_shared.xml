@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Агульны</string>
     <string name="multiwarden_combined_description">Усе разблакіраваныя ўліковыя запісы разам</string>
+    <string name="multiwarden_save_to_account">Захаваць ва ўліковы запіс</string>
     <string name="multiwarden_settings_interface">Выгляд</string>
     <string name="multiwarden_hide_premium_notices">Хаваць апавяшчэнні пра Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Хавае банеры, падказкі і значкі пра пераход на Premium.</string>

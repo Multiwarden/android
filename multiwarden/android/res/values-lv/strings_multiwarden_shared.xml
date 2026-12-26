@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Apvienots</string>
     <string name="multiwarden_combined_description">Visi atslēgtie konti kopā</string>
+    <string name="multiwarden_save_to_account">Saglabāt kontā</string>
     <string name="multiwarden_settings_interface">Izskats</string>
     <string name="multiwarden_hide_premium_notices">Paslēpt Premium paziņojumus</string>
     <string name="multiwarden_hide_premium_notices_hint">Paslēpj Premium jaunināšanas reklāmkarogus, padomus un nozīmītes.</string>

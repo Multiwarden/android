@@ -2,6 +2,7 @@ package com.x8bit.bitwarden.multiwarden
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import com.bitwarden.collections.CollectionView
 import com.bitwarden.core.data.manager.dispatcher.DispatcherManager
 import com.bitwarden.core.data.repository.model.DataState
 import com.bitwarden.core.data.repository.util.map
@@ -15,6 +16,7 @@ import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
+import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCollectionList
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkFolderList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -60,6 +62,7 @@ class MultiwardenCombinedVaultImpl(
     private val vaultSdkSource: VaultSdkSource,
     private val sharedPreferences: SharedPreferences,
     dispatcherManager: DispatcherManager,
+    private val session: MultiwardenAccountSession,
 ) : MultiwardenCombinedVault {
     private val scope = CoroutineScope(dispatcherManager.unconfined)
 
@@ -77,9 +80,12 @@ class MultiwardenCombinedVaultImpl(
             initialValue = authRepository.userStateFlow.value.toAccounts(),
         )
 
-    /** Which other account each item of the combined vault belongs to, by item ID. */
+    /** Which other account each item, folder and collection belongs to, by its ID. */
     @Volatile
     private var otherOwners: Map<String, MultiwardenAccount> = emptyMap()
+
+    /** The last combined data, to keep showing while another account's item is opened. */
+    private var lastCombinedData: DataState<VaultData>? = null
 
     override val isCombinedModeOnFlow: StateFlow<Boolean> = mutableCombinedModeOnFlow.asStateFlow()
 
@@ -111,14 +117,7 @@ class MultiwardenCombinedVaultImpl(
             otherVaultsFlow.onStart { emit(emptyList()) },
             accountsFlow,
         ) { dataState, otherVaults, accounts ->
-            otherOwners = otherVaults
-                .flatMap { vault -> vault.ciphers.mapNotNull { it.id?.to(vault.account) } }
-                .toMap()
-            if (otherVaults.isEmpty()) {
-                dataState
-            } else {
-                dataState.map { it.withOtherVaults(active = accounts.active, others = otherVaults) }
-            }
+            combineVaults(dataState = dataState, otherVaults = otherVaults, accounts = accounts)
         }
             .stateIn(
                 scope = scope,
@@ -131,13 +130,13 @@ class MultiwardenCombinedVaultImpl(
         mutableCombinedModeOnFlow.value = isOn
     }
 
-    override fun otherOwnerOf(cipherId: String): MultiwardenAccount? {
-        val owner = otherOwners[cipherId] ?: return null
+    override fun otherOwnerOf(itemId: String): MultiwardenAccount? {
+        val owner = otherOwners[itemId] ?: return null
         return owner.takeIf { it.userId != accountsFlow.value.active?.userId }
     }
 
     override suspend fun getOtherAccountCipher(cipherId: String): GetCipherResult? {
-        val owner = otherOwnerOf(cipherId = cipherId) ?: return null
+        val owner = otherOwnerOf(itemId = cipherId) ?: return null
         val cipher = vaultDiskSource.getCipher(userId = owner.userId, cipherId = cipherId)
             ?: return GetCipherResult.CipherNotFound
         return vaultSdkSource
@@ -148,12 +147,42 @@ class MultiwardenCombinedVaultImpl(
             )
     }
 
+    private fun combineVaults(
+        dataState: DataState<VaultData>,
+        otherVaults: List<OtherVault>,
+        accounts: Accounts,
+    ): DataState<VaultData> {
+        if (otherVaults.isEmpty()) {
+            otherOwners = emptyMap()
+            lastCombinedData = null
+            return dataState
+        }
+        val isReloading = dataState is DataState.Loading ||
+            otherVaults.map { it.account.userId } != accounts.others.map { it.userId }
+        if (isReloading && accounts.isHomeUnlocked()) {
+            // Another account's item is being opened or closed. The combined vault stays the same,
+            // so don't show it as loading.
+            lastCombinedData?.let { return it }
+        }
+        otherOwners = otherVaults.ownersOfOthersThan(activeData = dataState.data)
+        return dataState
+            .map { it.withOtherVaults(active = accounts.active, others = otherVaults) }
+            .also { lastCombinedData = it }
+    }
+
+    /** Whether another account's item is open and the user's own account is still unlocked. */
+    private fun Accounts.isHomeUnlocked(): Boolean {
+        val homeUserId = session.homeUserId ?: return false
+        return active?.userId == homeUserId || others.any { it.userId == homeUserId }
+    }
+
     private fun otherVaultFlow(account: MultiwardenAccount): Flow<OtherVault> =
         combine(
             vaultDiskSource.getCiphersFlow(userId = account.userId),
             vaultDiskSource.getFoldersFlow(userId = account.userId),
-        ) { ciphers, folders -> ciphers to folders }
-            .mapLatest { (ciphers, folders) ->
+            vaultDiskSource.getCollectionsFlow(userId = account.userId),
+        ) { ciphers, folders, collections -> Triple(ciphers, folders, collections) }
+            .mapLatest { (ciphers, folders, collections) ->
                 OtherVault(
                     account = account,
                     ciphers = vaultSdkSource
@@ -171,14 +200,21 @@ class MultiwardenCombinedVaultImpl(
                         )
                         .getOrNull()
                         .orEmpty(),
+                    collections = vaultSdkSource
+                        .decryptCollectionList(
+                            userId = account.userId,
+                            collectionList = collections.toEncryptedSdkCollectionList(),
+                        )
+                        .getOrNull()
+                        .orEmpty(),
                 )
             }
 }
 
 /**
- * Adds the [others]' items and folders to this vault data, labelling every item and folder with
- * its account. An item shared with the active account (for example through an organization) is
- * kept once, as the active account's.
+ * Adds the [others]' items, folders and collections to this vault data, labelling every item and
+ * folder with its account. An item or collection that several accounts can see (through an
+ * organization) is kept once, as the active account's if it is one of them.
  */
 internal fun VaultData.withOtherVaults(
     active: MultiwardenAccount?,
@@ -200,7 +236,32 @@ internal fun VaultData.withOtherVaults(
             others.flatMap { vault ->
                 vault.folders.map { it.withAccountLabel(label = vault.account.label) }
             },
+        collectionViewList = (collectionViewList + others.flatMap { it.collections })
+            .distinctBy { it.id ?: it },
     )
+}
+
+/**
+ * Which of these vaults each item, folder and collection belongs to, by its ID, except those that
+ * are also in the [activeData].
+ */
+private fun List<OtherVault>.ownersOfOthersThan(
+    activeData: VaultData?,
+): Map<String, MultiwardenAccount> {
+    val activeIds = activeData
+        ?.let { data ->
+            data.decryptCipherListResult.successes.mapNotNull { it.id } +
+                data.collectionViewList.mapNotNull { it.id }
+        }
+        .orEmpty()
+        .toSet()
+    return flatMap { vault ->
+        val ids = vault.ciphers.mapNotNull { it.id } +
+            vault.folders.mapNotNull { it.id } +
+            vault.collections.mapNotNull { it.id }
+        ids.filter { it !in activeIds }.map { it to vault.account }
+    }
+        .toMap()
 }
 
 /**
@@ -231,6 +292,7 @@ internal data class OtherVault(
     val account: MultiwardenAccount,
     val ciphers: List<CipherListView>,
     val folders: List<FolderView>,
+    val collections: List<CollectionView>,
 )
 
 /**

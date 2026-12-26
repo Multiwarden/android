@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">संयुक्त</string>
     <string name="multiwarden_combined_description">सभी अनलॉक खाते एक साथ</string>
+    <string name="multiwarden_save_to_account">खाते में सहेजें</string>
     <string name="multiwarden_settings_interface">दिखावट</string>
     <string name="multiwarden_hide_premium_notices">Premium सूचनाएँ छिपाएँ</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium में अपग्रेड करने वाले बैनर, सुझाव और बैज छिपाता है।</string>

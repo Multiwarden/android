@@ -30,7 +30,7 @@ interface MultiwardenCombinedVault {
 
     /**
      * The active account's vault data, plus, in the combined vault, every other unlocked
-     * account's items and folders, labelled with their account.
+     * account's items, folders and collections. Items and folders are labelled with their account.
      */
     val vaultDataStateFlow: StateFlow<DataState<VaultData>>
 
@@ -40,10 +40,11 @@ interface MultiwardenCombinedVault {
     fun setCombinedModeOn(isOn: Boolean)
 
     /**
-     * The account, other than the active one, that the item with the given [cipherId] in
-     * [vaultDataStateFlow] belongs to, or `null` when it is the active account's (or unknown).
+     * The account, other than the active one, that the item, folder or collection with the given
+     * [itemId] in [vaultDataStateFlow] belongs to, or `null` when it is the active account's (or
+     * unknown).
      */
-    fun otherOwnerOf(cipherId: String): MultiwardenAccount?
+    fun otherOwnerOf(itemId: String): MultiwardenAccount?
 
     /**
      * Decrypts the item with the given [cipherId] from the other account that owns it in
@@ -71,7 +72,7 @@ interface MultiwardenCombinedVault {
                     get() = vaultRepository.vaultDataStateFlow
 
                 override fun setCombinedModeOn(isOn: Boolean) = Unit
-                override fun otherOwnerOf(cipherId: String): MultiwardenAccount? = null
+                override fun otherOwnerOf(itemId: String): MultiwardenAccount? = null
                 override suspend fun getOtherAccountCipher(cipherId: String): GetCipherResult? =
                     null
             }

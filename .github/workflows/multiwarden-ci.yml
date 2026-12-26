@@ -61,7 +61,16 @@ jobs:
           ./gradlew :app:testFdroidDebugUnitTest \
             --tests 'com.x8bit.bitwarden.multiwarden.*' \
             --tests 'com.x8bit.bitwarden.data.autofill.*' \
-            --tests 'com.x8bit.bitwarden.AutofillCallbackViewModelTest'
+            --tests 'com.x8bit.bitwarden.AutofillCallbackViewModelTest' \
+            --tests 'com.x8bit.bitwarden.MainViewModelTest' \
+            --tests 'com.x8bit.bitwarden.data.vault.manager.VaultLockManagerTest' \
+            --tests 'com.x8bit.bitwarden.data.vault.repository.VaultRepositoryTest' \
+            --tests 'com.x8bit.bitwarden.ui.platform.feature.rootnav.*' \
+            --tests 'com.x8bit.bitwarden.ui.platform.feature.search.SearchViewModelTest' \
+            --tests 'com.x8bit.bitwarden.ui.vault.feature.addedit.VaultAddEditViewModelTest' \
+            --tests 'com.x8bit.bitwarden.ui.vault.feature.item.VaultItemViewModelTest' \
+            --tests 'com.x8bit.bitwarden.ui.vault.feature.itemlisting.VaultItemListingViewModelTest' \
+            --tests 'com.x8bit.bitwarden.ui.vault.feature.vault.VaultViewModelTest'
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
