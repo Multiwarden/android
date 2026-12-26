@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">저장할 계정 기억</string>
     <string name="multiwarden_remember_save_account_hint">새 로그인을 저장할 때 Multiwarden이 해당 사이트에서 지난번에 사용한 계정을 선택합니다. 언제든지 다른 계정을 선택할 수 있습니다.</string>
     <string name="multiwarden_settings_interface">보기</string>
+    <string name="multiwarden_folder_shortcuts">목록 위에 폴더 바로가기와 정렬 표시</string>
+    <string name="multiwarden_folder_shortcuts_hint">폴더를 한 번 클릭하는 칩으로 표시하고, 모든 항목을 이름이나 날짜로 정렬하는 버튼을 추가합니다.</string>
+    <string name="multiwarden_sort_items">항목 정렬</string>
+    <string name="multiwarden_sort_name">이름</string>
+    <string name="multiwarden_sort_modified">최근 수정</string>
+    <string name="multiwarden_sort_created">최근 추가</string>
+    <string name="multiwarden_sort_last_used">최근 사용</string>
     <string name="multiwarden_hide_premium_notices">Premium 안내 숨기기</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium 업그레이드 배너, 팁, 배지를 숨깁니다.</string>
     <string name="multiwarden_settings_about">Multiwarden 정보</string>

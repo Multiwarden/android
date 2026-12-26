@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Запамінаць, у які ўліковы запіс захоўваць</string>
     <string name="multiwarden_remember_save_account_hint">Калі вы захоўваеце новы ўваход, Multiwarden выбірае ўліковы запіс, які вы выкарыстоўвалі на гэтым сайце ў мінулы раз. Вы заўсёды можаце выбраць іншы.</string>
     <string name="multiwarden_settings_interface">Выгляд</string>
+    <string name="multiwarden_folder_shortcuts">Паказваць цэтлікі тэчак і сартаванне над спісам</string>
+    <string name="multiwarden_folder_shortcuts_hint">Вашы тэчкі ў выглядзе кнопак у адзін клік і кнопка для сартавання раздзела «Усе элементы» па назве або даце.</string>
+    <string name="multiwarden_sort_items">Сартаванне элементаў</string>
+    <string name="multiwarden_sort_name">Назва</string>
+    <string name="multiwarden_sort_modified">Нядаўна змененыя</string>
+    <string name="multiwarden_sort_created">Нядаўна дададзеныя</string>
+    <string name="multiwarden_sort_last_used">Нядаўна выкарыстаныя</string>
     <string name="multiwarden_hide_premium_notices">Хаваць апавяшчэнні пра Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Хавае банеры, падказкі і значкі пра пераход на Premium.</string>
     <string name="multiwarden_settings_about">Пра Multiwarden</string>

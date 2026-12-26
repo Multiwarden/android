@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Pamatovat si, do kterého účtu ukládat</string>
     <string name="multiwarden_remember_save_account_hint">Když ukládáte nové přihlášení, Multiwarden vybere účet, který jste na tomto webu použili naposledy. Vždy můžete zvolit jiný.</string>
     <string name="multiwarden_settings_interface">Vzhled</string>
+    <string name="multiwarden_folder_shortcuts">Zobrazit zkratky složek a řazení nad seznamem</string>
+    <string name="multiwarden_folder_shortcuts_hint">Vaše složky jako čipy na jedno kliknutí a tlačítko pro řazení Všech položek podle názvu nebo data.</string>
+    <string name="multiwarden_sort_items">Seřadit položky</string>
+    <string name="multiwarden_sort_name">Název</string>
+    <string name="multiwarden_sort_modified">Nedávno změněné</string>
+    <string name="multiwarden_sort_created">Nedávno přidané</string>
+    <string name="multiwarden_sort_last_used">Nedávno použité</string>
     <string name="multiwarden_hide_premium_notices">Skrýt upozornění na Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Skryje bannery, tipy a odznaky pro upgrade na Premium.</string>
     <string name="multiwarden_settings_about">O aplikaci Multiwarden</string>

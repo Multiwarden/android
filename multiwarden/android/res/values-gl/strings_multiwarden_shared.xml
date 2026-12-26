@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Lembrar en que conta gardar</string>
     <string name="multiwarden_remember_save_account_hint">Cando gardas un novo inicio de sesión, Multiwarden escolle a conta que usaches a última vez nese sitio. Sempre podes escoller outra.</string>
     <string name="multiwarden_settings_interface">Aparencia</string>
+    <string name="multiwarden_folder_shortcuts">Amosar atallos de cartafoles e ordenación enriba da lista</string>
+    <string name="multiwarden_folder_shortcuts_hint">Os teus cartafoles como chips dun clic e un botón para ordenar Todos os elementos por nome ou por data.</string>
+    <string name="multiwarden_sort_items">Ordenar elementos</string>
+    <string name="multiwarden_sort_name">Nome</string>
+    <string name="multiwarden_sort_modified">Modificados recentemente</string>
+    <string name="multiwarden_sort_created">Engadidos recentemente</string>
+    <string name="multiwarden_sort_last_used">Usados recentemente</string>
     <string name="multiwarden_hide_premium_notices">Ocultar avisos Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Oculta os banners, consellos e insignias para pasar a Premium.</string>
     <string name="multiwarden_settings_about">Acerca de Multiwarden</string>

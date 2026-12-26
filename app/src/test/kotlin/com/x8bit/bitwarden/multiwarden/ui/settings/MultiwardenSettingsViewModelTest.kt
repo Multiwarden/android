@@ -3,6 +3,7 @@ package com.x8bit.bitwarden.multiwarden.ui.settings
 import app.cash.turbine.test
 import com.bitwarden.ui.platform.base.BaseViewModelTest
 import com.x8bit.bitwarden.BuildConfig
+import com.x8bit.bitwarden.multiwarden.MultiwardenListOptions
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,6 +16,8 @@ import org.junit.jupiter.api.Test
 class MultiwardenSettingsViewModelTest : BaseViewModelTest() {
     private val mutableHidePremiumNoticesFlow = MutableStateFlow(false)
     private val mutableRememberSaveAccountFlow = MutableStateFlow(true)
+    private val mutableListOptionsFlow =
+        MutableStateFlow(MultiwardenListOptions(areShortcutsShown = true))
     private val settings = object : MultiwardenSettings {
         override val hidePremiumNoticesFlow: StateFlow<Boolean> = mutableHidePremiumNoticesFlow
         override fun setHidePremiumNotices(isHidden: Boolean) {
@@ -24,6 +27,11 @@ class MultiwardenSettingsViewModelTest : BaseViewModelTest() {
         override val rememberSaveAccountFlow: StateFlow<Boolean> = mutableRememberSaveAccountFlow
         override fun setRememberSaveAccount(isRemembered: Boolean) {
             mutableRememberSaveAccountFlow.value = isRemembered
+        }
+
+        override val listOptionsFlow: StateFlow<MultiwardenListOptions> = mutableListOptionsFlow
+        override fun setListOptions(listOptions: MultiwardenListOptions) {
+            mutableListOptionsFlow.value = listOptions
         }
     }
 
@@ -57,6 +65,17 @@ class MultiwardenSettingsViewModelTest : BaseViewModelTest() {
 
         assertFalse(mutableRememberSaveAccountFlow.value)
         assertFalse(viewModel.stateFlow.value.isRememberSaveAccountEnabled)
+    }
+
+    @Test
+    fun `FolderShortcutsToggle should update the setting and the state`() {
+        val viewModel = createViewModel()
+        assertTrue(viewModel.stateFlow.value.areFolderShortcutsEnabled)
+
+        viewModel.trySendAction(MultiwardenSettingsAction.FolderShortcutsToggle(false))
+
+        assertFalse(mutableListOptionsFlow.value.areShortcutsShown)
+        assertFalse(viewModel.stateFlow.value.areFolderShortcutsEnabled)
     }
 
     @Test

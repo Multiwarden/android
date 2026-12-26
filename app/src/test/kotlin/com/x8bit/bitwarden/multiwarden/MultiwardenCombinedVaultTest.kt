@@ -28,11 +28,13 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.time.Clock
 
 class MultiwardenCombinedVaultTest {
     private val mutableUserStateFlow = MutableStateFlow<UserState?>(
@@ -75,6 +77,11 @@ class MultiwardenCombinedVaultTest {
     }
     private val sharedPreferences = FakeSharedPreferences()
     private val session = MultiwardenAccountSession()
+    private val lastUsed = MultiwardenLastUsed(
+        clock = Clock.systemUTC(),
+        sharedPreferences = sharedPreferences,
+        json = Json,
+    )
 
     private fun createCombinedVault(): MultiwardenCombinedVault = MultiwardenCombinedVaultImpl(
         authRepository = authRepository,
@@ -84,6 +91,8 @@ class MultiwardenCombinedVaultTest {
         sharedPreferences = sharedPreferences,
         dispatcherManager = FakeDispatcherManager(),
         session = session,
+        settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences),
+        lastUsed = lastUsed,
     )
 
     @Test
@@ -147,6 +156,27 @@ class MultiwardenCombinedVaultTest {
                 assertNull(combinedVault.otherOwnerOf(itemId = ACTIVE_CIPHER_ID))
             }
         }
+
+    @Test
+    fun `setItemSort should sort the items of every account together`() = runTest {
+        val combinedVault = createCombinedVault()
+        combinedVault.setCombinedModeOn(isOn = true)
+
+        combinedVault.vaultDataStateFlow.test {
+            assertEquals(
+                listOf(ACTIVE_CIPHER_ID, OTHER_CIPHER_ID),
+                expectMostRecentItem().data?.decryptCipherListResult?.successes?.map { it.id },
+            )
+
+            lastUsed.markUsed(cipherId = OTHER_CIPHER_ID)
+            combinedVault.setItemSort(itemSort = MultiwardenItemSort.LAST_USED)
+
+            assertEquals(
+                listOf(OTHER_CIPHER_ID, ACTIVE_CIPHER_ID),
+                expectMostRecentItem().data?.decryptCipherListResult?.successes?.map { it.id },
+            )
+        }
+    }
 
     @Test
     fun `vaultDataStateFlow should add the other accounts' collections, shared ones once`() =

@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">କେଉଁ ଖାତାରେ ସେଭ୍ କରିବେ ମନେରଖନ୍ତୁ</string>
     <string name="multiwarden_remember_save_account_hint">ନୂଆ ଲଗଇନ୍ ସେଭ୍ କଲାବେଳେ, Multiwarden ସେହି ସାଇଟରେ ଆପଣ ଗତଥର ବ୍ୟବହାର କରିଥିବା ଖାତାକୁ ବାଛେ। ଆପଣ ସର୍ବଦା ଅନ୍ୟ ଏକ ଖାତା ବାଛିପାରିବେ।</string>
     <string name="multiwarden_settings_interface">ରୂପ</string>
+    <string name="multiwarden_folder_shortcuts">ତାଲିକା ଉପରେ ଫୋଲ୍ଡର ସର୍ଟକଟ୍ ଓ କ୍ରମ ଦେଖାନ୍ତୁ</string>
+    <string name="multiwarden_folder_shortcuts_hint">ଆପଣଙ୍କ ଫୋଲ୍ଡରଗୁଡ଼ିକ ଏକ କ୍ଲିକ୍ ଚିପ୍ ଭାବେ, ଏବଂ ସମସ୍ତ ଆଇଟମ୍‌କୁ ନାମ ବା ତାରିଖ ଅନୁସାରେ କ୍ରମରେ ସଜାଇବା ପାଇଁ ଏକ ବଟନ୍।</string>
+    <string name="multiwarden_sort_items">ଆଇଟମ୍ ସଜାନ୍ତୁ</string>
+    <string name="multiwarden_sort_name">ନାମ</string>
+    <string name="multiwarden_sort_modified">ନିକଟରେ ପରିବର୍ତ୍ତିତ</string>
+    <string name="multiwarden_sort_created">ନିକଟରେ ଯୋଡ଼ାଯାଇଥିବା</string>
+    <string name="multiwarden_sort_last_used">ନିକଟରେ ବ୍ୟବହୃତ</string>
     <string name="multiwarden_hide_premium_notices">Premium ସୂଚନା ଲୁଚାନ୍ତୁ</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium ଅପଗ୍ରେଡ୍ ବ୍ୟାନର୍, ପରାମର୍ଶ ଓ ବ୍ୟାଜ୍ ଲୁଚାଏ।</string>
     <string name="multiwarden_settings_about">Multiwarden ବିଷୟରେ</string>

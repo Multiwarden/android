@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Απομνημόνευση του λογαριασμού αποθήκευσης</string>
     <string name="multiwarden_remember_save_account_hint">Όταν αποθηκεύετε μια νέα σύνδεση, το Multiwarden επιλέγει τον λογαριασμό που χρησιμοποιήσατε την προηγούμενη φορά σε αυτόν τον ιστότοπο. Μπορείτε πάντα να επιλέξετε άλλον.</string>
     <string name="multiwarden_settings_interface">Εμφάνιση</string>
+    <string name="multiwarden_folder_shortcuts">Εμφάνιση συντομεύσεων φακέλων και ταξινόμησης πάνω από τη λίστα</string>
+    <string name="multiwarden_folder_shortcuts_hint">Οι φάκελοί σας ως κουμπιά με ένα κλικ και ένα κουμπί για ταξινόμηση όλων των στοιχείων κατά όνομα ή ημερομηνία.</string>
+    <string name="multiwarden_sort_items">Ταξινόμηση στοιχείων</string>
+    <string name="multiwarden_sort_name">Όνομα</string>
+    <string name="multiwarden_sort_modified">Τροποποιήθηκαν πρόσφατα</string>
+    <string name="multiwarden_sort_created">Προστέθηκαν πρόσφατα</string>
+    <string name="multiwarden_sort_last_used">Χρησιμοποιήθηκαν πρόσφατα</string>
     <string name="multiwarden_hide_premium_notices">Απόκρυψη ειδοποιήσεων Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Αποκρύπτει πανό, συμβουλές και σήματα αναβάθμισης σε Premium.</string>
     <string name="multiwarden_settings_about">Σχετικά με το Multiwarden</string>

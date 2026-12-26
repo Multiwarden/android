@@ -28,6 +28,8 @@ class MultiwardenPremiumStateManagerTest {
     }
     private val mutableHidePremiumNoticesFlow = MutableStateFlow(false)
     private val mutableRememberSaveAccountFlow = MutableStateFlow(true)
+    private val mutableListOptionsFlow =
+        MutableStateFlow(MultiwardenListOptions(areShortcutsShown = true))
     private val settings = object : MultiwardenSettings {
         override val hidePremiumNoticesFlow: StateFlow<Boolean> = mutableHidePremiumNoticesFlow
         override fun setHidePremiumNotices(isHidden: Boolean) {
@@ -37,6 +39,11 @@ class MultiwardenPremiumStateManagerTest {
         override val rememberSaveAccountFlow: StateFlow<Boolean> = mutableRememberSaveAccountFlow
         override fun setRememberSaveAccount(isRemembered: Boolean) {
             mutableRememberSaveAccountFlow.value = isRemembered
+        }
+
+        override val listOptionsFlow: StateFlow<MultiwardenListOptions> = mutableListOptionsFlow
+        override fun setListOptions(listOptions: MultiwardenListOptions) {
+            mutableListOptionsFlow.value = listOptions
         }
     }
 

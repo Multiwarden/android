@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">কোন অ্যাকাউন্টে সংরক্ষণ করবেন তা মনে রাখুন</string>
     <string name="multiwarden_remember_save_account_hint">নতুন লগইন সংরক্ষণ করার সময় Multiwarden সেই অ্যাকাউন্টটি বেছে নেয় যা আপনি ওই সাইটে গতবার ব্যবহার করেছিলেন। আপনি সবসময় অন্য অ্যাকাউন্ট বেছে নিতে পারেন।</string>
     <string name="multiwarden_settings_interface">চেহারা</string>
+    <string name="multiwarden_folder_shortcuts">তালিকার উপরে ফোল্ডার শর্টকাট ও সাজানো দেখান</string>
+    <string name="multiwarden_folder_shortcuts_hint">আপনার ফোল্ডারগুলো এক ক্লিকের চিপ হিসেবে, এবং সব আইটেম নাম বা তারিখ অনুযায়ী সাজানোর একটি বোতাম।</string>
+    <string name="multiwarden_sort_items">আইটেম সাজান</string>
+    <string name="multiwarden_sort_name">নাম</string>
+    <string name="multiwarden_sort_modified">সম্প্রতি পরিবর্তিত</string>
+    <string name="multiwarden_sort_created">সম্প্রতি যোগ করা</string>
+    <string name="multiwarden_sort_last_used">সম্প্রতি ব্যবহৃত</string>
     <string name="multiwarden_hide_premium_notices">Premium বিজ্ঞপ্তি লুকান</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium-এ আপগ্রেডের ব্যানার, পরামর্শ ও ব্যাজ লুকায়।</string>
     <string name="multiwarden_settings_about">Multiwarden সম্পর্কে</string>

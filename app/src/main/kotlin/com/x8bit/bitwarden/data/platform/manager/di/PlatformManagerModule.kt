@@ -106,6 +106,8 @@ import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.manager.VaultLockManager
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.multiwarden.MultiwardenEventManager
+import com.x8bit.bitwarden.multiwarden.MultiwardenLastUsed
 import com.x8bit.bitwarden.ui.platform.manager.resource.ResourceManager
 import dagger.Module
 import dagger.Provides
@@ -148,6 +150,8 @@ object PlatformManagerModule {
         dispatcherManager: DispatcherManager,
         eventDiskSource: EventDiskSource,
         eventService: EventService,
+        // Multiwarden: remembers when items are used, to sort by it.
+        multiwardenLastUsed: MultiwardenLastUsed,
     ): OrganizationEventManager = OrganizationEventManagerImpl(
         authStateManager = authStateManager,
         authDiskSource = authDiskSource,
@@ -158,6 +162,12 @@ object PlatformManagerModule {
         eventDiskSource = eventDiskSource,
         eventService = eventService,
     )
+        .let {
+            MultiwardenEventManager(
+                organizationEventManager = it,
+                lastUsed = multiwardenLastUsed,
+            )
+        }
 
     @Provides
     @Singleton

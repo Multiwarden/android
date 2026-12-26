@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">დაიმახსოვრე, რომელ ანგარიშში შეინახო</string>
     <string name="multiwarden_remember_save_account_hint">ახალი შესვლის შენახვისას Multiwarden ირჩევს ანგარიშს, რომელიც ამ საიტზე წინა ჯერზე გამოიყენეთ. ყოველთვის შეგიძლიათ სხვა ანგარიშის არჩევა.</string>
     <string name="multiwarden_settings_interface">იერსახე</string>
+    <string name="multiwarden_folder_shortcuts">საქაღალდის მალსახმობებისა და დალაგების ჩვენება სიის ზემოთ</string>
+    <string name="multiwarden_folder_shortcuts_hint">თქვენი საქაღალდეები ერთი დაწკაპუნებით ღილაკებად და ღილაკი ყველა ელემენტის სახელით ან თარიღით დასალაგებლად.</string>
+    <string name="multiwarden_sort_items">ელემენტების დალაგება</string>
+    <string name="multiwarden_sort_name">სახელი</string>
+    <string name="multiwarden_sort_modified">ბოლოს შეცვლილი</string>
+    <string name="multiwarden_sort_created">ბოლოს დამატებული</string>
+    <string name="multiwarden_sort_last_used">ბოლოს გამოყენებული</string>
     <string name="multiwarden_hide_premium_notices">Premium შეტყობინებების დამალვა</string>
     <string name="multiwarden_hide_premium_notices_hint">მალავს Premium-ზე გადასვლის ბანერებს, რჩევებსა და ნიშნებს.</string>
     <string name="multiwarden_settings_about">Multiwarden-ის შესახებ</string>

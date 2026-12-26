@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Ghi nhớ tài khoản để lưu</string>
     <string name="multiwarden_remember_save_account_hint">Khi bạn lưu một thông tin đăng nhập mới, Multiwarden sẽ chọn tài khoản bạn đã dùng lần trước trên trang web đó. Bạn luôn có thể chọn tài khoản khác.</string>
     <string name="multiwarden_settings_interface">Giao diện</string>
+    <string name="multiwarden_folder_shortcuts">Hiện lối tắt thư mục và sắp xếp phía trên danh sách</string>
+    <string name="multiwarden_folder_shortcuts_hint">Các thư mục của bạn dưới dạng nút một lần nhấp, cùng một nút để sắp xếp Tất cả mục theo tên hoặc theo ngày.</string>
+    <string name="multiwarden_sort_items">Sắp xếp mục</string>
+    <string name="multiwarden_sort_name">Tên</string>
+    <string name="multiwarden_sort_modified">Sửa đổi gần đây</string>
+    <string name="multiwarden_sort_created">Thêm gần đây</string>
+    <string name="multiwarden_sort_last_used">Dùng gần đây</string>
     <string name="multiwarden_hide_premium_notices">Ẩn thông báo Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Ẩn các biểu ngữ, gợi ý và huy hiệu nâng cấp Premium.</string>
     <string name="multiwarden_settings_about">Giới thiệu Multiwarden</string>

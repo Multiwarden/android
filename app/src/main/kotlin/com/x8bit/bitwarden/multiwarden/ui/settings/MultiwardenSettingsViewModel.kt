@@ -27,6 +27,7 @@ class MultiwardenSettingsViewModel @Inject constructor(
 ) : BaseViewModel<MultiwardenSettingsState, MultiwardenSettingsEvent, MultiwardenSettingsAction>(
     initialState = MultiwardenSettingsState(
         isRememberSaveAccountEnabled = multiwardenSettings.rememberSaveAccountFlow.value,
+        areFolderShortcutsEnabled = multiwardenSettings.listOptionsFlow.value.areShortcutsShown,
         isHidePremiumNoticesEnabled = multiwardenSettings.hidePremiumNoticesFlow.value,
         version = BuildConfig.VERSION_NAME,
         bitwardenVersion = BuildConfig.MULTIWARDEN_BITWARDEN_VERSION,
@@ -44,6 +45,15 @@ class MultiwardenSettingsViewModel @Inject constructor(
             .map { MultiwardenSettingsAction.Internal.RememberSaveAccountReceive(isEnabled = it) }
             .onEach(::sendAction)
             .launchIn(viewModelScope)
+        multiwardenSettings
+            .listOptionsFlow
+            .map {
+                MultiwardenSettingsAction.Internal.FolderShortcutsReceive(
+                    isEnabled = it.areShortcutsShown,
+                )
+            }
+            .onEach(::sendAction)
+            .launchIn(viewModelScope)
     }
 
     override fun handleAction(action: MultiwardenSettingsAction) {
@@ -58,6 +68,15 @@ class MultiwardenSettingsViewModel @Inject constructor(
 
             is MultiwardenSettingsAction.RememberSaveAccountToggle -> {
                 multiwardenSettings.setRememberSaveAccount(isRemembered = action.isEnabled)
+            }
+
+            is MultiwardenSettingsAction.FolderShortcutsToggle -> {
+                multiwardenSettings.setListOptions(
+                    listOptions = multiwardenSettings
+                        .listOptionsFlow
+                        .value
+                        .copy(areShortcutsShown = action.isEnabled),
+                )
             }
 
             MultiwardenSettingsAction.SourceClick -> {
@@ -83,6 +102,10 @@ class MultiwardenSettingsViewModel @Inject constructor(
             is MultiwardenSettingsAction.Internal.RememberSaveAccountReceive -> {
                 mutableStateFlow.update { it.copy(isRememberSaveAccountEnabled = action.isEnabled) }
             }
+
+            is MultiwardenSettingsAction.Internal.FolderShortcutsReceive -> {
+                mutableStateFlow.update { it.copy(areFolderShortcutsEnabled = action.isEnabled) }
+            }
         }
     }
 
@@ -95,6 +118,7 @@ class MultiwardenSettingsViewModel @Inject constructor(
  * Multiwarden: state of Settings → Multiwarden.
  *
  * @property isRememberSaveAccountEnabled Whether "Remember which account to save to" is on.
+ * @property areFolderShortcutsEnabled Whether folder shortcuts and sorting are shown.
  * @property isHidePremiumNoticesEnabled Whether "Hide Premium notices" is on.
  * @property version The Multiwarden version, such as 2026.11.1.3.
  * @property bitwardenVersion The Bitwarden version it is based on, such as 2026.11.1.
@@ -103,6 +127,7 @@ class MultiwardenSettingsViewModel @Inject constructor(
 @Parcelize
 data class MultiwardenSettingsState(
     val isRememberSaveAccountEnabled: Boolean,
+    val areFolderShortcutsEnabled: Boolean,
     val isHidePremiumNoticesEnabled: Boolean,
     val version: String,
     val bitwardenVersion: String,
@@ -149,6 +174,11 @@ sealed class MultiwardenSettingsAction {
     data class RememberSaveAccountToggle(val isEnabled: Boolean) : MultiwardenSettingsAction()
 
     /**
+     * "Show folder shortcuts and sorting above the list" was switched on or off.
+     */
+    data class FolderShortcutsToggle(val isEnabled: Boolean) : MultiwardenSettingsAction()
+
+    /**
      * "View on GitHub" was clicked.
      */
     data object SourceClick : MultiwardenSettingsAction()
@@ -181,5 +211,10 @@ sealed class MultiwardenSettingsAction {
          * The "Remember which account to save to" setting changed.
          */
         data class RememberSaveAccountReceive(val isEnabled: Boolean) : Internal()
+
+        /**
+         * The "Show folder shortcuts and sorting above the list" setting changed.
+         */
+        data class FolderShortcutsReceive(val isEnabled: Boolean) : Internal()
     }
 }

@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Запоминать, в какой аккаунт сохранять</string>
     <string name="multiwarden_remember_save_account_hint">При сохранении нового входа Multiwarden выбирает аккаунт, который вы использовали на этом сайте в прошлый раз. Вы всегда можете выбрать другой.</string>
     <string name="multiwarden_settings_interface">Внешний вид</string>
+    <string name="multiwarden_folder_shortcuts">Показывать ярлыки папок и сортировку над списком</string>
+    <string name="multiwarden_folder_shortcuts_hint">Ваши папки в виде кнопок в один клик и кнопка для сортировки раздела «Все элементы» по имени или дате.</string>
+    <string name="multiwarden_sort_items">Сортировка элементов</string>
+    <string name="multiwarden_sort_name">Название</string>
+    <string name="multiwarden_sort_modified">Недавно изменённые</string>
+    <string name="multiwarden_sort_created">Недавно добавленные</string>
+    <string name="multiwarden_sort_last_used">Недавно использованные</string>
     <string name="multiwarden_hide_premium_notices">Скрывать уведомления о Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Скрывает баннеры, подсказки и значки о переходе на Premium.</string>
     <string name="multiwarden_settings_about">О Multiwarden</string>

@@ -62,6 +62,8 @@ import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
+import com.x8bit.bitwarden.multiwarden.MultiwardenListOptions
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.vault.components.model.CreateVaultItemType
 import com.x8bit.bitwarden.ui.vault.components.util.toVaultItemCipherTypeOrNull
@@ -234,6 +236,13 @@ class VaultViewModel @Inject constructor(
             .onEach(::sendAction)
             .launchIn(viewModelScope)
 
+        // Multiwarden: the order of the items and whether its shortcuts are shown.
+        multiwardenCombinedVault
+            .listOptionsFlow
+            .map { VaultAction.Internal.MultiwardenListOptionsReceive(listOptions = it) }
+            .onEach(::sendAction)
+            .launchIn(viewModelScope)
+
         multiwardenCombinedVault
             .vaultDataStateFlow
             .map {
@@ -387,6 +396,11 @@ class VaultViewModel @Inject constructor(
             // Multiwarden: "Combined" in the account switcher.
             is VaultAction.MultiwardenCombinedClick -> {
                 multiwardenCombinedVault.setCombinedModeOn(isOn = true)
+            }
+
+            // Multiwarden: the order of the items.
+            is VaultAction.MultiwardenItemSortSelect -> {
+                multiwardenCombinedVault.setItemSort(itemSort = action.itemSort)
             }
 
             is VaultAction.SyncClick -> handleSyncClick()
@@ -1198,6 +1212,11 @@ class VaultViewModel @Inject constructor(
                 action,
             )
 
+            // Multiwarden: the order of the items and whether its shortcuts are shown.
+            is VaultAction.Internal.MultiwardenListOptionsReceive -> {
+                mutableStateFlow.update { it.copy(multiwardenListOptions = action.listOptions) }
+            }
+
             // Multiwarden: the combined vault's setting and availability.
             is VaultAction.Internal.MultiwardenCombinedModeReceive -> mutableStateFlow.update {
                 it.copy(
@@ -1995,6 +2014,7 @@ data class VaultState(
     // Multiwarden: the combined vault is on / can be offered (more than one account unlocked).
     val isMultiwardenCombinedOn: Boolean = false,
     val isMultiwardenCombinedAvailable: Boolean = false,
+    val multiwardenListOptions: MultiwardenListOptions = MultiwardenListOptions(),
 ) : Parcelable {
 
     /**
@@ -2735,6 +2755,13 @@ sealed class VaultAction {
     data object MultiwardenCombinedClick : VaultAction()
 
     /**
+     * Multiwarden: the user chose the order of the items.
+     */
+    data class MultiwardenItemSortSelect(
+        val itemSort: MultiwardenItemSort,
+    ) : VaultAction()
+
+    /**
      * User clicked the Sync option in the overflow menu.
      */
     data object SyncClick : VaultAction()
@@ -2944,6 +2971,13 @@ sealed class VaultAction {
          */
         data class IconLoadingSettingReceive(
             val isIconLoadingDisabled: Boolean,
+        ) : Internal()
+
+        /**
+         * Multiwarden: the order of the items or the shortcuts' setting changed.
+         */
+        data class MultiwardenListOptionsReceive(
+            val listOptions: MultiwardenListOptions,
         ) : Internal()
 
         /**

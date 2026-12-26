@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Hansı hesaba saxladığını yadda saxla</string>
     <string name="multiwarden_remember_save_account_hint">Yeni giriş məlumatını saxlayanda Multiwarden həmin saytda sonuncu dəfə istifadə etdiyiniz hesabı seçir. Həmişə başqa hesab seçə bilərsiniz.</string>
     <string name="multiwarden_settings_interface">Görünüş</string>
+    <string name="multiwarden_folder_shortcuts">Qovluq qısayollarını və sıralamanı siyahının üstündə göstər</string>
+    <string name="multiwarden_folder_shortcuts_hint">Qovluqlarınız bir kliklik düymələr kimi və Bütün elementləri ada və ya tarixə görə sıralamaq üçün bir düymə.</string>
+    <string name="multiwarden_sort_items">Elementləri sırala</string>
+    <string name="multiwarden_sort_name">Ad</string>
+    <string name="multiwarden_sort_modified">Son dəyişdirilənlər</string>
+    <string name="multiwarden_sort_created">Son əlavə edilənlər</string>
+    <string name="multiwarden_sort_last_used">Son istifadə edilənlər</string>
     <string name="multiwarden_hide_premium_notices">Premium bildirişlərini gizlət</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium-a yüksəltmə bannerlərini, ipuclarını və nişanlarını gizlədir.</string>
     <string name="multiwarden_settings_about">Multiwarden haqqında</string>

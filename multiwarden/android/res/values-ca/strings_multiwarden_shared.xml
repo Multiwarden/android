@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Recorda a quin compte deses</string>
     <string name="multiwarden_remember_save_account_hint">Quan deseu un inici de sessió nou, Multiwarden tria el compte que vau fer servir l\'última vegada en aquest lloc. Sempre en podeu triar un altre.</string>
     <string name="multiwarden_settings_interface">Aparença</string>
+    <string name="multiwarden_folder_shortcuts">Mostra les dreceres de carpetes i l\'ordenació a sobre de la llista</string>
+    <string name="multiwarden_folder_shortcuts_hint">Les teves carpetes com a xips d\'un clic i un botó per ordenar Tots els elements per nom o per data.</string>
+    <string name="multiwarden_sort_items">Ordena els elements</string>
+    <string name="multiwarden_sort_name">Nom</string>
+    <string name="multiwarden_sort_modified">Modificats recentment</string>
+    <string name="multiwarden_sort_created">Afegits recentment</string>
+    <string name="multiwarden_sort_last_used">Utilitzats recentment</string>
     <string name="multiwarden_hide_premium_notices">Amaga els avisos Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Amaga els bàners, consells i insígnies per passar a Premium.</string>
     <string name="multiwarden_settings_about">Quant a Multiwarden</string>

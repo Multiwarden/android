@@ -37,6 +37,7 @@ import com.x8bit.bitwarden.data.platform.manager.event.OrganizationEventManager
 import com.x8bit.bitwarden.data.platform.repository.SettingsRepository
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenLastUsed
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -93,6 +94,7 @@ object AutofillModule {
         totpManager: AutofillTotpManager,
         // Multiwarden: the completion manager needs the other unlocked accounts.
         multiAccountVault: MultiAccountVault,
+        multiwardenLastUsed: MultiwardenLastUsed,
     ): AutofillCompletionManager =
         AutofillCompletionManagerImpl(
             autofillParser = autofillParser,
@@ -100,6 +102,7 @@ object AutofillModule {
             organizationEventManager = organizationEventManager,
             totpManager = totpManager,
             multiAccountVault = multiAccountVault,
+            multiwardenLastUsed = multiwardenLastUsed,
         )
 
     @Singleton

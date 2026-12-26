@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">تذكّر الحساب الذي تحفظ فيه</string>
     <string name="multiwarden_remember_save_account_hint">عند حفظ تسجيل دخول جديد، يختار Multiwarden الحساب الذي استخدمته في المرة السابقة على هذا الموقع. يمكنك دائمًا اختيار حساب آخر.</string>
     <string name="multiwarden_settings_interface">المظهر</string>
+    <string name="multiwarden_folder_shortcuts">إظهار اختصارات المجلدات والفرز فوق القائمة</string>
+    <string name="multiwarden_folder_shortcuts_hint">مجلداتك كشرائح بنقرة واحدة، وزر لفرز كل العناصر حسب الاسم أو التاريخ.</string>
+    <string name="multiwarden_sort_items">فرز العناصر</string>
+    <string name="multiwarden_sort_name">الاسم</string>
+    <string name="multiwarden_sort_modified">المعدّلة مؤخرًا</string>
+    <string name="multiwarden_sort_created">المضافة مؤخرًا</string>
+    <string name="multiwarden_sort_last_used">المستخدمة مؤخرًا</string>
     <string name="multiwarden_hide_premium_notices">إخفاء إشعارات Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">يخفي لافتات وتلميحات وشارات الترقية إلى Premium.</string>
     <string name="multiwarden_settings_about">حول Multiwarden</string>

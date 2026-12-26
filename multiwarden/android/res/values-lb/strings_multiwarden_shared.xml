@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Erënneren, a wéi engem Kont gespäichert gëtt</string>
     <string name="multiwarden_remember_save_account_hint">Wann s de en neie Login späichers, wielt Multiwarden de Kont, deen s de déi leschte Kéier op där Websäit benotzt hues. Du kanns ëmmer en anere wielen.</string>
     <string name="multiwarden_settings_interface">Ausgesinn</string>
+    <string name="multiwarden_folder_shortcuts">Dossier-Ofkierzungen a Sortéierung iwwer der Lëscht weisen</string>
+    <string name="multiwarden_folder_shortcuts_hint">Deng Dossiere als Chips mat engem Klick, an e Knäppchen, fir All Elementer no Numm oder Datum ze sortéieren.</string>
+    <string name="multiwarden_sort_items">Elementer sortéieren</string>
+    <string name="multiwarden_sort_name">Numm</string>
+    <string name="multiwarden_sort_modified">Rezent geännert</string>
+    <string name="multiwarden_sort_created">Rezent derbäigesat</string>
+    <string name="multiwarden_sort_last_used">Rezent benotzt</string>
     <string name="multiwarden_hide_premium_notices">Premium-Hiwäiser verstoppen</string>
     <string name="multiwarden_hide_premium_notices_hint">Verstoppt Premium-Upgrade-Banneren, -Tipps an -Badges.</string>
     <string name="multiwarden_settings_about">Iwwer Multiwarden</string>

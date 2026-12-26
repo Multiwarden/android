@@ -61,6 +61,7 @@ import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenPlurals
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.util.asText
+import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
 import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAllAccountsItem
 import com.x8bit.bitwarden.multiwarden.ui.MultiwardenCombinedActionItem
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenMasterPasswordDialog
@@ -201,6 +202,9 @@ fun VaultScreen(
         onMultiwardenAllAccountsClick = {
             viewModel.trySendAction(VaultAction.MultiwardenCombinedClick)
         },
+        onMultiwardenItemSortSelect = {
+            viewModel.trySendAction(VaultAction.MultiwardenItemSortSelect(itemSort = it))
+        },
     )
 }
 
@@ -217,6 +221,7 @@ private fun VaultScreenScaffold(
     onDimBottomNavBarRequest: (shouldDim: Boolean) -> Unit,
     snackbarHostState: BitwardenSnackbarHostState,
     onMultiwardenAllAccountsClick: () -> Unit = {},
+    onMultiwardenItemSortSelect: (MultiwardenItemSort) -> Unit = {},
 ) {
     var accountMenuVisible by rememberSaveable {
         mutableStateOf(false)
@@ -373,6 +378,9 @@ private fun VaultScreenScaffold(
                     collapsedSections = state.collapsedSections,
                     vaultHandlers = vaultHandlers,
                     modifier = Modifier.fillMaxSize(),
+                    // Multiwarden: one-tap folders and the order of the items.
+                    multiwardenListOptions = state.multiwardenListOptions,
+                    onMultiwardenItemSortSelect = onMultiwardenItemSortSelect,
                 )
 
                 is VaultState.ViewState.Loading -> BitwardenLoadingContent(

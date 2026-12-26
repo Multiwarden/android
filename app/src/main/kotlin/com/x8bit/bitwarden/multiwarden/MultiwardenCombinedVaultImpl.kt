@@ -69,6 +69,8 @@ class MultiwardenCombinedVaultImpl(
     private val sharedPreferences: SharedPreferences,
     dispatcherManager: DispatcherManager,
     private val session: MultiwardenAccountSession,
+    private val settings: MultiwardenSettings,
+    lastUsed: MultiwardenLastUsed,
 ) : MultiwardenCombinedVault {
     private val scope = CoroutineScope(dispatcherManager.unconfined)
 
@@ -121,6 +123,20 @@ class MultiwardenCombinedVaultImpl(
                 }
             }
 
+    override val listOptionsFlow: StateFlow<MultiwardenListOptions> = settings.listOptionsFlow
+
+    private val itemSorterFlow: Flow<ItemSorter> =
+        combine(settings.listOptionsFlow, lastUsed.usedAtFlow) { listOptions, usedAt ->
+            ItemSorter(
+                itemSort = listOptions.itemSort,
+                // Using an item only changes the list in this order.
+                usedAt = usedAt
+                    .takeIf { listOptions.itemSort == MultiwardenItemSort.LAST_USED }
+                    .orEmpty(),
+            )
+        }
+            .distinctUntilChanged()
+
     override val vaultDataStateFlow: StateFlow<DataState<VaultData>> =
         combine(
             vaultRepository.vaultDataStateFlow,
@@ -129,6 +145,9 @@ class MultiwardenCombinedVaultImpl(
         ) { dataState, otherVaults, accounts ->
             combineVaults(dataState = dataState, otherVaults = otherVaults, accounts = accounts)
         }
+            .combine(itemSorterFlow) { dataState, itemSorter ->
+                dataState.map { it.withSortedItems(itemSorter = itemSorter) }
+            }
             .stateIn(
                 scope = scope,
                 started = SharingStarted.WhileSubscribed(stopTimeoutMillis = STOP_TIMEOUT_MS),
@@ -150,6 +169,12 @@ class MultiwardenCombinedVaultImpl(
     override fun setCombinedModeOn(isOn: Boolean) {
         sharedPreferences.edit { putBoolean(COMBINED_MODE_KEY, isOn) }
         mutableCombinedModeOnFlow.value = isOn
+    }
+
+    override fun setItemSort(itemSort: MultiwardenItemSort) {
+        settings.setListOptions(
+            listOptions = settings.listOptionsFlow.value.copy(itemSort = itemSort),
+        )
     }
 
     override fun otherOwnerOf(itemId: String): MultiwardenAccount? {
@@ -272,6 +297,19 @@ class MultiwardenCombinedVaultImpl(
                 )
             }
 }
+
+private data class ItemSorter(
+    val itemSort: MultiwardenItemSort,
+    val usedAt: Map<String, Long>,
+)
+
+private fun VaultData.withSortedItems(itemSorter: ItemSorter): VaultData = copy(
+    decryptCipherListResult = decryptCipherListResult.copy(
+        successes = decryptCipherListResult
+            .successes
+            .sortedInOrder(itemSort = itemSorter.itemSort, usedAt = itemSorter.usedAt),
+    ),
+)
 
 /**
  * Adds the [others]' items, folders, collections and Sends to this vault data, labelling

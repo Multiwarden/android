@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Merken, in welchem Konto gespeichert wird</string>
     <string name="multiwarden_remember_save_account_hint">Wenn du ein neues Login speicherst, wählt Multiwarden das Konto, das du zuletzt auf dieser Website verwendet hast. Du kannst jederzeit ein anderes wählen.</string>
     <string name="multiwarden_settings_interface">Darstellung</string>
+    <string name="multiwarden_folder_shortcuts">Ordnerkürzel und Sortierung über der Liste anzeigen</string>
+    <string name="multiwarden_folder_shortcuts_hint">Deine Ordner als Chips mit einem Klick und eine Schaltfläche, um Alle Einträge nach Name oder Datum zu sortieren.</string>
+    <string name="multiwarden_sort_items">Einträge sortieren</string>
+    <string name="multiwarden_sort_name">Name</string>
+    <string name="multiwarden_sort_modified">Zuletzt geändert</string>
+    <string name="multiwarden_sort_created">Zuletzt hinzugefügt</string>
+    <string name="multiwarden_sort_last_used">Zuletzt verwendet</string>
     <string name="multiwarden_hide_premium_notices">Premium-Hinweise ausblenden</string>
     <string name="multiwarden_hide_premium_notices_hint">Blendet Premium-Upgrade-Banner, -Hinweise und -Abzeichen aus.</string>
     <string name="multiwarden_settings_about">Über Multiwarden</string>

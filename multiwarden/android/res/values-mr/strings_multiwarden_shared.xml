@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">कोणत्या खात्यात जतन करायचे ते लक्षात ठेवा</string>
     <string name="multiwarden_remember_save_account_hint">नवीन लॉगिन जतन करताना, Multiwarden त्या साइटवर तुम्ही मागच्या वेळी वापरलेले खाते निवडते. तुम्ही नेहमी दुसरे खाते निवडू शकता.</string>
     <string name="multiwarden_settings_interface">स्वरूप</string>
+    <string name="multiwarden_folder_shortcuts">सूचीच्या वर फोल्डर शॉर्टकट आणि क्रमवारी दाखवा</string>
+    <string name="multiwarden_folder_shortcuts_hint">तुमचे फोल्डर एका क्लिकच्या चिप म्हणून, आणि सर्व आयटम नाव किंवा तारखेनुसार क्रमवारी लावण्यासाठी एक बटण.</string>
+    <string name="multiwarden_sort_items">आयटमची क्रमवारी लावा</string>
+    <string name="multiwarden_sort_name">नाव</string>
+    <string name="multiwarden_sort_modified">अलीकडे बदललेले</string>
+    <string name="multiwarden_sort_created">अलीकडे जोडलेले</string>
+    <string name="multiwarden_sort_last_used">अलीकडे वापरलेले</string>
     <string name="multiwarden_hide_premium_notices">Premium सूचना लपवा</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium मध्ये अपग्रेड करण्याचे बॅनर, टिपा आणि बॅज लपवते.</string>
     <string name="multiwarden_settings_about">Multiwarden बद्दल</string>

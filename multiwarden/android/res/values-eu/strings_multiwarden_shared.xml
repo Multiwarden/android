@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Gogoratu zein kontutan gorde</string>
     <string name="multiwarden_remember_save_account_hint">Saio-hasiera berri bat gordetzean, Multiwarden-ek gune horretan azken aldiz erabili zenuen kontua hautatzen du. Beti aukera dezakezu beste bat.</string>
     <string name="multiwarden_settings_interface">Itxura</string>
+    <string name="multiwarden_folder_shortcuts">Erakutsi karpeta-lasterbideak eta ordenatzea zerrendaren gainean</string>
+    <string name="multiwarden_folder_shortcuts_hint">Zure karpetak klik bakarreko txip gisa, eta botoi bat Elementu guztiak izenaren edo dataren arabera ordenatzeko.</string>
+    <string name="multiwarden_sort_items">Ordenatu elementuak</string>
+    <string name="multiwarden_sort_name">Izena</string>
+    <string name="multiwarden_sort_modified">Azkenaldian aldatuak</string>
+    <string name="multiwarden_sort_created">Azkenaldian gehituak</string>
+    <string name="multiwarden_sort_last_used">Azkenaldian erabiliak</string>
     <string name="multiwarden_hide_premium_notices">Ezkutatu Premium jakinarazpenak</string>
     <string name="multiwarden_hide_premium_notices_hint">Premiumera eguneratzeko bannerrak, aholkuak eta txapak ezkutatzen ditu.</string>
     <string name="multiwarden_settings_about">Multiwarden-i buruz</string>

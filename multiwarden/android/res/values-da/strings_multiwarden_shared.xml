@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Husk hvilken konto der gemmes i</string>
     <string name="multiwarden_remember_save_account_hint">Når du gemmer et nyt login, vælger Multiwarden den konto, du brugte sidst på det websted. Du kan altid vælge en anden.</string>
     <string name="multiwarden_settings_interface">Udseende</string>
+    <string name="multiwarden_folder_shortcuts">Vis mappegenveje og sortering over listen</string>
+    <string name="multiwarden_folder_shortcuts_hint">Dine mapper som chips med ét klik og en knap til at sortere Alle elementer efter navn eller dato.</string>
+    <string name="multiwarden_sort_items">Sortér elementer</string>
+    <string name="multiwarden_sort_name">Navn</string>
+    <string name="multiwarden_sort_modified">Senest ændret</string>
+    <string name="multiwarden_sort_created">Senest tilføjet</string>
+    <string name="multiwarden_sort_last_used">Senest brugt</string>
     <string name="multiwarden_hide_premium_notices">Skjul Premium-meddelelser</string>
     <string name="multiwarden_hide_premium_notices_hint">Skjuler bannere, tips og mærker om opgradering til Premium.</string>
     <string name="multiwarden_settings_about">Om Multiwarden</string>

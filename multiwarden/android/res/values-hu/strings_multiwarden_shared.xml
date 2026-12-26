@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Mentési fiók megjegyzése</string>
     <string name="multiwarden_remember_save_account_hint">Új bejelentkezés mentésekor a Multiwarden azt a fiókot választja, amelyet legutóbb ezen a webhelyen használtál. Bármikor választhatsz másikat.</string>
     <string name="multiwarden_settings_interface">Megjelenés</string>
+    <string name="multiwarden_folder_shortcuts">Mappa-parancsikonok és rendezés megjelenítése a lista felett</string>
+    <string name="multiwarden_folder_shortcuts_hint">A mappáid egy kattintással elérhető gombokként, és egy gomb az Összes elem név vagy dátum szerinti rendezéséhez.</string>
+    <string name="multiwarden_sort_items">Elemek rendezése</string>
+    <string name="multiwarden_sort_name">Név</string>
+    <string name="multiwarden_sort_modified">Nemrég módosított</string>
+    <string name="multiwarden_sort_created">Nemrég hozzáadott</string>
+    <string name="multiwarden_sort_last_used">Nemrég használt</string>
     <string name="multiwarden_hide_premium_notices">Premium értesítések elrejtése</string>
     <string name="multiwarden_hide_premium_notices_hint">Elrejti a Premium frissítési szalagcímeket, tippeket és jelvényeket.</string>
     <string name="multiwarden_settings_about">A Multiwardenről</string>

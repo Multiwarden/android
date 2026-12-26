@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Tandaan kung saang account magse-save</string>
     <string name="multiwarden_remember_save_account_hint">Kapag nag-save ka ng bagong login, pinipili ng Multiwarden ang account na ginamit mo noong huli sa site na iyon. Puwede kang pumili ng ibang account anumang oras.</string>
     <string name="multiwarden_settings_interface">Itsura</string>
+    <string name="multiwarden_folder_shortcuts">Ipakita ang mga shortcut ng folder at pag-uuri sa itaas ng listahan</string>
+    <string name="multiwarden_folder_shortcuts_hint">Ang iyong mga folder bilang mga chip na isang click lang, at isang button para ayusin ang Lahat ng item ayon sa pangalan o petsa.</string>
+    <string name="multiwarden_sort_items">Ayusin ang mga item</string>
+    <string name="multiwarden_sort_name">Pangalan</string>
+    <string name="multiwarden_sort_modified">Kamakailang binago</string>
+    <string name="multiwarden_sort_created">Kamakailang idinagdag</string>
+    <string name="multiwarden_sort_last_used">Kamakailang ginamit</string>
     <string name="multiwarden_hide_premium_notices">Itago ang mga paalala ng Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Itinatago ang mga banner, tip at badge para mag-upgrade sa Premium.</string>
     <string name="multiwarden_settings_about">Tungkol sa Multiwarden</string>

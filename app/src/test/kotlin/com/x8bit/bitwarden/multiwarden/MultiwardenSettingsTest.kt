@@ -1,6 +1,7 @@
 package com.x8bit.bitwarden.multiwarden
 
 import com.bitwarden.data.datasource.disk.base.FakeSharedPreferences
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -25,6 +26,29 @@ class MultiwardenSettingsTest {
             MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
                 .rememberSaveAccountFlow
                 .value,
+        )
+    }
+
+    @Test
+    fun `the list options should be remembered`() {
+        val settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
+        assertEquals(
+            MultiwardenListOptions(
+                itemSort = MultiwardenItemSort.NAME,
+                areShortcutsShown = true,
+            ),
+            settings.listOptionsFlow.value,
+        )
+        val listOptions = MultiwardenListOptions(
+            itemSort = MultiwardenItemSort.CREATED,
+            areShortcutsShown = false,
+        )
+
+        settings.setListOptions(listOptions = listOptions)
+
+        assertEquals(
+            listOptions,
+            MultiwardenSettingsImpl(sharedPreferences = sharedPreferences).listOptionsFlow.value,
         )
     }
 

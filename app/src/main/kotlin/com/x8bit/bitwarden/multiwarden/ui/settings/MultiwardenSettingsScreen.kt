@@ -111,13 +111,26 @@ private fun MultiwardenSettingsContent(
         Spacer(modifier = Modifier.height(height = 16.dp))
         SectionHeader(label = stringResource(id = R.string.multiwarden_settings_interface))
         BitwardenSwitch(
+            label = stringResource(id = R.string.multiwarden_folder_shortcuts),
+            supportingText = stringResource(id = R.string.multiwarden_folder_shortcuts_hint),
+            isChecked = state.areFolderShortcutsEnabled,
+            onCheckedChange = {
+                onAction(MultiwardenSettingsAction.FolderShortcutsToggle(isEnabled = it))
+            },
+            cardStyle = CardStyle.Top(),
+            modifier = Modifier
+                .testTag(tag = "MultiwardenFolderShortcutsSwitch")
+                .fillMaxWidth()
+                .standardHorizontalMargin(),
+        )
+        BitwardenSwitch(
             label = stringResource(id = R.string.multiwarden_hide_premium_notices),
             supportingText = stringResource(id = R.string.multiwarden_hide_premium_notices_hint),
             isChecked = state.isHidePremiumNoticesEnabled,
             onCheckedChange = {
                 onAction(MultiwardenSettingsAction.HidePremiumNoticesToggle(isEnabled = it))
             },
-            cardStyle = CardStyle.Full,
+            cardStyle = CardStyle.Bottom,
             modifier = Modifier
                 .testTag(tag = "MultiwardenHidePremiumNoticesSwitch")
                 .fillMaxWidth()
@@ -236,6 +249,7 @@ private fun MultiwardenSettingsContent_preview() {
         MultiwardenSettingsContent(
             state = MultiwardenSettingsState(
                 isRememberSaveAccountEnabled = true,
+                areFolderShortcutsEnabled = true,
                 isHidePremiumNoticesEnabled = true,
                 version = "2026.11.1.3",
                 bitwardenVersion = "2026.11.1",

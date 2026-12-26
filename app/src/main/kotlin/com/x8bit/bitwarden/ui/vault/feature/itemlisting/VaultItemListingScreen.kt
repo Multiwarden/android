@@ -50,8 +50,10 @@ import com.bitwarden.ui.platform.manager.exit.ExitManager
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.util.asText
+import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
 import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAllAccountsItem
 import com.x8bit.bitwarden.multiwarden.ui.MultiwardenCombinedActionItem
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenSortActionItem
 import com.x8bit.bitwarden.ui.credentials.manager.CredentialProviderCompletionManager
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenMasterPasswordDialog
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenOverwriteCredentialConfirmationDialog
@@ -238,6 +240,11 @@ fun VaultItemListingScreen(
         // Multiwarden: "Combined" in the account switcher.
         onMultiwardenCombinedClick = {
             viewModel.trySendAction(VaultItemListingsAction.MultiwardenCombinedClick)
+        },
+        onMultiwardenItemSortSelect = {
+            viewModel.trySendAction(
+                VaultItemListingsAction.MultiwardenItemSortSelect(itemSort = it),
+            )
         },
     )
 }
@@ -439,6 +446,7 @@ private fun VaultItemListingScaffold(
     snackbarHostState: BitwardenSnackbarHostState,
     vaultItemListingHandlers: VaultItemListingHandlers,
     onMultiwardenCombinedClick: () -> Unit = {},
+    onMultiwardenItemSortSelect: (MultiwardenItemSort) -> Unit = {},
 ) {
     var isAccountMenuVisible by rememberSaveable { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
@@ -468,6 +476,13 @@ private fun VaultItemListingScaffold(
                             initials = state.activeAccountSummary.initials,
                             color = state.activeAccountSummary.avatarColor,
                             onClick = { isAccountMenuVisible = !isAccountMenuVisible },
+                        )
+                    }
+                    // Multiwarden: the order of the items.
+                    if (state.shouldShowMultiwardenSort) {
+                        MultiwardenSortActionItem(
+                            itemSort = state.multiwardenListOptions.itemSort,
+                            onItemSortSelect = onMultiwardenItemSortSelect,
                         )
                     }
                     BitwardenSearchActionItem(

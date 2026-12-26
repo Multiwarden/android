@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Įsiminti, į kurią paskyrą išsaugoti</string>
     <string name="multiwarden_remember_save_account_hint">Kai išsaugote naują prisijungimą, Multiwarden parenka paskyrą, kurią šioje svetainėje naudojote paskutinį kartą. Visada galite pasirinkti kitą.</string>
     <string name="multiwarden_settings_interface">Išvaizda</string>
+    <string name="multiwarden_folder_shortcuts">Rodyti aplankų nuorodas ir rikiavimą virš sąrašo</string>
+    <string name="multiwarden_folder_shortcuts_hint">Jūsų aplankai kaip vieno spustelėjimo mygtukai ir mygtukas Visiems elementams rikiuoti pagal pavadinimą arba datą.</string>
+    <string name="multiwarden_sort_items">Rikiuoti elementus</string>
+    <string name="multiwarden_sort_name">Pavadinimas</string>
+    <string name="multiwarden_sort_modified">Neseniai pakeisti</string>
+    <string name="multiwarden_sort_created">Neseniai pridėti</string>
+    <string name="multiwarden_sort_last_used">Neseniai naudoti</string>
     <string name="multiwarden_hide_premium_notices">Slėpti Premium pranešimus</string>
     <string name="multiwarden_hide_premium_notices_hint">Slepia Premium naujinimo reklamjuostes, patarimus ir ženklelius.</string>
     <string name="multiwarden_settings_about">Apie Multiwarden</string>

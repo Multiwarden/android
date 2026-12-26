@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Mémoriser le compte d\'enregistrement</string>
     <string name="multiwarden_remember_save_account_hint">Lorsque vous enregistrez un nouvel identifiant, Multiwarden choisit le compte utilisé la dernière fois sur ce site. Vous pouvez toujours en choisir un autre.</string>
     <string name="multiwarden_settings_interface">Affichage</string>
+    <string name="multiwarden_folder_shortcuts">Afficher les raccourcis de dossiers et le tri au-dessus de la liste</string>
+    <string name="multiwarden_folder_shortcuts_hint">Vos dossiers sous forme de puces en un clic, et un bouton pour trier Tous les éléments par nom ou par date.</string>
+    <string name="multiwarden_sort_items">Trier les éléments</string>
+    <string name="multiwarden_sort_name">Nom</string>
+    <string name="multiwarden_sort_modified">Modifiés récemment</string>
+    <string name="multiwarden_sort_created">Ajoutés récemment</string>
+    <string name="multiwarden_sort_last_used">Utilisés récemment</string>
     <string name="multiwarden_hide_premium_notices">Masquer les annonces Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Masque les bannières, suggestions et badges de mise à niveau Premium.</string>
     <string name="multiwarden_settings_about">À propos de Multiwarden</string>

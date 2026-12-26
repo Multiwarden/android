@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">Zapomni si, v kateri račun shranjevati</string>
     <string name="multiwarden_remember_save_account_hint">Ko shranite novo prijavo, Multiwarden izbere račun, ki ste ga na tem mestu uporabili zadnjič. Vedno lahko izberete drugega.</string>
     <string name="multiwarden_settings_interface">Videz</string>
+    <string name="multiwarden_folder_shortcuts">Prikaži bližnjice map in razvrščanje nad seznamom</string>
+    <string name="multiwarden_folder_shortcuts_hint">Vaše mape kot čipi z enim klikom in gumb za razvrščanje Vseh elementov po imenu ali datumu.</string>
+    <string name="multiwarden_sort_items">Razvrsti elemente</string>
+    <string name="multiwarden_sort_name">Ime</string>
+    <string name="multiwarden_sort_modified">Nedavno spremenjeni</string>
+    <string name="multiwarden_sort_created">Nedavno dodani</string>
+    <string name="multiwarden_sort_last_used">Nedavno uporabljeni</string>
     <string name="multiwarden_hide_premium_notices">Skrij obvestila Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Skrije pasice, namige in značke za nadgradnjo na Premium.</string>
     <string name="multiwarden_settings_about">O Multiwardnu</string>

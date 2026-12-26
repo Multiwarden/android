@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">කුමන ගිණුමට සුරකින්නේද යන්න මතක තබාගන්න</string>
     <string name="multiwarden_remember_save_account_hint">නව පිවිසුමක් සුරකින විට, Multiwarden එම අඩවියේ ඔබ පසුගිය වතාවේ භාවිත කළ ගිණුම තෝරයි. ඔබට ඕනෑම වේලාවක වෙනත් ගිණුමක් තෝරාගත හැක.</string>
     <string name="multiwarden_settings_interface">පෙනුම</string>
+    <string name="multiwarden_folder_shortcuts">ලැයිස්තුවට ඉහළින් ෆෝල්ඩර කෙටිමං සහ පිළිවෙළ පෙන්වන්න</string>
+    <string name="multiwarden_folder_shortcuts_hint">ඔබේ ෆෝල්ඩර එක ක්ලික් චිප ලෙස, සහ සියලු අයිතම නම හෝ දිනය අනුව පිළිවෙළට සැකසීමට බොත්තමක්.</string>
+    <string name="multiwarden_sort_items">අයිතම පිළිවෙළට සකසන්න</string>
+    <string name="multiwarden_sort_name">නම</string>
+    <string name="multiwarden_sort_modified">මෑතකදී වෙනස් කළ</string>
+    <string name="multiwarden_sort_created">මෑතකදී එක් කළ</string>
+    <string name="multiwarden_sort_last_used">මෑතකදී භාවිත කළ</string>
     <string name="multiwarden_hide_premium_notices">Premium දැනුම්දීම් සඟවන්න</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium උත්ශ්‍රේණි බැනර, ඉඟි සහ ලාංඡන සඟවයි.</string>
     <string name="multiwarden_settings_about">Multiwarden ගැන</string>

@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">မည်သည့်အကောင့်တွင် သိမ်းမည်ကို မှတ်ထားရန်</string>
     <string name="multiwarden_remember_save_account_hint">လော့ဂ်အင်အသစ်ကို သိမ်းသည့်အခါ Multiwarden သည် ထိုဆိုက်တွင် ယခင်က သုံးခဲ့သော အကောင့်ကို ရွေးပေးသည်။ အခြားအကောင့်ကို အချိန်မရွေး ရွေးနိုင်သည်။</string>
     <string name="multiwarden_settings_interface">အသွင်အပြင်</string>
+    <string name="multiwarden_folder_shortcuts">စာရင်းအပေါ်တွင် ဖိုင်တွဲ ဖြတ်လမ်းများနှင့် စီစဉ်မှုကို ပြရန်</string>
+    <string name="multiwarden_folder_shortcuts_hint">သင့်ဖိုင်တွဲများကို တစ်ချက်နှိပ် ချစ်ပ်များအဖြစ်၊ ပစ္စည်းအားလုံးကို အမည် သို့မဟုတ် ရက်စွဲဖြင့် စီရန် ခလုတ်တစ်ခု။</string>
+    <string name="multiwarden_sort_items">ပစ္စည်းများကို စီရန်</string>
+    <string name="multiwarden_sort_name">အမည်</string>
+    <string name="multiwarden_sort_modified">မကြာသေးမီက ပြင်ဆင်ထားသည်</string>
+    <string name="multiwarden_sort_created">မကြာသေးမီက ထည့်ထားသည်</string>
+    <string name="multiwarden_sort_last_used">မကြာသေးမီက သုံးထားသည်</string>
     <string name="multiwarden_hide_premium_notices">Premium အသိပေးချက်များကို ဝှက်ရန်</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium အဆင့်မြှင့်ရန် ဘန်နာ၊ အကြံပြုချက်နှင့် တံဆိပ်များကို ဝှက်သည်။</string>
     <string name="multiwarden_settings_about">Multiwarden အကြောင်း</string>

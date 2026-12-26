@@ -9,6 +9,13 @@
     <string name="multiwarden_remember_save_account">לזכור באיזה חשבון לשמור</string>
     <string name="multiwarden_remember_save_account_hint">כששומרים פרטי התחברות חדשים, Multiwarden בוחר את החשבון שבו השתמשת בפעם הקודמת באתר זה. תמיד אפשר לבחור חשבון אחר.</string>
     <string name="multiwarden_settings_interface">תצוגה</string>
+    <string name="multiwarden_folder_shortcuts">הצג קיצורי דרך לתיקיות ומיון מעל הרשימה</string>
+    <string name="multiwarden_folder_shortcuts_hint">התיקיות שלך כשבבים בלחיצה אחת, וכפתור למיון כל הפריטים לפי שם או לפי תאריך.</string>
+    <string name="multiwarden_sort_items">מיון פריטים</string>
+    <string name="multiwarden_sort_name">שם</string>
+    <string name="multiwarden_sort_modified">שונו לאחרונה</string>
+    <string name="multiwarden_sort_created">נוספו לאחרונה</string>
+    <string name="multiwarden_sort_last_used">שימשו לאחרונה</string>
     <string name="multiwarden_hide_premium_notices">הסתרת הודעות Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">מסתיר באנרים, טיפים ותגים של שדרוג ל-Premium.</string>
     <string name="multiwarden_settings_about">אודות Multiwarden</string>
