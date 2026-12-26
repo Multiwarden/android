@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">ಸಂಯೋಜಿತ</string>
     <string name="multiwarden_combined_description">ಅನ್‌ಲಾಕ್ ಆದ ಎಲ್ಲಾ ಖಾತೆಗಳು ಒಟ್ಟಿಗೆ</string>
+    <string name="multiwarden_save_to_account">ಖಾತೆಗೆ ಉಳಿಸಿ</string>
     <string name="multiwarden_settings_interface">ಗೋಚರತೆ</string>
     <string name="multiwarden_hide_premium_notices">Premium ಸೂಚನೆಗಳನ್ನು ಮರೆಮಾಡಿ</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium ಅಪ್‌ಗ್ರೇಡ್ ಬ್ಯಾನರ್‌ಗಳು, ಸಲಹೆಗಳು ಮತ್ತು ಬ್ಯಾಡ್ಜ್‌ಗಳನ್ನು ಮರೆಮಾಡುತ್ತದೆ.</string>

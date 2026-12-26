@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Cyfunol</string>
     <string name="multiwarden_combined_description">Pob cyfrif wedi\'i ddatgloi gyda\'i gilydd</string>
+    <string name="multiwarden_save_to_account">Cadw i gyfrif</string>
     <string name="multiwarden_settings_interface">Golwg</string>
     <string name="multiwarden_hide_premium_notices">Cuddio hysbysiadau Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Yn cuddio baneri, awgrymiadau a bathodynnau uwchraddio i Premium.</string>

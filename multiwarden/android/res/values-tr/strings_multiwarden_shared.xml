@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Birleşik</string>
     <string name="multiwarden_combined_description">Kilidi açık tüm hesaplar birlikte</string>
+    <string name="multiwarden_save_to_account">Hesaba kaydet</string>
     <string name="multiwarden_settings_interface">Görünüm</string>
     <string name="multiwarden_hide_premium_notices">Premium bildirimlerini gizle</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium yükseltme afişlerini, ipuçlarını ve rozetlerini gizler.</string>

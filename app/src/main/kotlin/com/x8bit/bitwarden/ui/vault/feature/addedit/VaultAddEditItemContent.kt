@@ -33,6 +33,8 @@ import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.util.asText
 import com.x8bit.bitwarden.data.platform.repository.model.UriMatchType
+import com.x8bit.bitwarden.multiwarden.MultiwardenNewItemAccounts
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAccountPicker
 import com.x8bit.bitwarden.ui.platform.composition.util.vfo1Foundation
 import com.x8bit.bitwarden.ui.platform.manager.permissions.PermissionsManager
 import com.x8bit.bitwarden.ui.vault.components.collectionItemsSelector
@@ -72,6 +74,7 @@ fun CoachMarkScope<AddEditItemCoachMark>.VaultAddEditContent(
     onCoachMarkTourComplete: () -> Unit,
     onCoachMarkDismissed: () -> Unit,
     shouldShowLearnAboutLoginsCard: Boolean,
+    multiwardenAccounts: MultiwardenNewItemAccounts?,
 ) {
     val launcher = permissionsManager.getLauncher(
         onResult = { isGranted ->
@@ -139,6 +142,19 @@ fun CoachMarkScope<AddEditItemCoachMark>.VaultAddEditContent(
                         onClick = loginItemTypeHandlers.onStartLoginCoachMarkTour,
                     ),
                     onDismissClick = loginItemTypeHandlers.onDismissLearnAboutLoginsCard,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .standardHorizontalMargin(),
+                )
+                Spacer(modifier = Modifier.height(height = 16.dp))
+            }
+        }
+        // Multiwarden: which account the new item goes into.
+        multiwardenAccounts?.let { accounts ->
+            item {
+                MultiwardenAccountPicker(
+                    accounts = accounts,
+                    onAccountSelect = commonTypeHandlers.onMultiwardenAccountSelect,
                     modifier = Modifier
                         .fillMaxWidth()
                         .standardHorizontalMargin(),

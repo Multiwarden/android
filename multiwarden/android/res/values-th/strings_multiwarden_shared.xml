@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">รวม</string>
     <string name="multiwarden_combined_description">ทุกบัญชีที่ปลดล็อกแล้ว</string>
+    <string name="multiwarden_save_to_account">บันทึกลงบัญชี</string>
     <string name="multiwarden_settings_interface">การแสดงผล</string>
     <string name="multiwarden_hide_premium_notices">ซ่อนการแจ้งเตือน Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">ซ่อนแบนเนอร์ คำแนะนำ และป้ายสำหรับอัปเกรดเป็น Premium</string>

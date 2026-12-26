@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Gabungan</string>
     <string name="multiwarden_combined_description">Semua akun yang tidak terkunci</string>
+    <string name="multiwarden_save_to_account">Simpan ke akun</string>
     <string name="multiwarden_settings_interface">Tampilan</string>
     <string name="multiwarden_hide_premium_notices">Sembunyikan pemberitahuan Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Menyembunyikan banner, tips, dan lencana peningkatan ke Premium.</string>

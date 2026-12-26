@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Combinata</string>
     <string name="multiwarden_combined_description">Tutti gli account sbloccati insieme</string>
+    <string name="multiwarden_save_to_account">Salva nell\'account</string>
     <string name="multiwarden_settings_interface">Aspetto</string>
     <string name="multiwarden_hide_premium_notices">Nascondi gli avvisi Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Nasconde banner, suggerimenti e badge di upgrade a Premium.</string>

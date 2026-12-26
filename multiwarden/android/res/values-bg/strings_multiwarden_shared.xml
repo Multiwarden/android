@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Обединен</string>
     <string name="multiwarden_combined_description">Всички отключени акаунти заедно</string>
+    <string name="multiwarden_save_to_account">Запазване в акаунт</string>
     <string name="multiwarden_settings_interface">Изглед</string>
     <string name="multiwarden_hide_premium_notices">Скриване на известията за Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">Скрива банери, съвети и значки за надграждане до Premium.</string>

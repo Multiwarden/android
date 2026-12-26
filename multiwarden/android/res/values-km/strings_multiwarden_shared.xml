@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">រួម</string>
     <string name="multiwarden_combined_description">គណនីដែលបានដោះសោទាំងអស់</string>
+    <string name="multiwarden_save_to_account">រក្សាទុកក្នុងគណនី</string>
     <string name="multiwarden_settings_interface">រូបរាង</string>
     <string name="multiwarden_hide_premium_notices">លាក់ការជូនដំណឹង Premium</string>
     <string name="multiwarden_hide_premium_notices_hint">លាក់បដា គន្លឹះ និងស្លាកសម្រាប់ដំឡើងទៅ Premium។</string>

@@ -17,6 +17,7 @@ import com.x8bit.bitwarden.data.vault.manager.VaultSyncManager
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.VaultRepositoryImpl
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import dagger.Lazy
 import dagger.Module
 import dagger.Provides
@@ -50,6 +51,7 @@ object VaultRepositoryModule {
         featureFlagManager: FeatureFlagManager,
         // Multiwarden: reads items of other unlocked accounts (combined vault).
         multiAccountVault: Lazy<MultiAccountVault>,
+        multiwardenActiveAccount: Lazy<MultiwardenActiveAccount>,
     ): VaultRepository = VaultRepositoryImpl(
         vaultDiskSource = vaultDiskSource,
         vaultSdkSource = vaultSdkSource,
@@ -66,5 +68,6 @@ object VaultRepositoryModule {
         keyRotationManager = keyRotationManager,
         featureFlagManager = featureFlagManager,
         multiAccountVaultProvider = { multiAccountVault.get() },
+        multiwardenActiveAccountProvider = { multiwardenActiveAccount.get() },
     )
 }

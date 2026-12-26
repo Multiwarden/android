@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">ပေါင်းစပ်</string>
     <string name="multiwarden_combined_description">သော့ဖွင့်ထားသော အကောင့်အားလုံး</string>
+    <string name="multiwarden_save_to_account">အကောင့်တွင် သိမ်းရန်</string>
     <string name="multiwarden_settings_interface">အသွင်အပြင်</string>
     <string name="multiwarden_hide_premium_notices">Premium အသိပေးချက်များကို ဝှက်ရန်</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium အဆင့်မြှင့်ရန် ဘန်နာ၊ အကြံပြုချက်နှင့် တံဆိပ်များကို ဝှက်သည်။</string>

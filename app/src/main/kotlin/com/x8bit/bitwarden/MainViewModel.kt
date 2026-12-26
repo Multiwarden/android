@@ -44,6 +44,8 @@ import com.x8bit.bitwarden.data.platform.repository.SettingsRepository
 import com.x8bit.bitwarden.data.platform.util.isAddTotpLoginItemFromAuthenticator
 import com.x8bit.bitwarden.data.vault.manager.model.VaultStateEvent
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.ui.platform.feature.rootnav.RootNavViewModel
 import com.x8bit.bitwarden.ui.platform.model.FeatureFlagsState
 import com.x8bit.bitwarden.ui.platform.util.isAccountSecurityShortcut
@@ -94,6 +96,9 @@ class MainViewModel @Inject constructor(
     private val appResumeManager: AppResumeManager,
     private val clock: Clock,
     private val toastManager: ToastManager,
+    // Multiwarden: opening another account's item is not an account switch.
+    multiwardenAccountSession: MultiwardenAccountSession = MultiwardenAccountSession(),
+    multiwardenActiveAccount: MultiwardenActiveAccount = MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<MainState, MainEvent, MainAction>(
     initialState = MainState(
         theme = settingsRepository.appTheme,
@@ -110,6 +115,9 @@ class MainViewModel @Inject constructor(
         }
 
     init {
+        // Multiwarden: the app may have been closed while another account's item was open.
+        multiwardenActiveAccount.restoreHomeAccount()
+
         // Immediately restore the special circumstance if we have one and then listen for changes
         specialCircumstanceManager.specialCircumstance = specialCircumstance
 
@@ -161,6 +169,8 @@ class MainViewModel @Inject constructor(
             authRepository
                 .userStateFlow
                 .drop(count = 1)
+                // Multiwarden: don't start over when only an item's account became active.
+                .map(multiwardenAccountSession::visibleUserState)
                 // Trigger an action whenever the current user changes or we go into/out of a
                 // pending account state (which acts like switching to a temporary user).
                 .map { it?.activeUserId to it?.hasPendingAccountAddition }

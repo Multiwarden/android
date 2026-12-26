@@ -39,10 +39,12 @@ import com.x8bit.bitwarden.data.vault.manager.VaultSyncManager
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.manager.model.ImportCxfPayloadResult
 import com.x8bit.bitwarden.data.vault.manager.model.VerificationCodeItem
+import com.x8bit.bitwarden.data.vault.repository.model.ArchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.ExportVaultDataResult
 import com.x8bit.bitwarden.data.vault.repository.model.GenerateTotpResult
 import com.x8bit.bitwarden.data.vault.repository.model.ImportCredentialsResult
 import com.x8bit.bitwarden.data.vault.repository.model.TotpCodeResult
+import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultUnlockResult
 import com.x8bit.bitwarden.data.vault.repository.model.onVaultUnlockSuccess
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
@@ -50,6 +52,7 @@ import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkFolder
 import com.x8bit.bitwarden.data.vault.repository.util.toSdkAccount
 import com.x8bit.bitwarden.data.vault.repository.util.toSdkMasterPasswordUnlock
 import com.x8bit.bitwarden.data.vault.repository.util.toVaultUnlockResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.ui.vault.feature.vault.model.VaultFilterType
 import com.x8bit.bitwarden.ui.vault.feature.vault.util.toFilteredList
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
@@ -93,6 +96,9 @@ internal class VaultRepositoryImpl(
     // Multiwarden: reads items of other unlocked accounts (combined vault). A provider, because
     // MultiAccountVault needs AuthRepository, which needs this repository.
     private val multiAccountVaultProvider: () -> MultiAccountVault? = { null },
+    private val multiwardenActiveAccountProvider: () -> MultiwardenActiveAccount = {
+        MultiwardenActiveAccount.SingleAccount
+    },
 ) : VaultRepository,
     CipherManager by cipherManager,
     FolderManager by folderManager,
@@ -129,12 +135,6 @@ internal class VaultRepositoryImpl(
                         .successes
                         .find { it.id == itemId }
                         .let { getCipher(itemId) }
-                        // Multiwarden: an item of another unlocked account (combined vault).
-                        .let { result ->
-                            result.takeIf { it is GetCipherResult.Success }
-                                ?: multiwardenOtherAccountCipher(itemId = itemId)
-                                ?: result
-                        }
                     when (getCipherResult) {
                         is GetCipherResult.Success -> getCipherResult.cipherView
                         else -> null
@@ -155,6 +155,45 @@ internal class VaultRepositoryImpl(
         val vault = multiAccountVaultProvider() ?: return null
         val owner = vault.findOtherOwner(cipherId = itemId) ?: return null
         return vault.getCipher(userId = owner.userId, cipherId = itemId)
+    }
+
+    // Multiwarden: the combined vault also shows items of the other unlocked accounts.
+    override suspend fun getCipher(cipherId: String): GetCipherResult {
+        val result = cipherManager.getCipher(cipherId = cipherId)
+        return result.takeUnless { it is GetCipherResult.CipherNotFound }
+            ?: multiwardenOtherAccountCipher(itemId = cipherId)
+            ?: result
+    }
+
+    // Multiwarden: archives another account's item in its own account.
+    override suspend fun archiveCipher(
+        cipherId: String,
+        cipherView: CipherView,
+    ): ArchiveCipherResult =
+        multiwardenActiveAccountProvider().withOwnerOf(cipherId = cipherId) {
+            cipherManager.archiveCipher(cipherId = cipherId, cipherView = cipherView)
+        }
+
+    // Multiwarden: unarchives another account's item in its own account.
+    override suspend fun unarchiveCipher(
+        cipherId: String,
+        cipherView: CipherView,
+    ): UnarchiveCipherResult =
+        multiwardenActiveAccountProvider().withOwnerOf(cipherId = cipherId) {
+            cipherManager.unarchiveCipher(cipherId = cipherId, cipherView = cipherView)
+        }
+
+    /**
+     * Multiwarden: the code of an item that another unlocked account owns, or `null` when no other
+     * account does or the owner has no access to codes.
+     */
+    private suspend fun multiwardenOtherAccountTotp(
+        cipherId: String,
+        time: Instant,
+    ): GenerateTotpResult? {
+        val vault = multiAccountVaultProvider() ?: return null
+        val owner = vault.findOtherOwner(cipherId = cipherId) ?: return null
+        return vault.generateTotp(userId = owner.userId, cipherId = cipherId, time = time)
     }
 
     override fun getVaultListItemStateFlow(itemId: String): StateFlow<DataState<CipherListView?>> =
@@ -456,9 +495,11 @@ internal class VaultRepositoryImpl(
             .data
             ?.successes
             ?.find { it.id == cipherId }
-            ?: return GenerateTotpResult.Error(
-                error = IllegalArgumentException(cipherId),
-            )
+            // Multiwarden: an item of another unlocked account (combined vault).
+            ?: return multiwardenOtherAccountTotp(cipherId = cipherId, time = time)
+                ?: GenerateTotpResult.Error(
+                    error = IllegalArgumentException(cipherId),
+                )
 
         return vaultSdkSource.generateTotpForCipherListView(
             time = time,

@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">एकत्रित</string>
     <string name="multiwarden_combined_description">सर्व अनलॉक केलेली खाती एकत्र</string>
+    <string name="multiwarden_save_to_account">खात्यात जतन करा</string>
     <string name="multiwarden_settings_interface">स्वरूप</string>
     <string name="multiwarden_hide_premium_notices">Premium सूचना लपवा</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium मध्ये अपग्रेड करण्याचे बॅनर, टिपा आणि बॅज लपवते.</string>

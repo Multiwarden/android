@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">合并</string>
     <string name="multiwarden_combined_description">所有已解锁账户</string>
+    <string name="multiwarden_save_to_account">保存到账户</string>
     <string name="multiwarden_settings_interface">外观</string>
     <string name="multiwarden_hide_premium_notices">隐藏 Premium 提示</string>
     <string name="multiwarden_hide_premium_notices_hint">隐藏 Premium 升级横幅、提示和徽章。</string>

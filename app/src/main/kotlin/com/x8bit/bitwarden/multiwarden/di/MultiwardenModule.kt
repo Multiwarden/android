@@ -9,6 +9,9 @@ import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import com.x8bit.bitwarden.multiwarden.MultiAccountVaultImpl
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccountImpl
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVaultImpl
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
@@ -48,6 +51,7 @@ object MultiwardenModule {
         vaultSdkSource: VaultSdkSource,
         @UnencryptedPreferences sharedPreferences: SharedPreferences,
         dispatcherManager: DispatcherManager,
+        session: MultiwardenAccountSession,
     ): MultiwardenCombinedVault =
         MultiwardenCombinedVaultImpl(
             authRepository = authRepository,
@@ -56,6 +60,26 @@ object MultiwardenModule {
             vaultSdkSource = vaultSdkSource,
             sharedPreferences = sharedPreferences,
             dispatcherManager = dispatcherManager,
+            session = session,
+        )
+
+    @Provides
+    @Singleton
+    fun providesMultiwardenActiveAccount(
+        authRepository: AuthRepository,
+        multiAccountVault: MultiAccountVault,
+        combinedVault: MultiwardenCombinedVault,
+        session: MultiwardenAccountSession,
+        vaultDiskSource: VaultDiskSource,
+        @UnencryptedPreferences sharedPreferences: SharedPreferences,
+    ): MultiwardenActiveAccount =
+        MultiwardenActiveAccountImpl(
+            authRepository = authRepository,
+            multiAccountVault = multiAccountVault,
+            combinedVault = combinedVault,
+            session = session,
+            vaultDiskSource = vaultDiskSource,
+            sharedPreferences = sharedPreferences,
         )
 
     @Provides

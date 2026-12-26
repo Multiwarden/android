@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">সম্মিলিত</string>
     <string name="multiwarden_combined_description">সব আনলক করা অ্যাকাউন্ট একসাথে</string>
+    <string name="multiwarden_save_to_account">অ্যাকাউন্টে সংরক্ষণ করুন</string>
     <string name="multiwarden_settings_interface">চেহারা</string>
     <string name="multiwarden_hide_premium_notices">Premium বিজ্ঞপ্তি লুকান</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium-এ আপগ্রেডের ব্যানার, পরামর্শ ও ব্যাজ লুকায়।</string>

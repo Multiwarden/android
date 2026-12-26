@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">ମିଳିତ</string>
     <string name="multiwarden_combined_description">ଅନଲକ୍ ହୋଇଥିବା ସମସ୍ତ ଖାତା ଏକାଠି</string>
+    <string name="multiwarden_save_to_account">ଖାତାରେ ସେଭ୍ କରନ୍ତୁ</string>
     <string name="multiwarden_settings_interface">ରୂପ</string>
     <string name="multiwarden_hide_premium_notices">Premium ସୂଚନା ଲୁଚାନ୍ତୁ</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium ଅପଗ୍ରେଡ୍ ବ୍ୟାନର୍, ପରାମର୍ଶ ଓ ବ୍ୟାଜ୍ ଲୁଚାଏ।</string>

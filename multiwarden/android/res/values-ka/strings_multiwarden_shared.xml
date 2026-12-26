@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">გაერთიანებული</string>
     <string name="multiwarden_combined_description">ყველა განბლოკილი ანგარიში ერთად</string>
+    <string name="multiwarden_save_to_account">ანგარიშში შენახვა</string>
     <string name="multiwarden_settings_interface">იერსახე</string>
     <string name="multiwarden_hide_premium_notices">Premium შეტყობინებების დამალვა</string>
     <string name="multiwarden_hide_premium_notices_hint">მალავს Premium-ზე გადასვლის ბანერებს, რჩევებსა და ნიშნებს.</string>

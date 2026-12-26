@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">కలిపి</string>
     <string name="multiwarden_combined_description">అన్‌లాక్ చేసిన అన్ని ఖాతాలు కలిపి</string>
+    <string name="multiwarden_save_to_account">ఖాతాలో సేవ్ చేయండి</string>
     <string name="multiwarden_settings_interface">రూపం</string>
     <string name="multiwarden_hide_premium_notices">Premium నోటీసులను దాచండి</string>
     <string name="multiwarden_hide_premium_notices_hint">Premium అప్‌గ్రేడ్ బ్యానర్‌లు, సూచనలు మరియు బ్యాడ్జ్‌లను దాచుతుంది.</string>

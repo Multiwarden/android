@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Kombinovano</string>
     <string name="multiwarden_combined_description">Svi otključani računi zajedno</string>
+    <string name="multiwarden_save_to_account">Sačuvaj u račun</string>
     <string name="multiwarden_settings_interface">Izgled</string>
     <string name="multiwarden_hide_premium_notices">Sakrij obavještenja o Premiumu</string>
     <string name="multiwarden_hide_premium_notices_hint">Skriva banere, savjete i oznake za nadogradnju na Premium.</string>

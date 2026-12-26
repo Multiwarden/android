@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Kombinerad</string>
     <string name="multiwarden_combined_description">Alla upplåsta konton tillsammans</string>
+    <string name="multiwarden_save_to_account">Spara i konto</string>
     <string name="multiwarden_settings_interface">Utseende</string>
     <string name="multiwarden_hide_premium_notices">Dölj Premium-meddelanden</string>
     <string name="multiwarden_hide_premium_notices_hint">Döljer banners, tips och märken för uppgradering till Premium.</string>

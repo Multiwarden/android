@@ -4,6 +4,7 @@
 <resources>
     <string name="multiwarden_combined">Összevont</string>
     <string name="multiwarden_combined_description">Az összes feloldott fiók együtt</string>
+    <string name="multiwarden_save_to_account">Mentés fiókba</string>
     <string name="multiwarden_settings_interface">Megjelenés</string>
     <string name="multiwarden_hide_premium_notices">Premium értesítések elrejtése</string>
     <string name="multiwarden_hide_premium_notices_hint">Elrejti a Premium frissítési szalagcímeket, tippeket és jelvényeket.</string>
