@@ -19,6 +19,7 @@ import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.VaultUnlockData
 import com.x8bit.bitwarden.data.vault.repository.util.statusFor
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenAutofillAccounts
 import com.x8bit.bitwarden.multiwarden.autofillCiphersOfAllAccounts
 import timber.log.Timber
 
@@ -46,12 +47,17 @@ class AutofillCipherProviderImpl(
     private val policyManager: PolicyManager,
     // Multiwarden: reads the vaults of the other unlocked accounts.
     private val multiAccountVault: MultiAccountVault,
+    // Multiwarden: leaves accounts out and puts the last used one first.
+    private val multiwardenAutofillAccounts: MultiwardenAutofillAccounts? = null,
 ) : AutofillCipherProvider {
     private val activeUserId: String? get() = authRepository.activeUserId
 
     // Multiwarden: autofill works while any account is unlocked, not only the active one.
     override suspend fun isVaultLocked(): Boolean =
-        isActiveVaultLocked() && multiAccountVault.otherUnlockedAccounts().isEmpty()
+        isActiveVaultLocked() &&
+            multiAccountVault
+                .otherUnlockedAccounts()
+                .none { multiwardenAutofillAccounts?.isSuggested(userId = it.userId) != false }
 
     private suspend fun isActiveVaultLocked(): Boolean {
         val userId = activeUserId ?: return true
@@ -69,7 +75,10 @@ class AutofillCipherProviderImpl(
 
     // Multiwarden: cards of every unlocked account, labelled with their account.
     override suspend fun getCardAutofillCiphers(): List<AutofillCipher.Card> =
-        multiAccountVault.autofillCiphersOfAllAccounts(activeUserId) { userId ->
+        multiAccountVault.autofillCiphersOfAllAccounts(
+            activeUserId = activeUserId,
+            autofillAccounts = multiwardenAutofillAccounts,
+        ) { userId ->
             getCardAutofillCiphers(userId = userId)
         }
 
@@ -121,7 +130,11 @@ class AutofillCipherProviderImpl(
     override suspend fun getLoginAutofillCiphers(
         uri: String,
     ): List<AutofillCipher.Login> =
-        multiAccountVault.autofillCiphersOfAllAccounts(activeUserId) { userId ->
+        multiAccountVault.autofillCiphersOfAllAccounts(
+            activeUserId = activeUserId,
+            autofillAccounts = multiwardenAutofillAccounts,
+            uri = uri,
+        ) { userId ->
             getLoginAutofillCiphers(userId = userId, uri = uri)
         }
 
@@ -165,7 +178,10 @@ class AutofillCipherProviderImpl(
 
     // Multiwarden: identities of every unlocked account, labelled with their account.
     override suspend fun getIdentityAutofillCiphers(): List<AutofillCipher.Identity> =
-        multiAccountVault.autofillCiphersOfAllAccounts(activeUserId) { userId ->
+        multiAccountVault.autofillCiphersOfAllAccounts(
+            activeUserId = activeUserId,
+            autofillAccounts = multiwardenAutofillAccounts,
+        ) { userId ->
             getIdentityAutofillCiphers(userId = userId)
         }
 

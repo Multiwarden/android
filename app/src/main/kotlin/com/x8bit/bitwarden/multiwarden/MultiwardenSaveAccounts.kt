@@ -15,8 +15,10 @@ private const val ACCOUNTS_KEY: String = "multiwarden_last_account_by_site"
 private const val MAX_SITES: Int = 1000
 
 /**
- * Multiwarden: remembers which account a new login for a website or app was last saved in, so
- * that the next one starts there. Off when "Remember which account to save to" is off.
+ * Multiwarden: remembers which account was last used for a website or app, to save or to fill in
+ * a login. New logins start in that account ("Remember which account to save to") and autofill
+ * suggests its items first ("Suggest the last used account first"). Nothing is remembered while
+ * both are off.
  *
  * Websites and apps are stored as SHA-256 hashes, so there is no readable list of the ones you use.
  */
@@ -31,8 +33,13 @@ class MultiwardenSaveAccounts(
      */
     fun accountFor(saveItem: AutofillSaveItem?): String? {
         if (!settings.rememberSaveAccountFlow.value) return null
-        return saveItem?.siteKeyOrNull()?.let { readAccounts()[it] }
+        return saveItem?.uriOrNull()?.let { lastAccountFor(uri = it) }
     }
+
+    /**
+     * The user ID of the account last used for the website or app at [uri], or `null`.
+     */
+    fun lastAccountFor(uri: String): String? = uri.siteKeyOrNull()?.let { readAccounts()[it] }
 
     /**
      * Remembers that [saveItem] was saved in the account with the given [userId].
@@ -40,8 +47,24 @@ class MultiwardenSaveAccounts(
      * @param knownUserIds The accounts on this device. What is remembered for others is dropped.
      */
     fun remember(saveItem: AutofillSaveItem?, userId: String, knownUserIds: Set<String>) {
-        if (!settings.rememberSaveAccountFlow.value) return
-        val siteKey = saveItem?.siteKeyOrNull() ?: return
+        rememberUri(
+            uri = saveItem?.uriOrNull() ?: return,
+            userId = userId,
+            knownUserIds = knownUserIds,
+        )
+    }
+
+    /**
+     * Remembers that the account with the given [userId] was used for the website or app at [uri].
+     *
+     * @param knownUserIds The accounts on this device. What is remembered for others is dropped.
+     */
+    @Synchronized
+    fun rememberUri(uri: String, userId: String, knownUserIds: Set<String>) {
+        if (!settings.rememberSaveAccountFlow.value && !settings.preferLastUsedAccountFlow.value) {
+            return
+        }
+        val siteKey = uri.siteKeyOrNull() ?: return
         // The most recently used ones are at the end.
         val accounts = readAccounts()
             .filter { it.key != siteKey && it.value in knownUserIds }
@@ -63,8 +86,10 @@ class MultiwardenSaveAccounts(
             emptyMap()
         }
 
-    private fun AutofillSaveItem.siteKeyOrNull(): String? {
-        val uri = (this as? AutofillSaveItem.Login)?.uri?.trim()?.lowercase() ?: return null
+    private fun AutofillSaveItem.uriOrNull(): String? = (this as? AutofillSaveItem.Login)?.uri
+
+    private fun String.siteKeyOrNull(): String? {
+        val uri = trim().lowercase()
         val site = if (uri.isAndroidApp()) {
             uri
         } else {

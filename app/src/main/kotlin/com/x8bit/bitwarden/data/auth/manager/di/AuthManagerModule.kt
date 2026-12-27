@@ -51,6 +51,7 @@ import com.x8bit.bitwarden.data.tools.generator.datasource.disk.PasswordHistoryD
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.manager.VaultLockManager
+import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -228,11 +229,14 @@ object AuthManagerModule {
         vaultLockManager: VaultLockManager,
         policyManager: PolicyManager,
         dispatcherManager: DispatcherManager,
+        // Multiwarden: the user's own names for the accounts.
+        multiwardenSettings: MultiwardenSettings,
     ): UserStateManager = UserStateManagerImpl(
         authDiskSource = authDiskSource,
         firstTimeActionManager = firstTimeActionManager,
         vaultLockManager = vaultLockManager,
         policyManager = policyManager,
         dispatcherManager = dispatcherManager,
+        multiwardenSettings = multiwardenSettings,
     )
 }

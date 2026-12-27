@@ -26,6 +26,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bitwarden.ui.platform.base.util.EventsEffect
 import com.bitwarden.ui.platform.base.util.standardHorizontalMargin
+import com.bitwarden.ui.platform.base.util.toAnnotatedString
+import com.bitwarden.ui.platform.base.util.toListItemCardStyle
 import com.bitwarden.ui.platform.components.appbar.BitwardenTopAppBar
 import com.bitwarden.ui.platform.components.header.BitwardenListHeaderText
 import com.bitwarden.ui.platform.components.model.CardStyle
@@ -82,6 +84,9 @@ fun MultiwardenSettingsScreen(
             modifier = Modifier.fillMaxSize(),
         )
     }
+    state.accountDialog?.let { account ->
+        MultiwardenAccountOptionsDialog(account = account, onAction = viewModel::trySendAction)
+    }
 }
 
 @Suppress("LongMethod")
@@ -94,6 +99,7 @@ private fun MultiwardenSettingsContent(
     Column(modifier = modifier.verticalScroll(rememberScrollState())) {
         Spacer(modifier = Modifier.height(height = 12.dp))
         SectionHeader(label = stringResource(id = R.string.multiwarden_settings_accounts))
+        AccountRows(accounts = state.accounts, onAction = onAction)
         BitwardenSwitch(
             label = stringResource(id = R.string.multiwarden_remember_save_account),
             supportingText = stringResource(id = R.string.multiwarden_remember_save_account_hint),
@@ -101,9 +107,22 @@ private fun MultiwardenSettingsContent(
             onCheckedChange = {
                 onAction(MultiwardenSettingsAction.RememberSaveAccountToggle(isEnabled = it))
             },
-            cardStyle = CardStyle.Full,
+            cardStyle = CardStyle.Top(),
             modifier = Modifier
                 .testTag(tag = "MultiwardenRememberSaveAccountSwitch")
+                .fillMaxWidth()
+                .standardHorizontalMargin(),
+        )
+        BitwardenSwitch(
+            label = stringResource(id = R.string.multiwarden_prefer_last_account),
+            supportingText = stringResource(id = R.string.multiwarden_prefer_last_account_hint),
+            isChecked = state.isPreferLastUsedAccountEnabled,
+            onCheckedChange = {
+                onAction(MultiwardenSettingsAction.PreferLastUsedAccountToggle(isEnabled = it))
+            },
+            cardStyle = CardStyle.Bottom,
+            modifier = Modifier
+                .testTag(tag = "MultiwardenPreferLastAccountSwitch")
                 .fillMaxWidth()
                 .standardHorizontalMargin(),
         )
@@ -174,6 +193,34 @@ private fun MultiwardenSettingsContent(
 }
 
 @Composable
+private fun AccountRows(
+    accounts: List<MultiwardenSettingsState.Account>,
+    onAction: (MultiwardenSettingsAction) -> Unit,
+) {
+    if (accounts.isEmpty()) return
+    val notSuggested = stringResource(id = R.string.multiwarden_account_not_suggested)
+    accounts.forEachIndexed { index, account ->
+        BitwardenTextRow(
+            text = account.name.ifEmpty { account.email },
+            description = listOfNotNull(
+                account.email.takeIf { account.name.isNotEmpty() },
+                notSuggested.takeUnless { account.isSuggested },
+            )
+                .joinToString(separator = "\n")
+                .takeIf { it.isNotEmpty() }
+                ?.toAnnotatedString(),
+            onClick = { onAction(MultiwardenSettingsAction.AccountClick(account = account)) },
+            cardStyle = accounts.toListItemCardStyle(index = index),
+            modifier = Modifier
+                .testTag(tag = "MultiwardenAccountRow")
+                .fillMaxWidth()
+                .standardHorizontalMargin(),
+        )
+    }
+    Spacer(modifier = Modifier.height(height = 8.dp))
+}
+
+@Composable
 private fun SectionHeader(label: String) {
     BitwardenListHeaderText(
         label = label,
@@ -235,6 +282,22 @@ private fun MultiwardenSettingsContent_preview() {
     BitwardenTheme {
         MultiwardenSettingsContent(
             state = MultiwardenSettingsState(
+                accounts = listOf(
+                    MultiwardenSettingsState.Account(
+                        userId = "1",
+                        email = "name@example.com",
+                        name = "Work",
+                        isSuggested = false,
+                    ),
+                    MultiwardenSettingsState.Account(
+                        userId = "2",
+                        email = "me@example.com",
+                        name = "",
+                        isSuggested = true,
+                    ),
+                ),
+                accountDialog = null,
+                isPreferLastUsedAccountEnabled = true,
                 isRememberSaveAccountEnabled = true,
                 isHidePremiumNoticesEnabled = true,
                 version = "2026.11.1.3",

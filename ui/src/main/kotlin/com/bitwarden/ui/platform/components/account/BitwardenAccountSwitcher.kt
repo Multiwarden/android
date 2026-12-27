@@ -348,9 +348,23 @@ private fun AccountSummaryItem(
         Column(
             modifier = Modifier.weight(1f),
         ) {
+            // Multiwarden: the user's own name for the account, with the email address below it.
+            accountSummary.multiwardenName?.let { name ->
+                Text(
+                    text = name,
+                    style = BitwardenTheme.typography.bodyLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("MultiwardenAccountNameLabel"),
+                )
+            }
             Text(
                 text = accountSummary.email,
-                style = BitwardenTheme.typography.bodyLarge,
+                style = if (accountSummary.multiwardenName == null) {
+                    BitwardenTheme.typography.bodyLarge
+                } else {
+                    BitwardenTheme.typography.bodyMedium
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("AccountEmailLabel"),
@@ -400,7 +414,13 @@ private fun LockOrLogoutDialog(
     onRemoveAccountClick: (AccountSummary) -> Unit,
 ) {
     BitwardenSelectionDialog(
-        title = "${accountSummary.email}\n${accountSummary.environmentLabel}",
+        // Multiwarden: the user's own name for the account comes first.
+        title = listOfNotNull(
+            accountSummary.multiwardenName,
+            accountSummary.email,
+            accountSummary.environmentLabel,
+        )
+            .joinToString(separator = "\n"),
         onDismissRequest = onDismissRequest,
         selectionItems = {
             if (accountSummary.isVaultUnlocked) {

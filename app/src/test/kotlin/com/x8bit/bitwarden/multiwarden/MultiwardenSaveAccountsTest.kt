@@ -75,11 +75,15 @@ class MultiwardenSaveAccountsTest {
     }
 
     @Test
-    fun `nothing should be remembered or used while the setting is off`() {
+    fun `nothing should be used for saving while that setting is off`() {
         remember(uri = "example.com", userId = "user1")
         settings.setRememberSaveAccount(isRemembered = false)
 
         assertNull(saveAccounts.accountFor(login(uri = "example.com")))
+
+        // Autofill still uses it, until that is off too.
+        assertEquals("user1", saveAccounts.lastAccountFor(uri = "https://www.example.com"))
+        settings.setPreferLastUsedAccount(isPreferred = false)
         remember(uri = "elsewhere.com", userId = "user1")
 
         settings.setRememberSaveAccount(isRemembered = true)

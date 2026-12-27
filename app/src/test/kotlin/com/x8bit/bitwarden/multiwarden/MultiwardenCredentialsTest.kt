@@ -106,6 +106,40 @@ class MultiwardenCredentialsTest {
     }
 
     @Test
+    fun `an account that is left out should not offer its passwords`() = runTest {
+        val vaultRepository: VaultRepository = mockk {
+            every { decryptCipherListResultStateFlow } returns MutableStateFlow(
+                DataState.Loaded(
+                    createMockDecryptCipherListResult(number = 1, successes = emptyList()),
+                ),
+            )
+        }
+        val request: GetCredentialsRequest = mockk {
+            every { callingAppInfo } returns mockk { every { packageName } returns "app" }
+            every { beginGetPublicKeyCredentialOptions } returns emptyList()
+            every { beginGetPasswordOptions } returns listOf(mockk<BeginGetPasswordOption>())
+        }
+        val credentialManager = BitwardenCredentialManagerImpl(
+            vaultSdkSource = mockk(),
+            fido2CredentialStore = mockk(),
+            credentialEntryBuilder = mockk(),
+            json = mockk(),
+            vaultRepository = vaultRepository,
+            cipherMatchingManager = mockk(),
+            passkeyAttestationOptionsSanitizer = mockk(),
+            dispatcherManager = FakeDispatcherManager(),
+            multiAccountVault = multiAccountVault,
+            multiwardenAutofillAccounts = mockk {
+                every { isSuggested(userId = OTHER_USER_ID) } returns false
+            },
+        )
+
+        val entries = credentialManager.getCredentialEntries(getCredentialsRequest = request)
+
+        assertEquals(0, entries.getOrNull()?.size)
+    }
+
+    @Test
     fun `the passkey store should find the account's passkeys for a website`() = runTest {
         val store = MultiwardenFido2CredentialStore(
             userId = OTHER_USER_ID,

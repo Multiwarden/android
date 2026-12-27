@@ -224,7 +224,8 @@ class CredentialProviderProcessorImpl(
     private fun UserState.Account.toCreatePasskeyEntry(
         isActive: Boolean,
     ): CreateEntry {
-        val accountName = name ?: email
+        // Multiwarden: the user's own name for the account comes first.
+        val accountName = multiwardenName ?: name ?: email
         val entryBuilder = CreateEntry
             .Builder(
                 accountName = accountName,
@@ -272,7 +273,8 @@ class CredentialProviderProcessorImpl(
     private fun UserState.Account.toCreatePasswordEntry(
         isActive: Boolean,
     ): CreateEntry {
-        val accountName = name ?: email
+        // Multiwarden: the user's own name for the account comes first.
+        val accountName = multiwardenName ?: name ?: email
         val entryBuilder = CreateEntry
             .Builder(
                 accountName = accountName,

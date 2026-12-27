@@ -189,7 +189,7 @@ internal fun MultiwardenHealthAccountHeader(account: AccountSummary) {
     ) {
         MultiwardenCombinedAvatars(accountSummaries = listOf(account))
         Text(
-            text = account.email,
+            text = account.multiwardenLabel,
             style = BitwardenTheme.typography.bodyMedium,
             color = BitwardenTheme.colorScheme.text.primary,
             maxLines = 1,
@@ -205,7 +205,7 @@ private fun MultiwardenHealthState.Group.copiesLabel(): String =
 @Composable
 private fun AccountBadges(accounts: List<AccountSummary>) {
     if (accounts.isEmpty()) return
-    val description = accounts.joinToString { it.email }
+    val description = accounts.joinToString { it.multiwardenLabel }
     MultiwardenCombinedAvatars(
         accountSummaries = accounts,
         modifier = Modifier.clearAndSetSemantics { contentDescription = description },

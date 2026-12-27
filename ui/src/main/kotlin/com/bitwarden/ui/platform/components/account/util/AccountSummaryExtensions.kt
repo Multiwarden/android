@@ -19,13 +19,15 @@ import java.util.Locale
  */
 val AccountSummary.initials: String
     get() {
-        val names = this.name.orEmpty().split(" ").filter { it.isNotBlank() }
+        // Multiwarden: the user's own name for the account comes first.
+        val name = this.multiwardenName ?: this.name
+        val names = name.orEmpty().split(" ").filter { it.isNotBlank() }
         return if (names.size >= 2) {
             names
                 .take(2)
                 .joinToString(separator = "") { it.first().toString() }
         } else {
-            (this.name ?: this.email).take(2)
+            (name ?: this.email).take(2)
         }
             .uppercase(Locale.getDefault())
     }

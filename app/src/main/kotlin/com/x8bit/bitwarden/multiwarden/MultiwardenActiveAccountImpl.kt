@@ -3,7 +3,6 @@ package com.x8bit.bitwarden.multiwarden
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
-import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.autofill.model.AutofillSaveItem
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 
@@ -128,7 +127,7 @@ class MultiwardenActiveAccountImpl(
             accounts = accounts.map { account ->
                 MultiwardenNewItemAccounts.Account(
                     userId = account.userId,
-                    label = account.labelAmong(accounts = accounts),
+                    label = account.multiwardenLabelAmong(accounts = accounts),
                 )
             },
             selectedUserId = activeUserId,
@@ -161,12 +160,4 @@ class MultiwardenActiveAccountImpl(
         }
         return multiAccountVault.findOtherOwner(cipherId = cipherId)
     }
-
-    /** The email address, with the server when another account has the same address. */
-    private fun UserState.Account.labelAmong(accounts: List<UserState.Account>): String =
-        if (accounts.count { it.email == email } > 1) {
-            "$email (${environment.label})"
-        } else {
-            email
-        }
 }

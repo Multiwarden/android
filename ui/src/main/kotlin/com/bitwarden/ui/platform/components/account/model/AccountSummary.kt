@@ -16,6 +16,7 @@ import kotlinx.parcelize.Parcelize
  * (ex: "bitwarden.com"). This is purely for display purposes.
  * @property isActive Whether the account is currently the active one.
  * @property isVaultUnlocked Whether the account's vault is currently unlocked.
+ * @property multiwardenName Multiwarden: the user's own name for the account, if it has one.
  */
 @Parcelize
 data class AccountSummary(
@@ -27,7 +28,13 @@ data class AccountSummary(
     val isActive: Boolean,
     val isLoggedIn: Boolean,
     val isVaultUnlocked: Boolean,
+    // Multiwarden: shown instead of the email address.
+    val multiwardenName: String? = null,
 ) : Parcelable {
+    /**
+     * Multiwarden: how the app names the account.
+     */
+    val multiwardenLabel: String get() = multiwardenName ?: email
 
     /**
      * The [avatarColorHex] represented as a [Color].

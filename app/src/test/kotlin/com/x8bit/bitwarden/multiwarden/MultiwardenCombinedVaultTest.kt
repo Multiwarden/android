@@ -331,6 +331,7 @@ class MultiwardenCombinedVaultTest {
     @Test
     fun `label should be the part of the email address before the at sign`() {
         assertEquals(OTHER_USER_ID, OTHER_ACCOUNT.label)
+        assertEquals("Work", OTHER_ACCOUNT.copy(name = "Work").label)
     }
 }
 

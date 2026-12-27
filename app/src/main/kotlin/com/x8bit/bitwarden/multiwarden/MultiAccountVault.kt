@@ -52,11 +52,13 @@ interface MultiAccountVault {
  * Multiwarden: an account whose vault can be read.
  *
  * @property userId The account's user ID.
- * @property email The account's email address, used to label its items.
+ * @property email The account's email address, used to label its items when it has no [name].
  * @property isPremium Whether the account has premium features, such as TOTP.
+ * @property name The user's own name for the account, if it has one.
  */
 data class MultiwardenAccount(
     val userId: String,
     val email: String,
     val isPremium: Boolean,
+    val name: String? = null,
 )

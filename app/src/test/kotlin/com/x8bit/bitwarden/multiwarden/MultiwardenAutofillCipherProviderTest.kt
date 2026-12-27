@@ -80,6 +80,22 @@ class MultiwardenAutofillCipherProviderTest {
     }
 
     @Test
+    fun `isVaultLocked should be true when the only unlocked account is left out`() = runTest {
+        autofillCipherProvider = AutofillCipherProviderImpl(
+            authRepository = authRepository,
+            cipherMatchingManager = cipherMatchingManager,
+            vaultRepository = vaultRepository,
+            policyManager = policyManager,
+            multiAccountVault = multiAccountVault,
+            multiwardenAutofillAccounts = mockk {
+                every { isSuggested(userId = OTHER_USER_ID) } returns false
+            },
+        )
+
+        assertTrue(autofillCipherProvider.isVaultLocked())
+    }
+
+    @Test
     fun `isVaultLocked should be true when no account is unlocked`() = runTest {
         every { multiAccountVault.otherUnlockedAccounts() } returns emptyList()
 

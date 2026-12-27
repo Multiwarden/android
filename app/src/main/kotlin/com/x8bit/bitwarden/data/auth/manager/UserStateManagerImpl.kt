@@ -25,6 +25,9 @@ import com.x8bit.bitwarden.data.platform.manager.PolicyManager
 import com.x8bit.bitwarden.data.platform.manager.model.FirstTimeState
 import com.x8bit.bitwarden.data.vault.manager.VaultLockManager
 import com.x8bit.bitwarden.data.vault.repository.model.VaultUnlockData
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountOptions
+import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
+import com.x8bit.bitwarden.multiwarden.withMultiwardenNames
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -44,7 +47,11 @@ class UserStateManagerImpl(
     vaultLockManager: VaultLockManager,
     private val policyManager: PolicyManager,
     dispatcherManager: DispatcherManager,
+    // Multiwarden: the user's own names for the accounts.
+    multiwardenSettings: MultiwardenSettings? = null,
 ) : UserStateManager {
+    private val multiwardenAccountOptionsFlow: StateFlow<Map<String, MultiwardenAccountOptions>> =
+        multiwardenSettings?.accountOptionsFlow ?: MutableStateFlow(emptyMap())
     private val unconfinedScope = CoroutineScope(dispatcherManager.unconfined)
 
     //region Pending Account Addition
@@ -94,6 +101,7 @@ class UserStateManagerImpl(
             mutableUserStateTransactionCountStateFlow,
             vaultLockManager.isActiveUserUnlockingFlow,
         ),
+        multiwardenAccountOptionsFlow,
     ) { array ->
         val userStateJson = array[0] as UserStateJson?
         val userAccountTokens = array[1] as List<UserAccountTokens>
@@ -116,6 +124,10 @@ class UserStateManagerImpl(
             firstTimeState = firstTimeState,
             getUserPolicies = ::existingPolicies,
         )
+            // Multiwarden: the user's own names for the accounts.
+            ?.withMultiwardenNames(
+                accountOptions = array[9] as Map<String, MultiwardenAccountOptions>,
+            )
     }
         .filterNot {
             mutableHasPendingAccountDeletionStateFlow.value ||
@@ -139,7 +151,9 @@ class UserStateManagerImpl(
                     isDeviceTrustedProvider = ::isDeviceTrusted,
                     firstTimeState = firstTimeActionManager.currentOrDefaultUserFirstTimeState,
                     getUserPolicies = ::existingPolicies,
-                ),
+                )
+                // Multiwarden: the user's own names for the accounts.
+                ?.withMultiwardenNames(accountOptions = multiwardenAccountOptionsFlow.value),
         )
 
     override suspend fun <T> userStateTransaction(block: suspend () -> T): T {

@@ -63,6 +63,7 @@ data class UserState(
      * @property vaultUnlockType The mechanism by which the user's vault may be unlocked.
      * @property isUsingKeyConnector Indicates if the account is currently using a key connector.
      * @property creationDate The date the account was created, if available.
+     * @property multiwardenName Multiwarden: the user's own name for the account, if it has one.
      */
     data class Account(
         val userId: String,
@@ -86,7 +87,14 @@ data class UserState(
         val firstTimeState: FirstTimeState,
         val isExportable: Boolean,
         val creationDate: Instant?,
+        // Multiwarden: only on this device (see MultiwardenAccountOptions.kt).
+        val multiwardenName: String? = null,
     ) {
+        /**
+         * Multiwarden: how the app names the account.
+         */
+        val multiwardenLabel: String get() = multiwardenName ?: email
+
         /**
          * Indicates that the user does or does not have a means to manually unlock the vault.
          */

@@ -370,11 +370,11 @@ private fun List<OtherVault>.ownersOfOthersThan(
 }
 
 /**
- * How the combined vault names an account: the part of its email address before the "@", as in
- * Multiwarden's browser extension and desktop app.
+ * How the combined vault names an account: its own name or else the part of its email address
+ * before the "@", as in Multiwarden's browser extension and desktop app.
  */
 internal val MultiwardenAccount.label: String
-    get() = email.substringBefore("@")
+    get() = name ?: email.substringBefore("@")
 
 private fun CipherListView.withAccountLabel(label: String?): CipherListView {
     if (label.isNullOrBlank()) return this
@@ -431,7 +431,12 @@ private data class Accounts(
 private fun UserState?.toAccounts(): Accounts {
     if (this == null) return Accounts(active = null, others = emptyList())
     val accountsByMultiwarden = accounts.map {
-        it to MultiwardenAccount(userId = it.userId, email = it.email, isPremium = it.isPremium)
+        it to MultiwardenAccount(
+            userId = it.userId,
+            email = it.email,
+            isPremium = it.isPremium,
+            name = it.multiwardenName,
+        )
     }
     return Accounts(
         active = accountsByMultiwarden.firstOrNull { it.first.userId == activeUserId }?.second,
