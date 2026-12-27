@@ -254,6 +254,8 @@ private fun account(
 ): UserState.Account = mockk {
     every { this@mockk.userId } returns userId
     every { email } returns "$userId@example.com"
+    every { multiwardenLabel } returns "$userId@example.com"
+    every { multiwardenName } returns null
     every { this@mockk.isVaultUnlocked } returns isVaultUnlocked
     every { this@mockk.isLoggedIn } returns isLoggedIn
     every { this@mockk.isPremium } returns isPremium
