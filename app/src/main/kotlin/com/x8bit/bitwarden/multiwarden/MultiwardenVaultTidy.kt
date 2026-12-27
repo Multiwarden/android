@@ -1,5 +1,6 @@
 package com.x8bit.bitwarden.multiwarden
 
+import com.bitwarden.vault.CipherRepromptType
 import com.bitwarden.vault.CipherType
 import com.bitwarden.vault.CipherView
 import com.bitwarden.vault.LoginUriView
@@ -26,14 +27,35 @@ data class DuplicateGroup(
  * Multiwarden: how to merge a [DuplicateGroup].
  *
  * @property keep The copy that stays: the most recently changed one in its account.
- * @property uris The websites of the kept copy after the merge.
  * @property remove The copies that move to the trash, all in the kept copy's account.
  */
 data class MergePlan(
     val keep: OwnedCipher,
-    val uris: List<LoginUriView>,
     val remove: List<OwnedCipher>,
-)
+) {
+    /**
+     * The kept copy after the merge: with the websites of the others and how those are matched, and
+     * with their folder, favorite and master password prompt if it doesn't have them. The kept
+     * copy's own settings win.
+     */
+    val merged: CipherView
+        get() {
+            val removed = remove.map { it.cipher }
+            return keep.cipher.copy(
+                login = keep.cipher.login?.copy(
+                    uris = keep.cipher.login?.uris.mergedWith(
+                        others = removed.flatMap { it.login?.uris.orEmpty() },
+                    ),
+                ),
+                folderId = keep.cipher.folderId ?: removed.firstNotNullOfOrNull { it.folderId },
+                favorite = keep.cipher.favorite || removed.any { it.favorite },
+                reprompt = removed
+                    .firstOrNull { it.reprompt == CipherRepromptType.PASSWORD }
+                    ?.reprompt
+                    ?: keep.cipher.reprompt,
+            )
+        }
+}
 
 /**
  * The logins that exist more than once, across accounts, by website and username.
@@ -56,8 +78,9 @@ fun List<OwnedCipher>.findDuplicateGroups(): List<DuplicateGroup> =
  * merged; those in an organization are left alone.
  *
  * A copy never moves to the trash when that would lose something: a different password, a passkey,
- * an authenticator key, notes, custom fields or attachments. The date an item was changed says
- * nothing about which password is the current one, since editing a note moves it too.
+ * an authenticator key, notes, custom fields, attachments or an earlier password. What the kept
+ * copy can take over doesn't stand in the way, see [MergePlan.merged]. The date an item was changed
+ * says nothing about which password is the current one, since editing a note moves it too.
  */
 fun DuplicateGroup.toMergePlanOrNull(): MergePlan? =
     items
@@ -71,7 +94,7 @@ fun DuplicateGroup.toMergePlanOrNull(): MergePlan? =
                 .drop(n = 1)
                 .filter { it.cipher.hasNothingToLoseTo(other = keep.cipher) }
                 .takeIf { it.isNotEmpty() }
-                ?.let { keep.mergePlan(remove = it) }
+                ?.let { MergePlan(keep = keep, remove = it) }
         }
 
 /**
@@ -107,24 +130,20 @@ fun CipherView.siteAndUsernameOrNull(): Pair<String, String>? {
     return if (site == null || username.isEmpty()) null else site to username
 }
 
-private fun OwnedCipher.mergePlan(remove: List<OwnedCipher>): MergePlan {
-    val keep = this
-    val ownUris = keep.cipher.login?.uris.orEmpty()
-    val addedUris = remove
-        .flatMap { it.cipher.login?.uris.orEmpty() }
+private fun List<LoginUriView>?.mergedWith(others: List<LoginUriView>): List<LoginUriView> =
+    others
         .filter { !it.uri.isNullOrBlank() }
-        // The added websites use the default match detection.
-        .map { LoginUriView(uri = it.uri?.trim(), match = null, uriChecksum = null) }
-    return MergePlan(
-        keep = keep,
-        uris = ownUris + addedUris
-            .distinctBy { it.uri?.lowercase() }
-            .filter { added ->
-                ownUris.none { it.uri?.trim().equals(added.uri, ignoreCase = true) }
-            },
-        remove = remove,
-    )
-}
+        .fold(initial = orEmpty()) { uris, other ->
+            val address = other.uri?.trim()
+            val index = uris.indexOfFirst { it.uri?.trim().equals(address, ignoreCase = true) }
+            when {
+                index < 0 -> uris + other.copy(uri = address, uriChecksum = null)
+                uris[index].match != null -> uris
+                else -> uris.mapIndexed { i, uri ->
+                    if (i == index) uri.copy(match = other.match) else uri
+                }
+            }
+        }
 
 private val OwnedCipher.isActiveLogin: Boolean
     get() = cipher.type == CipherType.LOGIN &&
@@ -155,12 +174,15 @@ private val PORT_REGEX: Regex =
 private fun CipherView.hasNothingToLoseTo(other: CipherView): Boolean {
     val hasOtherPassword = !login?.password.isNullOrEmpty() &&
         login?.password != other.login?.password
+    val otherPasswords = other.passwordHistory.orEmpty().map { it.password } +
+        listOfNotNull(other.login?.password)
     return !hasOtherPassword &&
         login?.fido2Credentials.isNullOrEmpty() &&
         login?.totp.isBlankOrEqualTo(other.login?.totp) &&
         notes.isBlankOrEqualTo(other.notes) &&
         attachments.isNullOrEmpty() &&
-        other.fields.orEmpty().containsAll(fields.orEmpty())
+        other.fields.orEmpty().containsAll(fields.orEmpty()) &&
+        passwordHistory.orEmpty().all { it.password in otherPasswords }
 }
 
 private fun String?.isBlankOrEqualTo(other: String?): Boolean =

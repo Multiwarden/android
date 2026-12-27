@@ -164,6 +164,8 @@ object MultiwardenModule {
         vaultRepository: VaultRepository,
         vaultDiskSource: VaultDiskSource,
         vaultSdkSource: VaultSdkSource,
+        ciphersService: CiphersService,
+        environmentRepository: EnvironmentRepository,
         activeAccount: MultiwardenActiveAccount,
         dispatcherManager: DispatcherManager,
     ): MultiwardenTidyVault =
@@ -172,6 +174,8 @@ object MultiwardenModule {
             vaultRepository = vaultRepository,
             vaultDiskSource = vaultDiskSource,
             vaultSdkSource = vaultSdkSource,
+            ciphersService = ciphersService,
+            environmentRepository = environmentRepository,
             activeAccount = activeAccount,
             dispatcherManager = dispatcherManager,
         )

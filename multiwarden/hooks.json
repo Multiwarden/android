@@ -139,6 +139,22 @@
     "markers": 6,
     "references": 20
   },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/accountsecurity/deleteaccount/DeleteAccountScreen.kt": {
+    "markers": 2,
+    "references": 8
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/accountsecurity/deleteaccount/DeleteAccountViewModel.kt": {
+    "markers": 9,
+    "references": 37
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/accountsecurity/deleteaccountconfirmation/DeleteAccountConfirmationScreen.kt": {
+    "markers": 1,
+    "references": 5
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/accountsecurity/deleteaccountconfirmation/DeleteAccountConfirmationViewModel.kt": {
+    "markers": 5,
+    "references": 19
+  },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/autofill/blockautofill/util/StringExtensions.kt": {
     "markers": 1,
     "references": 1

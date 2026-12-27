@@ -10,6 +10,8 @@ import com.bitwarden.ui.util.asText
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.DeleteAccountResult
 import com.x8bit.bitwarden.data.auth.repository.model.ValidatePasswordResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
+import com.x8bit.bitwarden.multiwarden.MultiwardenDeleteAccounts
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
@@ -30,24 +32,41 @@ private const val SUCCESS_DIALOG_DELAY = 550L
 @HiltViewModel
 class DeleteAccountViewModel @Inject constructor(
     private val authRepository: AuthRepository,
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
+    // Multiwarden: works in the account that is chosen to be deleted.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<DeleteAccountState, DeleteAccountEvent, DeleteAccountAction>(
     initialState = savedStateHandle[KEY_STATE] ?: run {
         val account = requireNotNull(authRepository.userStateFlow.value).activeAccount
+        // Multiwarden: the combined vault doesn't show which account is active, so it asks.
+        val multiwardenAccounts = multiwardenActiveAccount
+            .newItemAccounts(isAutofillSave = false)
+            ?.let { MultiwardenDeleteAccounts(accounts = it.accounts) }
         DeleteAccountState(
             dialog = null,
             isUnlockWithPasswordEnabled = account.hasMasterPassword,
-            isUserManagedByOrganization = account
-                .organizations
-                .any { it.userIsClaimedByOrganization },
+            isUserManagedByOrganization = multiwardenAccounts == null &&
+                account
+                    .organizations
+                    .any { it.userIsClaimedByOrganization },
+            multiwardenAccounts = multiwardenAccounts,
         )
     },
 ) {
 
     init {
+        // Multiwarden: a restored screen continues in the account that was chosen on it.
+        state.multiwardenAccounts?.selectedUserId?.let { selectMultiwardenAccount(userId = it) }
         stateFlow
             .onEach { savedStateHandle[KEY_STATE] = it }
             .launchIn(viewModelScope)
+    }
+
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.release(holder = savedStateHandle)
+        super.onCleared()
     }
 
     override fun handleAction(action: DeleteAccountAction) {
@@ -62,6 +81,38 @@ class DeleteAccountViewModel @Inject constructor(
             is DeleteAccountAction.DeleteAccountConfirmDialogClick -> {
                 handleDeleteAccountConfirmDialogClick(action)
             }
+
+            // Multiwarden: the account to delete.
+            is DeleteAccountAction.MultiwardenAccountSelect -> {
+                selectMultiwardenAccount(userId = action.userId)
+            }
+        }
+    }
+
+    /**
+     * Multiwarden: continues in the account with the given [userId], or without a choice when that
+     * account is locked or gone by now.
+     */
+    private fun selectMultiwardenAccount(userId: String) {
+        val account = authRepository
+            .userStateFlow
+            .value
+            ?.accounts
+            ?.firstOrNull { it.userId == userId }
+            ?.takeIf {
+                multiwardenActiveAccount.hold(holder = savedStateHandle, userId = userId)
+            }
+        mutableStateFlow.update { currentState ->
+            currentState.copy(
+                isUnlockWithPasswordEnabled = account?.hasMasterPassword == true,
+                isUserManagedByOrganization = account
+                    ?.organizations
+                    .orEmpty()
+                    .any { it.userIsClaimedByOrganization },
+                multiwardenAccounts = currentState
+                    .multiwardenAccounts
+                    ?.copy(selectedUserId = account?.userId),
+            )
         }
     }
 
@@ -171,7 +222,14 @@ data class DeleteAccountState(
     val dialog: DeleteAccountDialog?,
     val isUnlockWithPasswordEnabled: Boolean,
     val isUserManagedByOrganization: Boolean,
+    // Multiwarden: the accounts to choose from, when there is a choice.
+    val multiwardenAccounts: MultiwardenDeleteAccounts? = null,
 ) : Parcelable {
+    /**
+     * Multiwarden: whether it is clear which account to delete.
+     */
+    val multiwardenIsAccountChosen: Boolean
+        get() = multiwardenAccounts == null || multiwardenAccounts.selectedUserId != null
 
     /**
      * Displays a dialog.
@@ -252,6 +310,13 @@ sealed class DeleteAccountAction {
      * The user has clicked to dismiss the dialog.
      */
     data object DismissDialog : DeleteAccountAction()
+
+    /**
+     * Multiwarden: the user chose the account with the given [userId].
+     */
+    data class MultiwardenAccountSelect(
+        val userId: String,
+    ) : DeleteAccountAction()
 
     /**
      * Models actions that the [DeleteAccountViewModel] itself might send.

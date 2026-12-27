@@ -10,6 +10,8 @@ import com.bitwarden.ui.util.asText
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.DeleteAccountResult
 import com.x8bit.bitwarden.data.auth.repository.model.RequestOtpResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
+import com.x8bit.bitwarden.multiwarden.MultiwardenNewItemAccounts
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -23,10 +25,14 @@ private const val KEY_STATE = "state"
 /**
  * View model for the [DeleteAccountConfirmationScreen].
  */
+@Suppress("TooManyFunctions")
 @HiltViewModel
 class DeleteAccountConfirmationViewModel @Inject constructor(
     private val authRepository: AuthRepository,
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
+    // Multiwarden: works in the account that was chosen to be deleted.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<
     DeleteAccountConfirmationState,
     DeleteAccountConfirmationEvent,
@@ -35,6 +41,10 @@ class DeleteAccountConfirmationViewModel @Inject constructor(
     initialState = savedStateHandle[KEY_STATE] ?: DeleteAccountConfirmationState(
         verificationCode = "",
         dialog = null,
+        // Multiwarden: the previous screen made the chosen account the active one.
+        multiwardenAccount = multiwardenActiveAccount
+            .newItemAccounts(isAutofillSave = false)
+            ?.run { accounts.firstOrNull { it.userId == selectedUserId } },
     ),
 ) {
 
@@ -42,7 +52,21 @@ class DeleteAccountConfirmationViewModel @Inject constructor(
         stateFlow
             .onEach { savedStateHandle[KEY_STATE] = it }
             .launchIn(viewModelScope)
-        viewModelScope.launch { authRepository.requestOneTimePasscode() }
+        // Multiwarden: never goes on with another account than the one it shows.
+        val isInAccount = state.multiwardenAccount?.let {
+            multiwardenActiveAccount.hold(holder = savedStateHandle, userId = it.userId)
+        } != false
+        if (isInAccount) {
+            viewModelScope.launch { authRepository.requestOneTimePasscode() }
+        } else {
+            sendEvent(DeleteAccountConfirmationEvent.NavigateBack)
+        }
+    }
+
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.release(holder = savedStateHandle)
+        super.onCleared()
     }
 
     override fun handleAction(action: DeleteAccountConfirmationAction) {
@@ -177,6 +201,8 @@ class DeleteAccountConfirmationViewModel @Inject constructor(
 data class DeleteAccountConfirmationState(
     val verificationCode: String,
     val dialog: DeleteAccountConfirmationDialog?,
+    // Multiwarden: the account to delete, when it was chosen in the combined vault.
+    val multiwardenAccount: MultiwardenNewItemAccounts.Account? = null,
 ) : Parcelable {
 
     /**

@@ -38,6 +38,7 @@ import com.bitwarden.ui.platform.components.util.rememberVectorPainter
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.platform.theme.BitwardenTheme
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenDeleteAccountName
 
 /**
  * Displays the delete account confirmation screen.
@@ -123,6 +124,8 @@ private fun DeleteAccountConfirmationContent(
         modifier = modifier
             .verticalScroll(rememberScrollState()),
     ) {
+        // Multiwarden: which account is deleted, in the combined vault.
+        state.multiwardenAccount?.let { MultiwardenDeleteAccountName(account = it) }
         Text(
             text = stringResource(id = BitwardenString.a_verification_code_was_sent_to_your_email),
             textAlign = TextAlign.Start,

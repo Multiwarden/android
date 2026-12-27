@@ -44,6 +44,7 @@ import com.bitwarden.ui.platform.components.util.rememberVectorPainter
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.platform.theme.BitwardenTheme
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenDeleteAccountPicker
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenMasterPasswordDialog
 
 /**
@@ -113,6 +114,19 @@ fun DeleteAccountScreen(
                 .verticalScroll(rememberScrollState()),
         ) {
             Spacer(modifier = Modifier.height(16.dp))
+            // Multiwarden: the account to delete, in the combined vault.
+            state.multiwardenAccounts?.let { accounts ->
+                MultiwardenDeleteAccountPicker(
+                    accounts = accounts,
+                    onAccountSelect = {
+                        viewModel.trySendAction(DeleteAccountAction.MultiwardenAccountSelect(it))
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .standardHorizontalMargin(),
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+            }
             if (state.isUserManagedByOrganization) {
                 WarningMessageCard(
                     headerText = stringResource(id = BitwardenString.cannot_delete_your_account),
@@ -140,6 +154,8 @@ fun DeleteAccountScreen(
                         viewModel.trySendAction(DeleteAccountAction.DeleteAccountClick)
                     },
                     isUnlockWithPasswordEnabled = state.isUnlockWithPasswordEnabled,
+                    // Multiwarden: not before an account is chosen.
+                    isEnabled = state.multiwardenIsAccountChosen,
                     modifier = Modifier
                         .testTag("DELETE ACCOUNT")
                         .fillMaxWidth()
@@ -165,6 +181,7 @@ private fun DeleteAccountButton(
     onDeleteAccountConfirmDialogClick: (masterPassword: String) -> Unit,
     onDeleteAccountClick: () -> Unit,
     isUnlockWithPasswordEnabled: Boolean,
+    isEnabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
     var showPasswordDialog by remember { mutableStateOf(false) }
@@ -187,6 +204,7 @@ private fun DeleteAccountButton(
                 onDeleteAccountClick()
             }
         },
+        isEnabled = isEnabled,
         modifier = modifier,
     )
 }
