@@ -12,14 +12,19 @@ private const val LABEL_SEPARATOR: String = " · "
  * unlocked account, labelling each item with its account when more than one account is unlocked.
  *
  * @param activeUserId The active account's user ID, or `null` when there is none.
+ * @param autofillAccounts Leaves accounts out and puts the last used one first.
+ * @param uri The website or app the items are for, when it is known.
  * @param load Loads the items of one account; it is given that account's user ID.
  */
 suspend fun <T : AutofillCipher> MultiAccountVault.autofillCiphersOfAllAccounts(
     activeUserId: String?,
+    autofillAccounts: MultiwardenAutofillAccounts? = null,
+    uri: String? = null,
     load: suspend (userId: String) -> List<T>,
 ): List<T> {
     val userIds = listOfNotNull(activeUserId) + otherUnlockedAccounts().map { it.userId }
-    return userIds.flatMap { userId ->
+    val suggestedUserIds = autofillAccounts?.inOrder(userIds = userIds, uri = uri) ?: userIds
+    return suggestedUserIds.flatMap { userId ->
         val label = accountLabelOrNull(userId = userId)
         load(userId).map { it.withAccountLabel(label = label) }
     }

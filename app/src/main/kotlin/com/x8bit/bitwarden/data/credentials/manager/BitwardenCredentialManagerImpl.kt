@@ -46,6 +46,7 @@ import com.x8bit.bitwarden.data.vault.datasource.sdk.util.toAndroidAttestationRe
 import com.x8bit.bitwarden.data.vault.datasource.sdk.util.toAndroidFido2PublicKeyCredential
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenAutofillAccounts
 import com.x8bit.bitwarden.multiwarden.MultiwardenFido2CredentialStore
 import com.x8bit.bitwarden.multiwarden.withPasskeyAccountLabel
 import com.x8bit.bitwarden.multiwarden.withPasswordAccountLabel
@@ -71,6 +72,7 @@ class BitwardenCredentialManagerImpl(
     private val dispatcherManager: DispatcherManager,
     // Multiwarden: passkeys and passwords of the other unlocked accounts.
     private val multiAccountVault: MultiAccountVault? = null,
+    private val multiwardenAutofillAccounts: MultiwardenAutofillAccounts? = null,
 ) : BitwardenCredentialManager,
     Fido2CredentialStore by fido2CredentialStore {
 
@@ -252,8 +254,11 @@ class BitwardenCredentialManagerImpl(
         credentialStore: Fido2CredentialStore,
         isUserVerified: Boolean,
     ): Result<List<CredentialEntry>> {
+        // Multiwarden: an account can be left out, except for a passkey the website asks for.
+        val isSuggested = multiwardenAutofillAccounts?.isSuggested(userId = userId) != false
         val passwordCredentialResult = getCredentialsRequest
             .callingAppInfo
+            ?.takeIf { isSuggested }
             ?.packageName
             ?.let { packageName ->
                 getCredentialsRequest
@@ -275,6 +280,7 @@ class BitwardenCredentialManagerImpl(
                 userId = userId,
                 credentialStore = credentialStore,
                 isUserVerified = isUserVerified,
+                isSuggested = isSuggested,
             )
             .onFailure { Timber.e(it, "Failed to get FIDO 2 credential entries.") }
 
@@ -293,6 +299,7 @@ class BitwardenCredentialManagerImpl(
         userId: String,
         credentialStore: Fido2CredentialStore,
         isUserVerified: Boolean,
+        isSuggested: Boolean,
     ): Result<List<CredentialEntry>> {
         if (this.isEmpty()) return emptyList<CredentialEntry>().asSuccess()
         val assertionOptions = this
@@ -318,6 +325,10 @@ class BitwardenCredentialManagerImpl(
                     ?.map { it.id }
                     .orEmpty()
             }
+        // Multiwarden: the website doesn't ask for a passkey of this account.
+        if (!isSuggested && allowedCredentials.isEmpty()) {
+            return emptyList<CredentialEntry>().asSuccess()
+        }
 
         val discoveredCredentials = relyingPartyIds
             .flatMap { relyingPartyId ->

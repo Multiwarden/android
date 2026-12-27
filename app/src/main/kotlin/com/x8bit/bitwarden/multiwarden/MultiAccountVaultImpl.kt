@@ -35,7 +35,7 @@ class MultiAccountVaultImpl(
             .value
             ?.accounts
             ?.firstOrNull { it.userId == userId }
-            ?.email
+            ?.multiwardenLabel
     }
 
     override suspend fun getCipherListViews(userId: String): List<CipherListView>? {
@@ -92,5 +92,10 @@ class MultiAccountVaultImpl(
         otherUnlockedAccounts().any { it.userId == userId }
 
     private fun UserState.Account.toMultiwardenAccount(): MultiwardenAccount =
-        MultiwardenAccount(userId = userId, email = email, isPremium = isPremium)
+        MultiwardenAccount(
+            userId = userId,
+            email = email,
+            isPremium = isPremium,
+            name = multiwardenName,
+        )
 }

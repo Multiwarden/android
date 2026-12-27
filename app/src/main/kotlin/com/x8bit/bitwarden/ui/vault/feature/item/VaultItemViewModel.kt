@@ -157,6 +157,11 @@ class VaultItemViewModel @AssistedInject constructor(
             savedStateHandle[KEY_HAS_SHOWN_CREATED_SNACKBAR] = value
         }
 
+    /**
+     * Multiwarden: the account the item belongs to.
+     */
+    private val multiwardenOwnerId: String? = authRepository.userStateFlow.value?.activeUserId
+
     //region Initialization and Overrides
     init {
         organizationEventManager.trackEvent(
@@ -1504,6 +1509,8 @@ class VaultItemViewModel @AssistedInject constructor(
         // Leave the current data alone if there is no UserState; we are in the process of logging
         // out.
         val userState = action.userState ?: return
+        // Multiwarden: the item is being copied to another account, which is active for a moment.
+        if (multiwardenOwnerId != null && userState.activeUserId != multiwardenOwnerId) return
 
         when (val vaultDataState = action.vaultDataState) {
             is DataState.Error -> {

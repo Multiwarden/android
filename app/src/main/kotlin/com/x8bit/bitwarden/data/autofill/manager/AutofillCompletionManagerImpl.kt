@@ -16,6 +16,7 @@ import com.x8bit.bitwarden.data.autofill.util.toAutofillCipherProvider
 import com.x8bit.bitwarden.data.platform.manager.event.OrganizationEventManager
 import com.x8bit.bitwarden.data.platform.manager.model.OrganizationEvent
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenAutofillAccounts
 import com.x8bit.bitwarden.multiwarden.MultiwardenLastUsed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -35,6 +36,7 @@ class AutofillCompletionManagerImpl(
     // Multiwarden: items can come from any unlocked account.
     private val multiAccountVault: MultiAccountVault,
     private val multiwardenLastUsed: MultiwardenLastUsed? = null,
+    private val multiwardenAutofillAccounts: MultiwardenAutofillAccounts? = null,
 ) : AutofillCompletionManager {
     private val mainScope = CoroutineScope(dispatcherManager.main)
 
@@ -84,6 +86,13 @@ class AutofillCompletionManagerImpl(
             val resultIntent = createAutofillSelectionResultIntent(dataset)
             Timber.d("Autofill success")
             activity.setResultAndFinish(resultIntent = resultIntent)
+            // Multiwarden: the next suggestions here start with the account of this item.
+            multiwardenAutofillAccounts?.rememberFill(
+                uri = autofillRequest.uri,
+                userId = cipherView.id
+                    ?.let { multiAccountVault.findOtherOwner(cipherId = it) }
+                    ?.userId,
+            )
             cipherView.id
                 // Multiwarden: for the "Recently used" order, whichever account the item is in.
                 ?.also { multiwardenLastUsed?.markUsed(cipherId = it) }

@@ -3,8 +3,12 @@ package com.x8bit.bitwarden.multiwarden.di
 import android.content.SharedPreferences
 import com.bitwarden.core.data.manager.dispatcher.DispatcherManager
 import com.bitwarden.data.datasource.disk.di.UnencryptedPreferences
+import com.bitwarden.data.manager.file.FileManager
+import com.bitwarden.network.service.CiphersService
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
+import com.x8bit.bitwarden.data.platform.manager.PolicyManager
 import com.x8bit.bitwarden.data.platform.manager.ResourceCacheManager
+import com.x8bit.bitwarden.data.platform.repository.EnvironmentRepository
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
@@ -13,6 +17,7 @@ import com.x8bit.bitwarden.multiwarden.MultiAccountVaultImpl
 import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccountImpl
+import com.x8bit.bitwarden.multiwarden.MultiwardenAutofillAccounts
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVaultImpl
 import com.x8bit.bitwarden.multiwarden.MultiwardenHealthChecker
@@ -21,6 +26,7 @@ import com.x8bit.bitwarden.multiwarden.MultiwardenSaveAccounts
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettingsImpl
 import com.x8bit.bitwarden.multiwarden.MultiwardenTidyVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenTransfer
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -108,6 +114,44 @@ object MultiwardenModule {
             resourceCacheManager = resourceCacheManager,
             sharedPreferences = sharedPreferences,
             json = json,
+        )
+
+    @Provides
+    @Singleton
+    fun providesMultiwardenAutofillAccounts(
+        authRepository: AuthRepository,
+        settings: MultiwardenSettings,
+        saveAccounts: MultiwardenSaveAccounts,
+    ): MultiwardenAutofillAccounts =
+        MultiwardenAutofillAccounts(
+            authRepository = authRepository,
+            settings = settings,
+            saveAccounts = saveAccounts,
+        )
+
+    @Provides
+    @Singleton
+    fun providesMultiwardenTransfer(
+        authRepository: AuthRepository,
+        vaultRepository: VaultRepository,
+        ciphersService: CiphersService,
+        vaultSdkSource: VaultSdkSource,
+        fileManager: FileManager,
+        policyManager: PolicyManager,
+        environmentRepository: EnvironmentRepository,
+        activeAccount: MultiwardenActiveAccount,
+        dispatcherManager: DispatcherManager,
+    ): MultiwardenTransfer =
+        MultiwardenTransfer(
+            authRepository = authRepository,
+            vaultRepository = vaultRepository,
+            ciphersService = ciphersService,
+            vaultSdkSource = vaultSdkSource,
+            fileManager = fileManager,
+            policyManager = policyManager,
+            environmentRepository = environmentRepository,
+            activeAccount = activeAccount,
+            dispatcherManager = dispatcherManager,
         )
 
     @Provides

@@ -30,6 +30,40 @@ class MultiwardenSettingsTest {
     }
 
     @Test
+    fun `suggesting the last used account first should be on until it is turned off`() {
+        val settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
+        assertTrue(settings.preferLastUsedAccountFlow.value)
+
+        settings.setPreferLastUsedAccount(isPreferred = false)
+
+        assertFalse(
+            MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
+                .preferLastUsedAccountFlow
+                .value,
+        )
+    }
+
+    @Test
+    fun `account options should be remembered until they are the defaults again`() {
+        MultiwardenSettingsImpl(sharedPreferences = sharedPreferences).setAccountOptions(
+            userId = "1",
+            options = MultiwardenAccountOptions(name = " Work ", isSuggested = false),
+        )
+
+        val settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
+        assertEquals(
+            mapOf("1" to MultiwardenAccountOptions(name = "Work", isSuggested = false)),
+            settings.accountOptionsFlow.value,
+        )
+
+        settings.setAccountOptions(userId = "1", options = MultiwardenAccountOptions(name = ""))
+        assertEquals(
+            emptyMap<String, MultiwardenAccountOptions>(),
+            settings.accountOptionsFlow.value,
+        )
+    }
+
+    @Test
     fun `the list options should be remembered`() {
         val settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences)
         assertEquals(

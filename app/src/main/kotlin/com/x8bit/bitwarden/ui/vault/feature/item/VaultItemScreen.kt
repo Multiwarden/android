@@ -41,6 +41,9 @@ import com.bitwarden.ui.platform.manager.IntentManager
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.util.asText
+import com.x8bit.bitwarden.multiwarden.ui.transfer.MultiwardenTransferDialogs
+import com.x8bit.bitwarden.multiwarden.ui.transfer.MultiwardenTransferViewModel
+import com.x8bit.bitwarden.multiwarden.ui.transfer.multiwardenTransferMenuItemOrNull
 import com.x8bit.bitwarden.ui.platform.composition.util.vfo1Foundation
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
 import com.x8bit.bitwarden.ui.platform.util.ScreenTags
@@ -71,6 +74,8 @@ fun VaultItemScreen(
     onNavigateToPasswordHistory: (vaultItemId: String) -> Unit,
     onNavigateToPreviewAttachment: (route: VaultUnlockedGraph.PreviewAttachmentRoute) -> Unit,
     onNavigateToPlan: () -> Unit,
+    // Multiwarden: "Copy or move to account".
+    multiwardenTransferViewModel: MultiwardenTransferViewModel? = null,
 ) {
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
     val fileChooserLauncher = intentManager.getActivityResultLauncher { activityResult ->
@@ -159,6 +164,12 @@ fun VaultItemScreen(
         },
     )
 
+    // Multiwarden: "Copy or move to account".
+    MultiwardenTransferDialogs(
+        viewModel = multiwardenTransferViewModel,
+        onNavigateBack = onNavigateBack,
+    )
+
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     BitwardenScaffold(
         modifier = Modifier
@@ -220,6 +231,12 @@ fun VaultItemScreen(
                                     state.isCipherInCollection ||
                                         !state.hasOrganizations
                                 },
+                            // Multiwarden: "Copy or move to account".
+                            multiwardenTransferMenuItemOrNull(
+                                viewModel = multiwardenTransferViewModel,
+                                itemId = state.vaultItemId,
+                            )
+                                .takeUnless { state.isCipherDeleted },
                             OverflowMenuItemData(
                                 text = stringResource(
                                     id = vfo1Foundation(

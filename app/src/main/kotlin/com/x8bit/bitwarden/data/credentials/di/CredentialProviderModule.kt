@@ -31,6 +31,7 @@ import com.x8bit.bitwarden.data.platform.manager.ciphermatching.CipherMatchingMa
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenAutofillAccounts
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -83,6 +84,7 @@ object CredentialProviderModule {
         passkeyAttestationOptionsSanitizer: PasskeyAttestationOptionsSanitizer,
         // Multiwarden: passkeys and passwords of the other unlocked accounts.
         multiAccountVault: MultiAccountVault,
+        multiwardenAutofillAccounts: MultiwardenAutofillAccounts,
     ): BitwardenCredentialManager =
         BitwardenCredentialManagerImpl(
             vaultSdkSource = vaultSdkSource,
@@ -94,6 +96,7 @@ object CredentialProviderModule {
             passkeyAttestationOptionsSanitizer = passkeyAttestationOptionsSanitizer,
             dispatcherManager = dispatcherManager,
             multiAccountVault = multiAccountVault,
+            multiwardenAutofillAccounts = multiwardenAutofillAccounts,
         )
 
     @Provides

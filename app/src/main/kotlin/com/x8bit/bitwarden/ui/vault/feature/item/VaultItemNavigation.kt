@@ -31,6 +31,8 @@ fun EntryProviderScope<VaultUnlockedGraph>.vaultItemDestination(
             onNavigateToPasswordHistory = onNavigateToPasswordHistory,
             onNavigateToPreviewAttachment = onNavigateToPreviewAttachment,
             onNavigateToPlan = onNavigateToPlan,
+            // Multiwarden: "Copy or move to account".
+            multiwardenTransferViewModel = hiltViewModel(),
         )
     }
 }

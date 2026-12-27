@@ -10,7 +10,6 @@ import io.mockk.verify
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -27,23 +26,10 @@ class MultiwardenPremiumStateManagerTest {
         every { dismissPremiumUpgradeBanner() } just runs
     }
     private val mutableHidePremiumNoticesFlow = MutableStateFlow(false)
-    private val mutableRememberSaveAccountFlow = MutableStateFlow(true)
-    private val mutableListOptionsFlow =
-        MutableStateFlow(MultiwardenListOptions())
-    private val settings = object : MultiwardenSettings {
-        override val hidePremiumNoticesFlow: StateFlow<Boolean> = mutableHidePremiumNoticesFlow
-        override fun setHidePremiumNotices(isHidden: Boolean) {
-            mutableHidePremiumNoticesFlow.value = isHidden
-        }
-
-        override val rememberSaveAccountFlow: StateFlow<Boolean> = mutableRememberSaveAccountFlow
-        override fun setRememberSaveAccount(isRemembered: Boolean) {
-            mutableRememberSaveAccountFlow.value = isRemembered
-        }
-
-        override val listOptionsFlow: StateFlow<MultiwardenListOptions> = mutableListOptionsFlow
-        override fun setListOptions(listOptions: MultiwardenListOptions) {
-            mutableListOptionsFlow.value = listOptions
+    private val settings: MultiwardenSettings = mockk {
+        every { hidePremiumNoticesFlow } returns mutableHidePremiumNoticesFlow
+        every { setHidePremiumNotices(any()) } answers {
+            mutableHidePremiumNoticesFlow.value = firstArg()
         }
     }
 

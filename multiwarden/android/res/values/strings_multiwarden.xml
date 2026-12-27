@@ -114,6 +114,40 @@
     <string name="multiwarden_reason_details">A copy has details the others don\'t have</string>
     <!-- multiwardenPasswordChanged -->
     <string name="multiwarden_password_changed">Password changed %1$s</string>
+    <!-- multiwardenAccountName -->
+    <string name="multiwarden_account_name">Your name for this account</string>
+    <!-- multiwardenAccountNameHint -->
+    <string name="multiwarden_account_name_hint">Shown instead of the email address, only on this device.</string>
+    <!-- multiwardenAccountAutofill -->
+    <string name="multiwarden_account_autofill">Suggest this account\'s items on websites</string>
+    <!-- multiwardenAccountAutofillHint -->
+    <string name="multiwarden_account_autofill_hint">When off, you can still find its items in the vault.</string>
+    <!-- multiwardenAccountNotSuggested -->
+    <string name="multiwarden_account_not_suggested">Not suggested on websites</string>
+    <!-- multiwardenPreferLastAccount -->
+    <string name="multiwarden_prefer_last_account">Suggest the last used account first</string>
+    <!-- multiwardenPreferLastAccountHint -->
+    <string name="multiwarden_prefer_last_account_hint">On each website, items from the account you last used there come first.</string>
+    <!-- multiwardenTransfer -->
+    <string name="multiwarden_transfer">Copy or move to account</string>
+    <!-- multiwardenTransferDesc -->
+    <string name="multiwarden_transfer_description">Passkeys and attachments go along, folders don\'t. When you move an item, the original goes to the trash once the copy is complete.</string>
+    <!-- multiwardenTransferCopyOnly -->
+    <string name="multiwarden_transfer_copy_only">This item belongs to an organization, so it can only be copied. Passkeys and attachments go along.</string>
+    <!-- multiwardenTransferBusy -->
+    <string name="multiwarden_transfer_busy">Keep this window open until it\'s done.</string>
+    <!-- multiwardenTransferCopied -->
+    <string name="multiwarden_transfer_copied">Item copied to %1$s</string>
+    <!-- multiwardenTransferMoved -->
+    <string name="multiwarden_transfer_moved">Item moved to %1$s</string>
+    <!-- multiwardenTransferOriginalKept -->
+    <string name="multiwarden_transfer_original_kept">Item copied to %1$s, but the original is still in its account.</string>
+    <!-- multiwardenTransferFailed -->
+    <string name="multiwarden_transfer_failed">The item could not be copied. The original has not changed.</string>
+    <!-- multiwardenTransferLeftover -->
+    <string name="multiwarden_transfer_leftover">The copy in %1$s is incomplete, so delete it. The original has not changed.</string>
+    <!-- multiwardenTransferNotAllowed -->
+    <string name="multiwarden_transfer_not_allowed">An organization\'s rules don\'t allow copying this item.</string>
     <!-- multiwardenAboutSection -->
     <string name="multiwarden_settings_about">About Multiwarden</string>
     <!-- multiwardenVersion -->
