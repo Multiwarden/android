@@ -3,7 +3,6 @@ package com.x8bit.bitwarden.multiwarden
 import androidx.core.net.toUri
 import com.bitwarden.core.data.manager.dispatcher.DispatcherManager
 import com.bitwarden.data.manager.file.FileManager
-import com.bitwarden.network.model.GetCipherResponse
 import com.bitwarden.network.service.CiphersService
 import com.bitwarden.policies.PolicyType
 import com.bitwarden.vault.CipherType
@@ -17,20 +16,10 @@ import com.x8bit.bitwarden.data.vault.repository.model.CreateAttachmentResult
 import com.x8bit.bitwarden.data.vault.repository.model.CreateCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.DeleteCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.DownloadAttachmentResult
-import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withTimeout
-import timber.log.Timber
 import java.io.File
-
-/**
- * How long to wait until requests go to the server of the account that was made active.
- */
-private const val SERVER_TIMEOUT_MS: Long = 5_000L
-private const val SERVER_CHECK_INTERVAL_MS: Long = 20L
 
 /**
  * Multiwarden: copies an item to another unlocked account, or moves it there. The item is
@@ -175,20 +164,9 @@ class MultiwardenTransfer(
         return if (isRemoved == true) Result.MOVED else Result.ORIGINAL_KEPT
     }
 
-    /** The item as the server has it, which can be newer than what this device last synced. */
-    private suspend fun fetch(userId: String, cipherId: String): CipherView {
-        val cipher = when (val response = ciphersService.getCipher(cipherId).getOrThrow()) {
-            is GetCipherResponse.Success -> response.cipher
-            is GetCipherResponse.NotFound -> throw response.throwable
-        }
-        val cipherView = vaultSdkSource
-            .decryptCipher(userId = userId, cipher = cipher.toEncryptedSdkCipher())
-            .getOrThrow()
-        check(!cipherView.partial && cipherView.attachmentDecryptionFailures.isNullOrEmpty()) {
-            "The item can't be read completely"
-        }
-        return cipherView
-    }
+    private suspend fun fetch(userId: String, cipherId: String): CipherView = ciphersService
+        .fetchCipher(vaultSdkSource = vaultSdkSource, userId = userId, cipherId = cipherId)
+        .view
 
     private suspend fun readFiles(
         userId: String,
@@ -236,25 +214,13 @@ class MultiwardenTransfer(
         val holder = Any()
         check(activeAccount.hold(holder = holder, userId = userId)) { "The account is locked" }
         return try {
-            awaitServerOf(userId = userId)
+            environmentRepository.awaitServerOf(
+                authRepository = authRepository,
+                userId = userId,
+            )
             block()
         } finally {
             activeAccount.release(holder = holder)
-        }
-    }
-
-    /** Bitwarden changes the server a moment after the active account. */
-    private suspend fun awaitServerOf(userId: String) {
-        val environment = authRepository
-            .userStateFlow
-            .value
-            ?.accounts
-            ?.firstOrNull { it.userId == userId }
-            ?.environment
-        withTimeout(timeMillis = SERVER_TIMEOUT_MS) {
-            while (environmentRepository.environment != environment) {
-                delay(timeMillis = SERVER_CHECK_INTERVAL_MS)
-            }
         }
     }
 
@@ -341,18 +307,5 @@ private fun File.hasSameBytesAs(other: File): Boolean {
     }
 }
 
-private val CipherView.attachmentIds: Set<String?>
-    get() = attachments.orEmpty().map { it.id }.toSet()
-
 private fun Throwable?.orFailure(message: String): Throwable =
     this ?: IllegalStateException(message)
-
-/** The result of [block], or `null` when it fails. Everything Bitwarden's code throws counts. */
-@Suppress("TooGenericExceptionCaught")
-private inline fun <T : Any> attemptOrNull(message: String, block: () -> T): T? =
-    try {
-        block()
-    } catch (e: Exception) {
-        Timber.e(e, message)
-        null
-    }

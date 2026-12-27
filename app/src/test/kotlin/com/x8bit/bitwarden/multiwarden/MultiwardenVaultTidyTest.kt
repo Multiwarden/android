@@ -1,6 +1,9 @@
 package com.x8bit.bitwarden.multiwarden
 
+import com.bitwarden.vault.CipherRepromptType
 import com.bitwarden.vault.CipherView
+import com.bitwarden.vault.PasswordHistoryView
+import com.bitwarden.vault.UriMatchType
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockAttachmentView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockFieldView
@@ -70,10 +73,10 @@ class MultiwardenVaultTidyTest {
         assertEquals(listOf("old"), plan?.remove?.map { it.cipher.id })
         assertEquals(
             listOf("https://example.com", "https://example.com/app"),
-            plan?.uris?.map { it.uri },
+            plan?.merged?.login?.uris?.map { it.uri },
         )
         // The kept copy's own websites keep their match detection.
-        assertEquals(plan?.keep?.cipher?.login?.uris?.first(), plan?.uris?.first())
+        assertEquals(plan?.keep?.cipher?.login?.uris?.first(), plan?.merged?.login?.uris?.first())
     }
 
     @Test
@@ -136,6 +139,63 @@ class MultiwardenVaultTidyTest {
                 assertNull(group.toMergePlanOrNull(), "${copy.id}")
                 assertEquals(ManualReason.DETAILS, group.toManualReason())
             }
+    }
+
+    @Test
+    fun `an earlier password should not be lost in a merge`() {
+        val keep = login("new", revised = "2026-01-01")
+            .copy(passwordHistory = listOf(earlierPassword("older")))
+        val known = login("known")
+            .copy(passwordHistory = listOf(earlierPassword("older"), earlierPassword("password")))
+        val unknown = login("unknown")
+            .copy(passwordHistory = listOf(earlierPassword("oldest")))
+
+        val plan = listOf(alice(keep), alice(known), alice(unknown))
+            .findDuplicateGroups()
+            .single()
+            .toMergePlanOrNull()
+
+        assertEquals(listOf("known"), plan?.remove?.map { it.cipher.id })
+    }
+
+    @Test
+    fun `the kept copy should take over what it does not have itself`() {
+        val merged = MergePlan(
+            keep = alice(login("new").withMatch(match = null)),
+            remove = listOf(
+                alice(
+                    login("old")
+                        .withMatch(match = UriMatchType.EXACT)
+                        .copy(
+                            folderId = "folder",
+                            favorite = true,
+                            reprompt = CipherRepromptType.PASSWORD,
+                        ),
+                ),
+                alice(
+                    login("older", uri = "https://example.com/app")
+                        .withMatch(match = UriMatchType.NEVER),
+                ),
+            ),
+        )
+            .merged
+
+        assertEquals("new", merged.id)
+        assertEquals(
+            listOf(UriMatchType.EXACT, UriMatchType.NEVER),
+            merged.login?.uris?.map { it.match },
+        )
+        assertEquals("folder", merged.folderId)
+        assertEquals(true, merged.favorite)
+        assertEquals(CipherRepromptType.PASSWORD, merged.reprompt)
+    }
+
+    @Test
+    fun `the kept copy's own folder and match detection should win`() {
+        val keep = login("new").withMatch(match = UriMatchType.HOST).copy(folderId = "folder")
+        val old = login("old").withMatch(match = UriMatchType.EXACT).copy(folderId = "other")
+
+        assertEquals(keep, MergePlan(keep = alice(keep), remove = listOf(alice(old))).merged)
     }
 
     @Test
@@ -217,9 +277,20 @@ private fun login(
         notes = null,
         fields = null,
         attachments = null,
+        passwordHistory = null,
+        folderId = null,
+        favorite = false,
+        reprompt = CipherRepromptType.NONE,
         id = id,
         creationDate = "2020-01-01".toInstant(),
         revisionDate = revised.toInstant(),
     )
 
 private fun String.toInstant(): Instant = Instant.parse("${this}T00:00:00Z")
+
+private fun CipherView.withMatch(match: UriMatchType?): CipherView = copy(
+    login = login?.copy(uris = login?.uris?.map { it.copy(match = match) }),
+)
+
+private fun earlierPassword(password: String) =
+    PasswordHistoryView(password = password, lastUsedDate = NOW)
