@@ -457,12 +457,12 @@ enum class Settings(
     // Multiwarden: Settings → Health and Settings → Multiwarden, below About.
     HEALTH(
         text = R.string.multiwarden_health.asText(),
-        vectorIconRes = BitwardenDrawable.ic_shield,
+        vectorIconRes = R.drawable.ic_multiwarden_health,
         testTag = "HealthSettingsButton",
     ),
     MULTIWARDEN(
         text = "Multiwarden".asText(),
-        vectorIconRes = BitwardenDrawable.ic_cog,
+        vectorIconRes = R.drawable.ic_multiwarden,
         testTag = "MultiwardenSettingsButton",
     ),
 }

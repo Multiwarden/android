@@ -305,8 +305,8 @@ private fun Hint(text: String) {
 @get:DrawableRes
 private val PasswordRisk.iconRes: Int
     get() = when (this) {
-        PasswordRisk.EXPOSED -> BitwardenDrawable.ic_warning
-        PasswordRisk.WEAK -> BitwardenDrawable.ic_unlocked
+        PasswordRisk.EXPOSED -> BitwardenDrawable.ic_clear
+        PasswordRisk.WEAK -> BitwardenDrawable.ic_warning
         PasswordRisk.REUSED -> BitwardenDrawable.ic_refresh
     }
 
