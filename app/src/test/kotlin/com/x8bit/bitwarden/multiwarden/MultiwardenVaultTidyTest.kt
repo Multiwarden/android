@@ -1,7 +1,9 @@
 package com.x8bit.bitwarden.multiwarden
 
 import com.bitwarden.vault.CipherView
+import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockAttachmentView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherView
+import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockFieldView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockLoginView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockSdkFido2CredentialList
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockUriView
@@ -106,6 +108,86 @@ class MultiwardenVaultTidyTest {
                 .toMergePlanOrNull(),
         )
     }
+
+    @Test
+    fun `a copy with another password should be left to the user, whichever changed last`() {
+        val group = listOf(
+            alice(login("current", password = "new", revised = "2025-01-01")),
+            alice(login("edited", password = "old", revised = "2026-01-01")),
+        )
+            .findDuplicateGroups()
+            .single()
+
+        assertNull(group.toMergePlanOrNull())
+        assertEquals(ManualReason.PASSWORD, group.toManualReason())
+    }
+
+    @Test
+    fun `notes, custom fields and attachments should not be lost in a merge`() {
+        val keep = login("new", revised = "2026-01-01")
+        listOf(
+            login("notes").copy(notes = "only here"),
+            login("fields").copy(fields = listOf(createMockFieldView(number = 1))),
+            login("attachment").copy(attachments = listOf(createMockAttachmentView(number = 1))),
+        )
+            .forEach { copy ->
+                val group = listOf(alice(keep), alice(copy)).findDuplicateGroups().single()
+
+                assertNull(group.toMergePlanOrNull(), "${copy.id}")
+                assertEquals(ManualReason.DETAILS, group.toManualReason())
+            }
+    }
+
+    @Test
+    fun `copies in one account should merge when another account has the newest copy`() {
+        val plan = listOf(
+            bob(login("bobs", revised = "2026-01-01")),
+            alice(login("a1", revised = "2025-01-01")),
+            alice(login("a2", revised = "2024-01-01")),
+        )
+            .findDuplicateGroups()
+            .single()
+            .toMergePlanOrNull()
+
+        assertEquals("a1", plan?.keep?.cipher?.id)
+        assertEquals(listOf("a2"), plan?.remove?.map { it.cipher.id })
+    }
+
+    @Test
+    fun `another port should be another website`() {
+        assertEquals(
+            listOf("10.0.0.5"),
+            listOf(
+                alice(login("a", uri = "https://10.0.0.5:8080")),
+                alice(login("b", uri = "https://10.0.0.5:9443/login")),
+                alice(login("c", uri = "https://10.0.0.5:443")),
+                alice(login("d", uri = "https://10.0.0.5")),
+            )
+                .findDuplicateGroups()
+                .map { it.site },
+        )
+    }
+
+    @Test
+    fun `the reason should say what is in the way of a merge`() {
+        assertEquals(
+            ManualReason.ACCOUNTS,
+            listOf(alice(login("a")), bob(login("b")))
+                .findDuplicateGroups()
+                .single()
+                .toManualReason(),
+        )
+        assertEquals(
+            ManualReason.ORGANIZATION,
+            listOf(
+                alice(login("a")),
+                alice(login("b").copy(organizationId = "organizationId")),
+            )
+                .findDuplicateGroups()
+                .single()
+                .toManualReason(),
+        )
+    }
 }
 
 private val NOW: Instant = Instant.parse("2026-12-01T00:00:00Z")
@@ -118,6 +200,7 @@ private fun login(
     uri: String? = "https://example.com/login",
     username: String = "me@example.com",
     revised: String = "2025-01-01",
+    password: String = "password",
 ): CipherView = createMockCipherView(
     number = 1,
     organizationId = null,
@@ -127,9 +210,13 @@ private fun login(
         uris = listOfNotNull(uri?.let { createMockUriView(number = 1, uri = it) }),
         fido2Credentials = null,
         username = username,
-    ),
+    )
+        .copy(password = password),
 )
     .copy(
+        notes = null,
+        fields = null,
+        attachments = null,
         id = id,
         creationDate = "2020-01-01".toInstant(),
         revisionDate = revised.toInstant(),

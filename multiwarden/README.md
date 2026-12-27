@@ -43,6 +43,7 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenSaveAccounts.kt` | Remembers which account a new login was last saved in, per website or app, stored as hashes. |
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenItemOrder.kt`, `MultiwardenLastUsed.kt`, `ui/MultiwardenSortActionItem.kt` | Sorting the vault's items by name, last edited, created or last used. |
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenPremiumStateManager.kt` | Hide Premium notices: wraps Bitwarden's `PremiumStateManager` so the upgrade cards and Plan row are not offered.                                                                                                     |
+| `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenHealthReport.kt`, `MultiwardenVaultTidy.kt`, `MultiwardenTidyVault.kt`, `ui/health/` | Settings → Health: the password check and the duplicate logins of every unlocked account, and what a merge may move to the trash. |
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenBlockedUris.kt` | Block autofill entries match subdomains on either scheme and accept `*` wildcards. |
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenAuthCallbacks.kt` | Duo, WebAuthn and SSO sign-ins return through `bitwarden://` for every server: Bitwarden's cloud app links (`https://bitwarden.com/duo-callback`) only open Bitwarden's own application ID. |
 | `app/src/main/kotlin/com/x8bit/bitwarden/multiwarden/MultiwardenEnvironment.kt` | Keeps the server picked for a new account: a sync or token refresh of the active account no longer switches it back to the active account's server mid-login. |
@@ -83,8 +84,8 @@ fewer. After adding, moving or removing a hook on purpose, run
 | `app/src/main/kotlin/com/x8bit/bitwarden/ui/auth/feature/login/LoginViewModel.kt` (and `LoginViewModelTest`) | Calls `MultiwardenLogin` before logging in and for the error message. |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/platform/datasource/network/util/HeaderUtils.kt` | `User-Agent` and `Bitwarden-Client-Version` carry the Bitwarden version (`bitwarden` in `multiwarden/version.json`), not Multiwarden's four-part version: Bitwarden's cloud answered prelogin with default KDF settings, so bitwarden.com logins failed. |
 | `ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt`                                                                                                | An optional extra row above the accounts.                                                                                                   |
-| `app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsViewModel.kt`, `SettingsScreen.kt`, `SettingsNavigation.kt`, `SettingsGraph.kt`                                                  | A **Multiwarden** row below About (after login) that opens Settings → Multiwarden and its Tidy up vault (their routes are in the sealed `SettingsGraph`). |
-| `app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/vaultunlockednavbar/VaultUnlockedNavBarNavigation.kt` | Opens an item from Tidy up vault. |
+| `app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsViewModel.kt`, `SettingsScreen.kt`, `SettingsNavigation.kt`, `SettingsGraph.kt`                                                  | **Health** and **Multiwarden** rows below About (after login) that open Settings → Health and Settings → Multiwarden (their routes are in the sealed `SettingsGraph`). |
+| `app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/vaultunlockednavbar/VaultUnlockedNavBarNavigation.kt` | Opens an item from Settings → Health. |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/billing/di/BillingModule.kt`                                                                                                                   | Wraps the `PremiumStateManager` in `MultiwardenPremiumStateManager` (Remember which account to save to, the order of the items, Hide Premium notices).                                                 |
 | `app/src/main/kotlin/com/x8bit/bitwarden/data/autofill/parser/AutofillParserImpl.kt`, `.../blockautofill/util/StringExtensions.kt` | Blocked URIs go through `isBlockedAutofillUri`, and the Block autofill dialog accepts `*`. |
 | `app/src/test/.../AutofillCipherProviderTest.kt`, `AutofillCallbackViewModelTest.kt`, `AutofillTotpManagerTest.kt`, `AutofillCompletionManagerTest.kt`                                       | A `MultiAccountVault` with no other unlocked accounts, so upstream's tests keep testing upstream's behaviour.                               |
@@ -107,7 +108,8 @@ Multiwarden page) use the extension's English text, and their translations come 
 multiwarden/clients `multiwarden/locales/`. After changing them there, run
 `node multiwarden/scripts/import-translations.mjs <path to multiwarden/clients>` and commit the
 `values-*/strings_multiwarden_shared.xml` files. Android-only strings are translated in
-`values-<locale>/strings_multiwarden.xml`.
+`values-<locale>/strings_multiwarden.xml`. A key written as `bitwarden:key` is one of the
+extension's own strings; its translations come from Bitwarden's locale files in the same checkout.
 
 ## Builds and versions
 
@@ -208,4 +210,4 @@ their `main` branch.
 | Sends                                                    | Done: "Combined" shows and changes every unlocked account's Sends; new ones ask for the account.     |
 | Vault screen                                             | Done: "Combined" shows every unlocked vault, labelled, and changes items in their own account. Also in the autofill item picker. |
 | Sorting                                                   | Done: a sort button in the vault's app bar. No folder chips: the vault screen already lists the folders. Autofill straight from the keyboard doesn't count as "used": the app isn't told. |
-| Tidy up vault                                            | Done: duplicates across every unlocked account with merge and merge all. |
+| Health                                                   | Done: exposed, weak and reused passwords and duplicate logins of every unlocked account, with merge and merge all. |

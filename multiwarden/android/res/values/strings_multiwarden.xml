@@ -4,7 +4,8 @@
     Multiwarden: strings shared with the browser extension and desktop app use the extension's
     English text (apps/browser/src/_locales/en/messages.json in multiwarden/clients, key in each
     comment). Their translations are imported from that repository's multiwarden/locales/ into
-    values-*/strings_multiwarden_shared.xml by multiwarden/scripts/import-translations.mjs.
+    values-*/strings_multiwarden_shared.xml by multiwarden/scripts/import-translations.mjs. A key
+    after "bitwarden:" is one of the extension's own strings, translated by Bitwarden.
     -->
 
     <!-- multiwardenCombined: the combined vault's entry in the account switcher. -->
@@ -35,12 +36,44 @@
     <string name="multiwarden_hide_premium_notices">Hide Premium notices</string>
     <!-- multiwardenHidePremiumNoticesHint -->
     <string name="multiwarden_hide_premium_notices_hint">Hides Premium upgrade banners, spotlights and badges.</string>
-    <!-- multiwardenTidyTitle -->
-    <string name="multiwarden_tidy_title">Tidy up vault</string>
+    <!-- bitwarden:health -->
+    <string name="multiwarden_health">Health</string>
+    <!-- bitwarden:passwordsNeedFixing -->
+    <string name="multiwarden_passwords_need_fixing">%1$s of %2$s passwords need fixing</string>
+    <!-- bitwarden:yourVaultIsHealthy -->
+    <string name="multiwarden_vault_is_healthy">Your vault is healthy</string>
+    <!-- bitwarden:scanningYourVault -->
+    <string name="multiwarden_scanning_your_vault">Scanning your vault</string>
+    <!-- bitwarden:healthScanFailed -->
+    <string name="multiwarden_health_scan_failed">Something went wrong</string>
+    <!-- bitwarden:healthScanFailedDescription -->
+    <string name="multiwarden_health_scan_failed_description">Your vault scan didn\'t complete due to an unexpected error.</string>
+    <!-- bitwarden:exposedPasswordsTitle -->
+    <string name="multiwarden_exposed_passwords">Exposed passwords</string>
+    <!-- bitwarden:exposedPasswordsDescription -->
+    <string name="multiwarden_exposed_passwords_description">Passwords for these logins were exposed in data breaches. Change them immediately to protect your accounts.</string>
+    <!-- bitwarden:exposedPasswordsNoneDesc -->
+    <string name="multiwarden_exposed_passwords_none">None of your passwords were found in data breaches</string>
+    <!-- bitwarden:weakPasswordsTitle -->
+    <string name="multiwarden_weak_passwords">Weak passwords</string>
+    <!-- bitwarden:weakPasswordsDescription -->
+    <string name="multiwarden_weak_passwords_description">These passwords can be easily guessed because they are too short or simple. Strengthen them by making them more complex.</string>
+    <!-- bitwarden:weakPasswordsNoneDesc -->
+    <string name="multiwarden_weak_passwords_none">All your passwords are strong</string>
+    <!-- bitwarden:reusedPasswordsTitle -->
+    <string name="multiwarden_reused_passwords">Reused passwords</string>
+    <!-- bitwarden:reusedPasswordsDescription -->
+    <string name="multiwarden_reused_passwords_description">These logins have a reused password. Create a unique password for each account to prevent someone accessing multiple accounts with one password.</string>
+    <!-- bitwarden:reusedPasswordsNoneDesc -->
+    <string name="multiwarden_reused_passwords_none">All your passwords are unique</string>
+    <!-- multiwardenHealthAccounts -->
+    <string name="multiwarden_health_accounts">Across your %1$s unlocked accounts</string>
+    <!-- multiwardenCleanUp -->
+    <string name="multiwarden_clean_up">Clean-up</string>
     <!-- multiwardenDuplicates -->
     <string name="multiwarden_duplicates">Duplicates</string>
     <!-- multiwardenNoDuplicates -->
-    <string name="multiwarden_no_duplicates">No duplicate logins found.</string>
+    <string name="multiwarden_no_duplicates">No duplicate logins found</string>
     <!-- multiwardenDuplicatesHint -->
     <string name="multiwarden_duplicates_hint">Logins for the same website and username. Merge keeps the newest copy, adds the other copies\' websites to it and moves the other copies in the same account to the trash.</string>
     <!-- multiwardenMerge -->
@@ -57,8 +90,30 @@
     <string name="multiwarden_merged">Merged. %1$s copies moved to the trash.</string>
     <!-- multiwardenChanged -->
     <string name="multiwarden_changed">Changed %1$s</string>
-    <!-- multiwardenShowAll -->
-    <string name="multiwarden_show_all">Show all (%1$s)</string>
+    <!-- multiwardenDuplicatesDesc -->
+    <string name="multiwarden_duplicates_description">Same website and username</string>
+    <!-- multiwardenNoDuplicatesDesc -->
+    <string name="multiwarden_no_duplicates_description">Every login is saved once</string>
+    <!-- multiwardenReadyToMerge -->
+    <string name="multiwarden_ready_to_merge">Ready to merge</string>
+    <!-- multiwardenCheckByHand -->
+    <string name="multiwarden_check_by_hand">Check by hand</string>
+    <!-- multiwardenCopies -->
+    <string name="multiwarden_copies">%1$s copies</string>
+    <!-- multiwardenKeep -->
+    <string name="multiwarden_keep">Keep</string>
+    <!-- multiwardenToTrash -->
+    <string name="multiwarden_to_trash">To trash</string>
+    <!-- multiwardenReasonPassword -->
+    <string name="multiwarden_reason_password">The copies have different passwords</string>
+    <!-- multiwardenReasonAccounts -->
+    <string name="multiwarden_reason_accounts">Saved in different accounts</string>
+    <!-- multiwardenReasonOrganization -->
+    <string name="multiwarden_reason_organization">A copy belongs to an organization</string>
+    <!-- multiwardenReasonDetails -->
+    <string name="multiwarden_reason_details">A copy has details the others don\'t have</string>
+    <!-- multiwardenPasswordChanged -->
+    <string name="multiwarden_password_changed">Password changed %1$s</string>
     <!-- multiwardenAboutSection -->
     <string name="multiwarden_settings_about">About Multiwarden</string>
     <!-- multiwardenVersion -->

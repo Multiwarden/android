@@ -15,6 +15,7 @@ import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccountImpl
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVaultImpl
+import com.x8bit.bitwarden.multiwarden.MultiwardenHealthChecker
 import com.x8bit.bitwarden.multiwarden.MultiwardenLastUsed
 import com.x8bit.bitwarden.multiwarden.MultiwardenSaveAccounts
 import com.x8bit.bitwarden.multiwarden.MultiwardenSettings
@@ -125,6 +126,17 @@ object MultiwardenModule {
             vaultDiskSource = vaultDiskSource,
             vaultSdkSource = vaultSdkSource,
             activeAccount = activeAccount,
+            dispatcherManager = dispatcherManager,
+        )
+
+    @Provides
+    @Singleton
+    fun providesMultiwardenHealthChecker(
+        authRepository: AuthRepository,
+        dispatcherManager: DispatcherManager,
+    ): MultiwardenHealthChecker =
+        MultiwardenHealthChecker(
+            authRepository = authRepository,
             dispatcherManager = dispatcherManager,
         )
 

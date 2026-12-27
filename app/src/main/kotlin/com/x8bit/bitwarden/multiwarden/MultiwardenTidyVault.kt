@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 
 /**
- * Multiwarden: reads and merges the items that Tidy up vault looks at. Everything is decrypted and
- * compared on this device.
+ * Multiwarden: reads the items that Settings → Health looks at, and merges duplicates.
+ * Everything is decrypted and compared on this device.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 @Suppress("LongParameterList")

@@ -42,7 +42,7 @@ import com.bitwarden.ui.util.asText
 /**
  * Displays the settings screen.
  */
-@Suppress("LongMethod")
+@Suppress("LongMethod", "CyclomaticComplexMethod")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
@@ -54,7 +54,8 @@ fun SettingsScreen(
     onNavigateToOther: () -> Unit,
     onNavigateToVault: () -> Unit,
     onNavigateToPlan: () -> Unit,
-    // Multiwarden: Settings → Multiwarden (not shown before login).
+    // Multiwarden: Settings → Health and Settings → Multiwarden (not shown before login).
+    onNavigateToHealth: () -> Unit = {},
     onNavigateToMultiwarden: () -> Unit = {},
     viewModel: SettingsViewModel,
     intentManager: IntentManager = LocalIntentManager.current,
@@ -71,7 +72,8 @@ fun SettingsScreen(
             SettingsEvent.NavigateVault -> onNavigateToVault()
             SettingsEvent.NavigateAccountSecurityShortcut -> onNavigateToAccountSecurity()
             SettingsEvent.NavigatePlan -> onNavigateToPlan()
-            // Multiwarden: Settings → Multiwarden.
+            // Multiwarden: Settings → Health and Settings → Multiwarden.
+            SettingsEvent.NavigateHealth -> onNavigateToHealth()
             SettingsEvent.NavigateMultiwarden -> onNavigateToMultiwarden()
             is SettingsEvent.NavigateToUrl -> intentManager.launchUri(event.url.toUri())
         }
