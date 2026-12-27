@@ -13,8 +13,8 @@ import com.bitwarden.ui.platform.navigation.util.rememberNavigationController
 import com.bitwarden.ui.platform.navigation.util.rootPushEntry
 import com.bitwarden.ui.platform.navigation.util.slideUpEntry
 import com.x8bit.bitwarden.multiwarden.ui.settings.multiwardenSettingsDestination
+import com.x8bit.bitwarden.multiwarden.ui.settings.navigateToMultiwardenHealth
 import com.x8bit.bitwarden.multiwarden.ui.settings.navigateToMultiwardenSettings
-import com.x8bit.bitwarden.multiwarden.ui.settings.navigateToMultiwardenTidy
 import com.x8bit.bitwarden.ui.auth.feature.auth.AuthGraph
 import com.x8bit.bitwarden.ui.platform.feature.premium.plan.navigateToPlan
 import com.x8bit.bitwarden.ui.platform.feature.premium.plan.planDestination
@@ -68,7 +68,7 @@ fun EntryProviderScope<SettingsGraph>.settingsDestinations(
     onNavigateToAboutPrivilegedApps: () -> Unit,
     onNavigateToManageDevices: () -> Unit,
     onNavigateToUpgradedToPremium: () -> Unit,
-    // Multiwarden: opens an item from Tidy up vault.
+    // Multiwarden: opens an item from Settings → Health.
     onNavigateToMultiwardenItem: (itemId: String, cipherType: VaultItemCipherType) -> Unit,
 ) {
     rootPushEntry<SettingsGraph.SettingsRoute> {
@@ -82,14 +82,14 @@ fun EntryProviderScope<SettingsGraph>.settingsDestinations(
             onNavigateToOther = { navigationController.navigateToOther() },
             onNavigateToVault = { navigationController.navigateToVaultSettings() },
             onNavigateToPlan = { navigationController.navigateToPlan() },
-            // Multiwarden: Settings → Multiwarden.
+            // Multiwarden: Settings → Health and Settings → Multiwarden.
+            onNavigateToHealth = { navigationController.navigateToMultiwardenHealth() },
             onNavigateToMultiwarden = { navigationController.navigateToMultiwardenSettings() },
         )
     }
-    // Multiwarden: Settings → Multiwarden.
+    // Multiwarden: Settings → Health and Settings → Multiwarden.
     multiwardenSettingsDestination(
         onNavigateBack = { navigationController.navigateBack() },
-        onNavigateToTidy = { navigationController.navigateToMultiwardenTidy() },
         onNavigateToItem = onNavigateToMultiwardenItem,
     )
     aboutDestination(

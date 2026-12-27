@@ -8,9 +8,12 @@
  * in the comment above it; this script writes those keys' translations to
  * multiwarden/android/res/values-<locale>/strings_multiwarden_shared.xml.
  *
+ * A key written as "bitwarden:key" is one of Bitwarden's own extension strings. Its translations
+ * are read from apps/browser/src/_locales/<locale>/messages.json in the same checkout.
+ *
  * Usage: node multiwarden/scripts/import-translations.mjs <path to multiwarden/clients>
  */
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,9 +26,9 @@ if (!clients) {
 const resDir = join(root, "multiwarden/android/res");
 const english = readFileSync(join(resDir, "values/strings_multiwarden.xml"), "utf8");
 
-// <!-- multiwardenKey ... --> followed by <string name="android_name">.
+// <!-- multiwardenKey ... --> or <!-- bitwarden:key ... --> followed by <string name="android_name">.
 const shared = [
-  ...english.matchAll(/<!--\s*(multiwarden\w+)[^>]*-->\s*<string name="(\w+)"/g),
+  ...english.matchAll(/<!--\s*(multiwarden\w+|bitwarden:\w+)[^>]*-->\s*<string name="(\w+)"/g),
 ].map(([, key, name]) => ({ key, name }));
 
 /** Android resource qualifier for an extension locale (pt_BR -> pt-rBR, fil -> b+fil). */
@@ -64,8 +67,22 @@ for (const dir of readdirSync(resDir)) {
 
 let written = 0;
 const localesDir = join(clients, "multiwarden/locales");
+const bitwardenLocalesDir = join(clients, "apps/browser/src/_locales");
+
+/** Bitwarden's own extension strings in a locale, with keys as they are in the comments. */
+function bitwardenMessages(locale) {
+  const file = join(bitwardenLocalesDir, locale, "messages.json");
+  const messages = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  return Object.fromEntries(
+    Object.entries(messages).map(([key, value]) => [`bitwarden:${key}`, value]),
+  );
+}
+
 for (const file of readdirSync(localesDir).filter((f) => f.endsWith(".json")).sort()) {
-  const messages = JSON.parse(readFileSync(join(localesDir, file), "utf8"));
+  const messages = {
+    ...bitwardenMessages(file.replace(/\.json$/, "")),
+    ...JSON.parse(readFileSync(join(localesDir, file), "utf8")),
+  };
   const lines = shared
     .filter(({ key }) => messages[key]?.message)
     .map(({ key, name }) => `    <string name="${name}">${escape(text(messages[key]))}</string>`);

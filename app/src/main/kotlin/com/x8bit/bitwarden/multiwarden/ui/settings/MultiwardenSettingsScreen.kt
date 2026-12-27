@@ -49,7 +49,6 @@ import com.x8bit.bitwarden.R
 @Composable
 fun MultiwardenSettingsScreen(
     onNavigateBack: () -> Unit,
-    onNavigateToTidy: () -> Unit,
     viewModel: MultiwardenSettingsViewModel = hiltViewModel(),
     intentManager: IntentManager = LocalIntentManager.current,
 ) {
@@ -57,7 +56,6 @@ fun MultiwardenSettingsScreen(
     EventsEffect(viewModel = viewModel) { event ->
         when (event) {
             MultiwardenSettingsEvent.NavigateBack -> onNavigateBack()
-            MultiwardenSettingsEvent.NavigateToTidy -> onNavigateToTidy()
             is MultiwardenSettingsEvent.NavigateToUrl -> intentManager.launchUri(event.url.toUri())
         }
     }
@@ -123,19 +121,6 @@ private fun MultiwardenSettingsContent(
             cardStyle = CardStyle.Full,
             modifier = Modifier
                 .testTag(tag = "MultiwardenHidePremiumNoticesSwitch")
-                .fillMaxWidth()
-                .standardHorizontalMargin(),
-        )
-
-        Spacer(modifier = Modifier.height(height = 16.dp))
-        SectionHeader(label = stringResource(id = BitwardenString.vault))
-        BitwardenPushRow(
-            text = stringResource(id = R.string.multiwarden_tidy_title),
-            description = stringResource(id = R.string.multiwarden_duplicates),
-            onClick = { onAction(MultiwardenSettingsAction.TidyClick) },
-            cardStyle = CardStyle.Full,
-            modifier = Modifier
-                .testTag(tag = "MultiwardenTidyRow")
                 .fillMaxWidth()
                 .standardHorizontalMargin(),
         )

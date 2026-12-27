@@ -8,6 +8,7 @@ import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.util.Text
 import com.bitwarden.ui.util.asText
+import com.x8bit.bitwarden.R
 import com.x8bit.bitwarden.data.billing.manager.PremiumStateManager
 import com.x8bit.bitwarden.data.billing.manager.UPGRADED_TO_PREMIUM_LEARN_MORE_URL
 import com.x8bit.bitwarden.data.platform.manager.FirstTimeActionManager
@@ -206,6 +207,11 @@ class SettingsViewModel @AssistedInject constructor(
                 sendEvent(SettingsEvent.NavigateAbout)
             }
 
+            // Multiwarden: Settings → Health.
+            Settings.HEALTH -> {
+                sendEvent(SettingsEvent.NavigateHealth)
+            }
+
             // Multiwarden: Settings → Multiwarden.
             Settings.MULTIWARDEN -> {
                 sendEvent(SettingsEvent.NavigateMultiwarden)
@@ -255,7 +261,8 @@ data class SettingsState(
                 Settings.PLAN -> shouldShowPlanRow
                 Settings.OTHER -> true
                 Settings.ABOUT -> true
-                // Multiwarden: Settings → Multiwarden, once logged in.
+                // Multiwarden: Settings → Health and Settings → Multiwarden, once logged in.
+                Settings.HEALTH -> !isPreAuth
                 Settings.MULTIWARDEN -> !isPreAuth
             }
         }
@@ -282,6 +289,11 @@ sealed class SettingsEvent {
      * Navigate to the about screen.
      */
     data object NavigateAbout : SettingsEvent()
+
+    /**
+     * Multiwarden: navigate to Settings → Health.
+     */
+    data object NavigateHealth : SettingsEvent()
 
     /**
      * Multiwarden: navigate to Settings → Multiwarden.
@@ -442,7 +454,12 @@ enum class Settings(
         testTag = "AboutSettingsButton",
     ),
 
-    // Multiwarden: Settings → Multiwarden, below About.
+    // Multiwarden: Settings → Health and Settings → Multiwarden, below About.
+    HEALTH(
+        text = R.string.multiwarden_health.asText(),
+        vectorIconRes = BitwardenDrawable.ic_shield,
+        testTag = "HealthSettingsButton",
+    ),
     MULTIWARDEN(
         text = "Multiwarden".asText(),
         vectorIconRes = BitwardenDrawable.ic_cog,
