@@ -355,6 +355,8 @@ private fun VaultScreenScaffold(
                 topAppBarScrollBehavior = scrollBehavior,
                 modifier = Modifier.fillMaxSize(),
                 // Multiwarden: "Combined" (the combined vault) above the accounts.
+                isMultiwardenCombinedOn = state.isMultiwardenCombinedOn &&
+                    state.isMultiwardenCombinedAvailable,
                 multiwardenTopItem = if (state.isMultiwardenCombinedAvailable) {
                     { dismiss ->
                         MultiwardenAllAccountsItem(

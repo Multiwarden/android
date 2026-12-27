@@ -107,6 +107,8 @@ private const val MAXIMUM_ACCOUNT_LIMIT = Int.MAX_VALUE
  * @param modifier A [Modifier] for the composable.
  * @param multiwardenTopItem Multiwarden: an extra row shown above the accounts (the combined
  * vault's "Combined"), or `null` for none. The switcher closes when it is clicked.
+ * @param isMultiwardenCombinedOn Multiwarden: whether the combined vault is on. No account is then
+ * shown as the active one, only whether each is locked.
  * @param topAppBarScrollBehavior Used to derive the background color of the content and keep it in
  * sync with the associated app bar.
  */
@@ -129,6 +131,7 @@ fun BitwardenAccountSwitcher(
     isAddAccountAvailable: Boolean = true,
     // Multiwarden: an extra row above the accounts.
     multiwardenTopItem: (@Composable (onDismissRequest: () -> Unit) -> Unit)? = null,
+    isMultiwardenCombinedOn: Boolean = false,
 ) {
     // Track the actual visibility (according to the internal transitions) so that we know when we
     // can safely show dialogs.
@@ -210,6 +213,7 @@ fun BitwardenAccountSwitcher(
             topAppBarScrollBehavior = topAppBarScrollBehavior,
             currentAnimationState = { isVisibleActual = it },
             multiwardenTopItem = multiwardenTopItem,
+            isMultiwardenCombinedOn = isMultiwardenCombinedOn,
             onMultiwardenDismissRequest = onDismissRequest,
             windowInsets = windowInsets,
             modifier = Modifier
@@ -234,6 +238,7 @@ private fun AnimatedAccountSwitcher(
     currentAnimationState: (isVisible: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     multiwardenTopItem: (@Composable (onDismissRequest: () -> Unit) -> Unit)? = null,
+    isMultiwardenCombinedOn: Boolean = false,
     onMultiwardenDismissRequest: () -> Unit = {},
     windowInsets: WindowInsets = WindowInsets.displayCutout
         .union(WindowInsets.navigationBars)
@@ -269,6 +274,10 @@ private fun AnimatedAccountSwitcher(
             items(accountSummaries) { accountSummary ->
                 AccountSummaryItem(
                     accountSummary = accountSummary,
+                    // Multiwarden: in the combined vault no single account is the chosen one.
+                    statusSummary = accountSummary.copy(
+                        isActive = accountSummary.isActive && !isMultiwardenCombinedOn,
+                    ),
                     onSwitchAccountClick = onSwitchAccountClick,
                     onSwitchAccountLongClick = onSwitchAccountLongClick,
                     modifier = Modifier
@@ -296,6 +305,7 @@ private fun AnimatedAccountSwitcher(
 @Composable
 private fun AccountSummaryItem(
     accountSummary: AccountSummary,
+    statusSummary: AccountSummary,
     onSwitchAccountClick: (AccountSummary) -> Unit,
     onSwitchAccountLongClick: (AccountSummary) -> Unit,
     modifier: Modifier = Modifier,
@@ -377,7 +387,7 @@ private fun AccountSummaryItem(
                 modifier = Modifier.testTag("AccountEnvironmentLabel"),
             )
 
-            accountSummary.supportingTextResOrNull?.let { supportingTextResId ->
+            statusSummary.supportingTextResOrNull?.let { supportingTextResId ->
                 Text(
                     text = stringResource(id = supportingTextResId).lowercaseWithCurrentLocal(),
                     style = BitwardenTheme.typography.bodyMedium,
@@ -390,14 +400,14 @@ private fun AccountSummaryItem(
         Spacer(modifier = Modifier.width(16.dp))
 
         Icon(
-            painter = rememberVectorPainter(id = accountSummary.iconRes),
+            painter = rememberVectorPainter(id = statusSummary.iconRes),
             contentDescription = null,
-            tint = when (accountSummary.status) {
+            tint = when (statusSummary.status) {
                 AccountSummary.Status.ACTIVE -> BitwardenTheme.colorScheme.icon.secondary
                 else -> BitwardenTheme.colorScheme.icon.primary
             },
             modifier = Modifier
-                .testTag(accountSummary.iconTestTag)
+                .testTag(statusSummary.iconTestTag)
                 .size(24.dp),
         )
 
