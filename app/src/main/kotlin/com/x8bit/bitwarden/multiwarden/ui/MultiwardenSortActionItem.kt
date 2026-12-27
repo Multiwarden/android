@@ -11,7 +11,6 @@ import androidx.compose.ui.res.stringResource
 import com.bitwarden.ui.platform.components.button.BitwardenStandardIconButton
 import com.bitwarden.ui.platform.components.dialog.BitwardenSelectionDialog
 import com.bitwarden.ui.platform.components.dialog.row.BitwardenSelectionRow
-import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.util.asText
 import com.x8bit.bitwarden.R
 import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
@@ -30,7 +29,7 @@ fun MultiwardenSortActionItem(
 ) {
     var isDialogVisible by rememberSaveable { mutableStateOf(value = false) }
     BitwardenStandardIconButton(
-        vectorIconRes = BitwardenDrawable.ic_filter,
+        vectorIconRes = R.drawable.ic_multiwarden_sort,
         contentDescription = stringResource(id = R.string.multiwarden_sort_items),
         onClick = { isDialogVisible = true },
         modifier = modifier.testTag(tag = "MultiwardenSortButton"),
