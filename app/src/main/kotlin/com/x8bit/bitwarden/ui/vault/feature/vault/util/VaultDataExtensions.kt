@@ -16,6 +16,7 @@ import com.x8bit.bitwarden.data.autofill.util.login
 import com.x8bit.bitwarden.data.platform.util.isActive
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.data.vault.repository.util.toFailureCipherListView
+import com.x8bit.bitwarden.multiwarden.MultiwardenIconServers
 import com.x8bit.bitwarden.ui.vault.feature.util.getFilteredCollections
 import com.x8bit.bitwarden.ui.vault.feature.util.getFilteredFolders
 import com.x8bit.bitwarden.ui.vault.feature.util.toLabelIcons
@@ -304,7 +305,7 @@ private fun CipherListView.toVaultItemOrNull(
             username = login?.username?.asText(),
             startIcon = login?.uris.toLoginIconData(
                 isIconLoadingDisabled = isIconLoadingDisabled,
-                baseIconUrl = baseIconUrl,
+                baseIconUrl = MultiwardenIconServers.urlFor(id, baseIconUrl),
                 usePasskeyDefaultIcon = false,
             ),
             overflowOptions = if (hasDecryptionError) {

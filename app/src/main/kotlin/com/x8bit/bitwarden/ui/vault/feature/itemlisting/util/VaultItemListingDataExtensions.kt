@@ -25,6 +25,7 @@ import com.x8bit.bitwarden.data.credentials.model.CreateCredentialRequest
 import com.x8bit.bitwarden.data.platform.util.isActive
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.data.vault.repository.util.toFailureCipherListView
+import com.x8bit.bitwarden.multiwarden.MultiwardenIconServers
 import com.x8bit.bitwarden.ui.tools.feature.send.util.toLabelIcons
 import com.x8bit.bitwarden.ui.tools.feature.send.util.toOverflowActions
 import com.x8bit.bitwarden.ui.vault.feature.itemlisting.VaultItemListingState
@@ -607,7 +608,7 @@ private fun CipherListView.toIconData(
     return when (this.type) {
         is CipherListViewType.Login -> {
             login?.uris.toLoginIconData(
-                baseIconUrl = baseIconUrl,
+                baseIconUrl = MultiwardenIconServers.urlFor(id, baseIconUrl),
                 isIconLoadingDisabled = isIconLoadingDisabled,
                 usePasskeyDefaultIcon = usePasskeyDefaultIcon,
             )

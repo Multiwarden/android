@@ -4,7 +4,10 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.autofill.model.AutofillSaveItem
+import com.x8bit.bitwarden.data.platform.repository.EnvironmentRepository
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
+import kotlinx.coroutines.TimeoutCancellationException
+import timber.log.Timber
 
 /**
  * Where the account to return to is stored, in case the app is closed before it does.
@@ -23,6 +26,7 @@ class MultiwardenActiveAccountImpl(
     private val vaultDiskSource: VaultDiskSource,
     private val sharedPreferences: SharedPreferences,
     private val saveAccounts: MultiwardenSaveAccounts,
+    private val environmentRepository: EnvironmentRepository,
 ) : MultiwardenActiveAccount {
     override fun holdOwnerOf(holder: Any, vararg itemIds: String?) {
         val userId = itemIds
@@ -69,6 +73,17 @@ class MultiwardenActiveAccountImpl(
         }
     }
 
+    @Synchronized
+    override fun holdOwnAccount(holder: Any) {
+        session.homeUserId?.let { hold(holder = holder, userId = it) }
+    }
+
+    @Synchronized
+    override fun leaveOtherAccount() {
+        session.clear()
+        sharedPreferences.edit { remove(HOME_USER_ID_KEY) }
+    }
+
     override fun prepareForCredentialOf(userId: String) {
         val activeUserId = authRepository.activeUserId ?: return
         if (userId == activeUserId) return
@@ -104,11 +119,21 @@ class MultiwardenActiveAccountImpl(
     ): T {
         if (account == null) return block()
         val holder = Any()
-        hold(holder = holder, userId = account.userId)
+        val isHeld = hold(holder = holder, userId = account.userId)
         return try {
+            if (isHeld) awaitServerOf(userId = account.userId)
             block()
         } finally {
             release(holder = holder)
+        }
+    }
+
+    /** Waits, for a moment at most, until requests go to that account's own server. */
+    private suspend fun awaitServerOf(userId: String) {
+        try {
+            environmentRepository.awaitServerOf(authRepository = authRepository, userId = userId)
+        } catch (e: TimeoutCancellationException) {
+            Timber.w(e, "The server of the item's account is still not in use")
         }
     }
 

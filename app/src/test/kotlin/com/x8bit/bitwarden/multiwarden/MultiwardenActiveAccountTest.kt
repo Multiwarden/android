@@ -1,11 +1,13 @@
 package com.x8bit.bitwarden.multiwarden
 
 import com.bitwarden.data.datasource.disk.base.FakeSharedPreferences
+import com.bitwarden.data.repository.model.Environment
 import com.bitwarden.network.model.createMockCipher
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.SwitchAccountResult
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.autofill.model.AutofillSaveItem
+import com.x8bit.bitwarden.data.platform.repository.EnvironmentRepository
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import io.mockk.coEvery
 import io.mockk.every
@@ -62,6 +64,9 @@ class MultiwardenActiveAccountTest {
         } returns createMockCipher(number = 1)
     }
     private val sharedPreferences = FakeSharedPreferences()
+    private val environmentRepository: EnvironmentRepository = mockk {
+        every { environment } returns Environment.Prod.Us
+    }
 
     private val activeAccount = createActiveAccount(session = session)
 
@@ -83,6 +88,7 @@ class MultiwardenActiveAccountTest {
                 sharedPreferences = sharedPreferences,
                 json = Json,
             ),
+            environmentRepository = environmentRepository,
         )
 
     @Test
@@ -162,6 +168,54 @@ class MultiwardenActiveAccountTest {
 
         assertEquals(OTHER_USER_ID, userIdDuring)
         assertEquals(HOME_USER_ID, authRepository.activeUserId)
+    }
+
+    @Test
+    fun `withOwnerOf should wait until the server of the item's account is in use`() = runTest {
+        every {
+            environmentRepository.environment
+        } returnsMany listOf(Environment.Prod.Eu, Environment.Prod.Us)
+
+        activeAccount.withOwnerOf(cipherId = OTHER_ITEM_ID) {
+            verify(exactly = 2) { environmentRepository.environment }
+        }
+    }
+
+    @Test
+    fun `withOwnerOf should go on when the server never changes`() = runTest {
+        every { environmentRepository.environment } returns Environment.Prod.Eu
+
+        assertEquals("done", activeAccount.withOwnerOf(cipherId = OTHER_ITEM_ID) { "done" })
+        assertEquals(HOME_USER_ID, authRepository.activeUserId)
+    }
+
+    @Test
+    fun `holdOwnAccount should use the user's own account on top of another account's screen`() {
+        activeAccount.holdOwnerOf(ITEM_SCREEN, OTHER_ITEM_ID)
+
+        activeAccount.holdOwnAccount(EDIT_SCREEN)
+        activeAccount.holdOwnerOf(EDIT_SCREEN, null)
+        assertEquals(HOME_USER_ID, authRepository.activeUserId)
+
+        activeAccount.release(EDIT_SCREEN)
+        assertEquals(OTHER_USER_ID, authRepository.activeUserId)
+
+        activeAccount.release(ITEM_SCREEN)
+        assertEquals(HOME_USER_ID, authRepository.activeUserId)
+    }
+
+    @Test
+    fun `leaveOtherAccount should keep the account that the user picks next`() {
+        activeAccount.holdOwnerOf(ITEM_SCREEN, OTHER_ITEM_ID)
+
+        activeAccount.leaveOtherAccount()
+        activeAccount.holdOwnerOf(EDIT_SCREEN, null)
+        activeAccount.release(EDIT_SCREEN)
+        activeAccount.release(ITEM_SCREEN)
+        activeAccount.restoreHomeAccount()
+
+        assertEquals(OTHER_USER_ID, authRepository.activeUserId)
+        assertNull(session.homeUserId)
     }
 
     @Test

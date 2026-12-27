@@ -17,6 +17,7 @@ import com.x8bit.bitwarden.data.autofill.util.createAutofillSavedItemIntentSende
 import com.x8bit.bitwarden.data.autofill.util.toAutofillSaveItem
 import com.x8bit.bitwarden.data.platform.manager.PolicyManager
 import com.x8bit.bitwarden.data.platform.repository.SettingsRepository
+import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -35,6 +36,8 @@ class AutofillProcessorImpl(
     private val parser: AutofillParser,
     private val saveInfoBuilder: SaveInfoBuilder,
     private val settingsRepository: SettingsRepository,
+    // Multiwarden: the login can also be saved in another unlocked account.
+    private val multiAccountVault: MultiAccountVault? = null,
 ) : AutofillProcessor {
 
     /**
@@ -80,7 +83,20 @@ class AutofillProcessorImpl(
             return
         }
 
-        if (policyManager.getActivePolicies(PolicyType.ORGANIZATION_DATA_OWNERSHIP).any()) {
+        if (policyManager.getActivePolicies(PolicyType.ORGANIZATION_DATA_OWNERSHIP).any() &&
+            // Multiwarden: unless another unlocked account allows it.
+            multiAccountVault
+                ?.otherUnlockedAccounts()
+                .orEmpty()
+                .all {
+                    policyManager
+                        .getUserPolicies(
+                            userId = it.userId,
+                            type = PolicyType.ORGANIZATION_DATA_OWNERSHIP,
+                        )
+                        .any()
+                }
+        ) {
             saveCallback.onSuccess()
             return
         }

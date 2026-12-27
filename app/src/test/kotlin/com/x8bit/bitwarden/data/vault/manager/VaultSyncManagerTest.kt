@@ -231,6 +231,27 @@ class VaultSyncManagerTest {
         }
     }
 
+    // Multiwarden: opening another account's item switches accounts for a moment.
+    @Test
+    fun `a sync that a switch cut off should start again when its account is back`() = runTest {
+        fakeAuthDiskSource.userState = MOCK_USER_STATE
+        mutableVaultStateFlow.value = listOf(
+            VaultUnlockData(userId = "mockId-1", status = VaultUnlockData.Status.UNLOCKED),
+            VaultUnlockData(userId = "mockId-2", status = VaultUnlockData.Status.UNLOCKED),
+        )
+        coEvery { syncService.sync() } just awaits
+        vaultSyncManager.sync()
+
+        fakeAuthDiskSource.userState = UserStateJson(
+            activeUserId = "mockId-2",
+            accounts = mapOf("mockId-1" to MOCK_ACCOUNT, "mockId-2" to MOCK_ACCOUNT),
+        )
+        coVerify(exactly = 1) { syncService.sync() }
+
+        fakeAuthDiskSource.userState = MOCK_USER_STATE
+        coVerify(exactly = 2) { syncService.sync() }
+    }
+
     @Test
     fun `userSwitchingChangesFlow should clear unlocked data`() = runTest {
         fakeAuthDiskSource.userState = MOCK_USER_STATE

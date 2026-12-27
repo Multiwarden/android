@@ -71,6 +71,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.Clock
 import java.time.temporal.ChronoUnit
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * A "stop timeout delay" in milliseconds used to let a shared coroutine continue to run for the
@@ -115,6 +116,10 @@ internal class VaultSyncManagerImpl(
     private var syncDeferred: Deferred<SyncVaultDataResult> = CompletableDeferred(
         value = SyncVaultDataResult.Error(throwable = NoActiveUserException()),
     )
+
+    // Multiwarden: the account of the last sync, and the accounts whose sync was cut off.
+    private var multiwardenSyncingUserId: String? = null
+    private val multiwardenInterruptedUserIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
     private val activeUserId: String? get() = authDiskSource.userState?.activeUserId
 
@@ -193,8 +198,15 @@ internal class VaultSyncManagerImpl(
                 },
         )
             .onEach {
-                syncMutex.withLock { syncDeferred.cancel() }
+                syncMutex.withLock {
+                    // Multiwarden: opening another account's item switches accounts as well.
+                    if (!syncDeferred.isCompleted) {
+                        multiwardenSyncingUserId?.let { multiwardenInterruptedUserIds += it }
+                    }
+                    syncDeferred.cancel()
+                }
                 clearUnlockedData()
+                multiwardenResumeInterruptedSync()
             }
             .launchIn(unconfinedScope)
 
@@ -251,11 +263,27 @@ internal class VaultSyncManagerImpl(
             .launchIn(ioScope)
     }
 
+    /**
+     * Multiwarden: starts the sync again that opening another account's item cut off, once its
+     * account is back.
+     */
+    private fun multiwardenResumeInterruptedSync() {
+        val userId = activeUserId ?: return
+        if (vaultLockManager.vaultUnlockDataStateFlow.value.none { it.userId == userId }) return
+        if (!multiwardenInterruptedUserIds.remove(userId)) return
+        ioScope.launch {
+            // The other account's sync has to end first, or this one is skipped.
+            syncDeferred.join()
+            if (activeUserId == userId) sync(forced = true)
+        }
+    }
+
     override fun sync(forced: Boolean) {
         ioScope.launch {
             syncMutex.withLock {
                 if (!syncDeferred.isCompleted) return@withLock
                 val userId = activeUserId ?: return@withLock
+                multiwardenSyncingUserId = userId
                 mutableDecryptCipherListResultFlow.updateToPendingOrLoading()
                 mutableDomainsStateFlow.updateToPendingOrLoading()
                 mutableFoldersStateFlow.updateToPendingOrLoading()
@@ -285,6 +313,7 @@ internal class VaultSyncManagerImpl(
             if (syncDeferred.isCompleted) {
                 activeUserId
                     ?.let { userId ->
+                        multiwardenSyncingUserId = userId
                         syncScope
                             .async { syncInternal(userId = userId, forced = forced) }
                             .also { syncDeferred = it }
@@ -376,11 +405,12 @@ internal class VaultSyncManagerImpl(
                         policies = syncResponse.policies.orEmpty(),
                     )
 
+                    vaultDiskSource.replaceVaultData(userId = userId, vault = syncResponse)
+                    // Multiwarden: after the data, so that a sync that is cut off isn't counted.
                     settingsDiskSource.storeLastSyncTime(
                         userId = userId,
                         lastSyncTime = clock.instant(),
                     )
-                    vaultDiskSource.replaceVaultData(userId = userId, vault = syncResponse)
                     fillAssistManager.syncIfNecessary()
                     val itemsAvailable = syncResponse.ciphers?.isNotEmpty() == true
                     SyncVaultDataResult.Success(itemsAvailable = itemsAvailable)

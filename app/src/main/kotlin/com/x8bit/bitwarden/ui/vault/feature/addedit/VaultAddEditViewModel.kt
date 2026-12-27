@@ -165,6 +165,12 @@ class VaultAddEditViewModel @AssistedInject constructor(
     initialState = savedStateHandle
         // Multiwarden: before anything reads the active account.
         .also {
+            // Another app asks for a new item: that has nothing to do with an item that is open.
+            if (specialCircumstanceManager.specialCircumstance != null &&
+                route.vaultAddEditType is VaultAddEditType.AddItem
+            ) {
+                multiwardenActiveAccount.holdOwnAccount(holder = it)
+            }
             multiwardenActiveAccount.holdOwnerOf(
                 it,
                 route.vaultAddEditType.vaultItemId,

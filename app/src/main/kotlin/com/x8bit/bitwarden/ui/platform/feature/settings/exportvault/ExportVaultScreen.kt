@@ -49,6 +49,7 @@ import com.bitwarden.ui.platform.manager.IntentManager
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.platform.theme.BitwardenTheme
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAccountChoicePicker
 import com.x8bit.bitwarden.ui.auth.feature.completeregistration.PasswordStrengthIndicator
 import com.x8bit.bitwarden.ui.platform.feature.settings.exportvault.model.ExportVaultFormat
 import com.x8bit.bitwarden.ui.platform.util.displayLabel
@@ -167,6 +168,9 @@ fun ExportVaultScreen(
             },
             onSendCodeClicked = { viewModel.trySendAction(ExportVaultAction.SendCodeClick) },
             onExportVaultClick = { shouldShowConfirmationDialog = true },
+            onMultiwardenAccountSelect = {
+                viewModel.trySendAction(ExportVaultAction.MultiwardenAccountSelect(it))
+            },
             modifier = Modifier.fillMaxSize(),
         )
     }
@@ -182,6 +186,7 @@ private fun ExportVaultScreenContent(
     onPasswordInputChanged: (String) -> Unit,
     onSendCodeClicked: () -> Unit,
     onExportVaultClick: () -> Unit,
+    onMultiwardenAccountSelect: (userId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -190,6 +195,17 @@ private fun ExportVaultScreenContent(
             .verticalScroll(rememberScrollState()),
     ) {
         Spacer(modifier = Modifier.height(height = 12.dp))
+        // Multiwarden: the account to export, in the combined vault.
+        state.multiwardenAccounts?.let { accounts ->
+            MultiwardenAccountChoicePicker(
+                accounts = accounts,
+                onAccountSelect = onMultiwardenAccountSelect,
+                modifier = Modifier
+                    .standardHorizontalMargin()
+                    .fillMaxWidth(),
+            )
+            Spacer(modifier = Modifier.height(height = 8.dp))
+        }
         if (state.policyPreventsExport) {
             BitwardenInfoCalloutCard(
                 text = stringResource(
@@ -286,7 +302,7 @@ private fun ExportVaultScreenContent(
             BitwardenOutlinedButton(
                 label = stringResource(BitwardenString.send_code),
                 onClick = onSendCodeClicked,
-                isEnabled = !state.policyPreventsExport,
+                isEnabled = !state.policyPreventsExport && state.multiwardenIsAccountChosen,
                 modifier = Modifier
                     .testTag("SendTOTPCodeButton")
                     .standardHorizontalMargin()
@@ -329,7 +345,8 @@ private fun ExportVaultScreenContent(
         BitwardenOutlinedButton(
             label = stringResource(id = BitwardenString.export_vault),
             onClick = onExportVaultClick,
-            isEnabled = !state.policyPreventsExport,
+            // Multiwarden: not before an account is chosen.
+            isEnabled = !state.policyPreventsExport && state.multiwardenIsAccountChosen,
             modifier = Modifier
                 .testTag("ExportVaultButton")
                 .standardHorizontalMargin()

@@ -78,10 +78,14 @@ jobs:
               com.x8bit.bitwarden.ui.tools.feature.send.*
           - name: vault
             tests: >-
+              com.x8bit.bitwarden.data.auth.repository.AuthRepositoryTest
               com.x8bit.bitwarden.data.vault.manager.VaultLockManagerTest
+              com.x8bit.bitwarden.data.vault.manager.VaultSyncManagerTest
               com.x8bit.bitwarden.data.vault.repository.VaultRepositoryTest
               com.x8bit.bitwarden.ui.platform.feature.rootnav.*
               com.x8bit.bitwarden.ui.platform.feature.search.SearchViewModelTest
+              com.x8bit.bitwarden.ui.platform.feature.settings.exportvault.ExportVaultViewModelTest
+              com.x8bit.bitwarden.ui.platform.feature.settings.folders.addedit.*
               com.x8bit.bitwarden.ui.vault.feature.addedit.VaultAddEditViewModelTest
               com.x8bit.bitwarden.ui.vault.feature.item.VaultItemViewModelTest
               com.x8bit.bitwarden.ui.vault.feature.itemlisting.VaultItemListingViewModelTest

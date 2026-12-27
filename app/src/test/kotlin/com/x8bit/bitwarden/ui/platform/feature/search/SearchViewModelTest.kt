@@ -67,6 +67,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UpdateCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccount
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.platform.feature.search.model.SearchType
 import com.x8bit.bitwarden.ui.platform.feature.search.util.createMockDisplayItemForCipher
@@ -332,6 +333,37 @@ class SearchViewModelTest : BaseViewModelTest() {
                 assertEquals(
                     SearchEvent.NavigateToPlanModal,
                     awaitItem(),
+                )
+            }
+        }
+
+    // Multiwarden: a protected item of another account.
+    @Test
+    fun `MasterPasswordRepromptSubmit should check the password of the item's own account`() =
+        runTest {
+            val combinedVault = object : MultiwardenCombinedVault by
+            MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository) {
+                override fun otherOwnerOf(itemId: String): MultiwardenAccount? =
+                    MultiwardenAccount(userId = "owner", email = "", isPremium = false)
+                        .takeIf { itemId == "mockId-1" }
+            }
+            coEvery {
+                authRepository.validatePassword(password = any(), multiwardenUserId = any())
+            } returns ValidatePasswordResult.Success(isValid = false)
+
+            createViewModel(multiwardenCombinedVault = combinedVault).trySendAction(
+                SearchAction.MasterPasswordRepromptSubmit(
+                    password = "password",
+                    masterPasswordRepromptData = MasterPasswordRepromptData.Autofill(
+                        cipherId = "mockId-1",
+                    ),
+                ),
+            )
+
+            coVerify {
+                authRepository.validatePassword(
+                    password = "password",
+                    multiwardenUserId = "owner",
                 )
             }
         }

@@ -52,6 +52,8 @@ import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UpdateCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
+import com.x8bit.bitwarden.multiwarden.multiwardenItemId
+import com.x8bit.bitwarden.multiwarden.repromptUserId
 import com.x8bit.bitwarden.ui.platform.feature.search.model.AutofillSelectionOption
 import com.x8bit.bitwarden.ui.platform.feature.search.model.SearchType
 import com.x8bit.bitwarden.ui.platform.feature.search.util.filterAndOrganize
@@ -164,14 +166,32 @@ class SearchViewModel @AssistedInject constructor(
     }
 
     /**
-     * Multiwarden: the combined vault's data, except where an item is picked for autofill or a
-     * TOTP code, which only work with the active account's items.
+     * Multiwarden: the combined vault's data, also where an item is picked for autofill, except
+     * where a TOTP code is picked, which only works with the active account's items.
      */
     private val multiwardenVaultDataStateFlow: StateFlow<DataState<VaultData>>
-        get() = if (state.isAutofill || state.isTotp) {
+        get() = if (state.isTotp) {
             vaultRepo.vaultDataStateFlow
         } else {
             multiwardenCombinedVault.vaultDataStateFlow
+        }
+
+    /** Multiwarden: see [MultiwardenCombinedVault.hasMasterPassword]. */
+    private val multiwardenHasMasterPassword: Boolean
+        get() = if (!state.isTotp) {
+            multiwardenCombinedVault.hasMasterPassword(isActive = state.hasMasterPassword)
+        } else {
+            state.hasMasterPassword
+        }
+
+    /** Multiwarden: see [MultiwardenCombinedVault.restrictionsLeft]. */
+    private val multiwardenRestrictItemTypesPolicyOrgIds: List<String>
+        get() = if (!state.isTotp) {
+            multiwardenCombinedVault.restrictionsLeft(
+                organizationIds = state.restrictItemTypesPolicyOrgIds,
+            )
+        } else {
+            state.restrictItemTypesPolicyOrgIds
         }
 
     init {
@@ -319,7 +339,13 @@ class SearchViewModel @AssistedInject constructor(
         action: SearchAction.MasterPasswordRepromptSubmit,
     ) {
         viewModelScope.launch {
-            val result = authRepo.validatePassword(password = action.password)
+            val result = authRepo.validatePassword(
+                password = action.password,
+                // Multiwarden: the master password of the account that owns the item.
+                multiwardenUserId = multiwardenCombinedVault.repromptUserId(
+                    itemId = action.masterPasswordRepromptData.multiwardenItemId,
+                ),
+            )
             sendAction(
                 SearchAction.Internal.ValidatePasswordResultReceive(
                     masterPasswordRepromptData = action.masterPasswordRepromptData,
@@ -1133,7 +1159,8 @@ class SearchViewModel @AssistedInject constructor(
                             .successes
                             .filterAndOrganize(searchType, state.searchTerm)
                             .applyRestrictItemTypesPolicy(
-                                restrictItemTypesPolicyOrgIds = state.restrictItemTypesPolicyOrgIds,
+                                restrictItemTypesPolicyOrgIds =
+                                    multiwardenRestrictItemTypesPolicyOrgIds,
                             )
                             .toFilteredList(
                                 vaultFilterType = state
@@ -1143,7 +1170,7 @@ class SearchViewModel @AssistedInject constructor(
                             )
                             .toViewState(
                                 searchTerm = state.searchTerm,
-                                hasMasterPassword = state.hasMasterPassword,
+                                hasMasterPassword = multiwardenHasMasterPassword,
                                 baseIconUrl = state.baseIconUrl,
                                 isIconLoadingDisabled = state.isIconLoadingDisabled,
                                 isAutofill = state.isAutofill,

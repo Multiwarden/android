@@ -12,6 +12,7 @@ import kotlinx.parcelize.Parcelize
  * screen for it is open, without a visible switch, and returns to the user's own choice when the
  * screen closes.
  */
+@Suppress("TooManyFunctions")
 interface MultiwardenActiveAccount {
     /**
      * Makes the account that owns any of the given items active until [holder] is
@@ -26,6 +27,18 @@ interface MultiwardenActiveAccount {
      * Returns whether it is, which it is not when it is locked by now.
      */
     fun hold(holder: Any, userId: String): Boolean
+
+    /**
+     * Makes the user's own account active until [holder] is [released][release], also while a
+     * screen of another account is still open somewhere. For a new item that another app asks for.
+     */
+    fun holdOwnAccount(holder: Any)
+
+    /**
+     * Forgets which account to return to, because the user picks an account themselves. Screens
+     * that are still open no longer change the active account when they close.
+     */
+    fun leaveOtherAccount()
 
     /**
      * Ends what [holder] started with [hold] or [holdOwnerOf].
@@ -79,9 +92,12 @@ interface MultiwardenActiveAccount {
      * A [MultiwardenActiveAccount] for a single account. Used as the default in Bitwarden's
      * classes, so their own tests keep testing Bitwarden's behaviour.
      */
+    @Suppress("TooManyFunctions")
     object SingleAccount : MultiwardenActiveAccount {
         override fun holdOwnerOf(holder: Any, vararg itemIds: String?) = Unit
         override fun hold(holder: Any, userId: String): Boolean = false
+        override fun holdOwnAccount(holder: Any) = Unit
+        override fun leaveOtherAccount() = Unit
         override fun release(holder: Any) = Unit
         override suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T = block()
         override suspend fun <T> withOwnerOfSend(sendId: String, block: suspend () -> T): T =

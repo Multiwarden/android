@@ -21,6 +21,8 @@ import com.x8bit.bitwarden.data.platform.repository.SettingsRepository
 import com.x8bit.bitwarden.data.vault.manager.model.VerificationCodeItem
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenIconServers
+import com.x8bit.bitwarden.multiwarden.repromptUserId
 import com.x8bit.bitwarden.ui.vault.feature.vault.model.VaultFilterType
 import com.x8bit.bitwarden.ui.vault.feature.vault.util.toLoginIconData
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -49,7 +51,7 @@ class VerificationCodeViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val vaultRepository: VaultRepository,
     // Multiwarden: the combined vault's codes (every unlocked account's).
-    multiwardenCombinedVault: MultiwardenCombinedVault =
+    private val multiwardenCombinedVault: MultiwardenCombinedVault =
         MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
 ) : BaseViewModel<VerificationCodeState, VerificationCodeEvent, VerificationCodeAction>(
     // We load the state from the savedStateHandle for testing purposes.
@@ -140,7 +142,13 @@ class VerificationCodeViewModel @Inject constructor(
 
     private fun handleMasterPasswordSubmit(action: VerificationCodeAction.MasterPasswordSubmit) {
         viewModelScope.launch {
-            val result = authRepository.validatePassword(action.password)
+            val result = authRepository.validatePassword(
+                password = action.password,
+                // Multiwarden: the master password of the account that owns the item.
+                multiwardenUserId = multiwardenCombinedVault.repromptUserId(
+                    itemId = action.cipherId,
+                ),
+            )
             sendAction(
                 VerificationCodeAction.Internal.ValidatePasswordResultReceive(
                     result = result,
@@ -357,13 +365,21 @@ class VerificationCodeViewModel @Inject constructor(
                             VerificationCodeDisplayItem(
                                 id = item.id,
                                 authCode = item.code,
-                                hideAuthCode = item.hasPasswordReprompt && state.hasMasterPassword,
+                                hideAuthCode = item.hasPasswordReprompt &&
+                                    // Multiwarden: codes of accounts without a master password
+                                    // are not marked in the combined vault.
+                                    multiwardenCombinedVault.hasMasterPassword(
+                                        isActive = state.hasMasterPassword,
+                                    ),
                                 label = item.name,
                                 supportingLabel = item.username,
                                 periodSeconds = item.periodSeconds,
                                 timeLeftSeconds = item.timeLeftSeconds,
                                 startIcon = item.uriLoginViewList.toLoginIconData(
-                                    baseIconUrl = state.baseIconUrl,
+                                    baseIconUrl = MultiwardenIconServers.urlFor(
+                                        itemId = item.id,
+                                        baseIconUrl = state.baseIconUrl,
+                                    ),
                                     isIconLoadingDisabled = state.isIconLoadingDisabled,
                                     usePasskeyDefaultIcon = false,
                                 ),

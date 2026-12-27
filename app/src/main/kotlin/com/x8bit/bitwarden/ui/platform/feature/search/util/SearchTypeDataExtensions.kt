@@ -21,6 +21,7 @@ import com.bitwarden.vault.FolderView
 import com.x8bit.bitwarden.data.autofill.util.isActiveWithFido2Credentials
 import com.x8bit.bitwarden.data.autofill.util.login
 import com.x8bit.bitwarden.data.platform.util.isActive
+import com.x8bit.bitwarden.multiwarden.MultiwardenIconServers
 import com.x8bit.bitwarden.ui.platform.feature.search.SearchState
 import com.x8bit.bitwarden.ui.platform.feature.search.SearchTypeData
 import com.x8bit.bitwarden.ui.platform.feature.search.model.AutofillSelectionOption
@@ -271,7 +272,7 @@ private fun CipherListView.toIconData(
     when (val cipherType = this.type) {
         is CipherListViewType.Login -> {
             cipherType.v1.uris.toLoginIconData(
-                baseIconUrl = baseIconUrl,
+                baseIconUrl = MultiwardenIconServers.urlFor(id, baseIconUrl),
                 isIconLoadingDisabled = isIconLoadingDisabled,
                 usePasskeyDefaultIcon = this.isActiveWithFido2Credentials,
             )
