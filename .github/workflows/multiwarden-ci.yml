@@ -23,8 +23,10 @@ on:
         default: false
 
 concurrency:
-  group: multiwarden-ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Releases and syncs (workflow_dispatch) get their own group, so they never wait for or lose to
+  # a push. A newer commit replaces the run of an older one, on pull requests and on main.
+  group: multiwarden-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 permissions:
   contents: write
@@ -32,8 +34,8 @@ permissions:
   packages: read
 
 jobs:
-  test:
-    name: Lint and test
+  lint:
+    name: Lint
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -54,32 +56,61 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew detekt
 
+  test:
+    name: Test ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      # Running the tests takes far longer than compiling them, so they are split over runners.
+      matrix:
+        include:
+          - name: autofill and passkeys
+            tests: >-
+              com.x8bit.bitwarden.data.autofill.*
+              com.x8bit.bitwarden.AutofillCallbackViewModelTest
+              com.x8bit.bitwarden.CredentialProviderViewModelTest
+              com.x8bit.bitwarden.MainViewModelTest
+              com.x8bit.bitwarden.data.credentials.*
+          - name: Multiwarden and Send
+            tests: >-
+              com.x8bit.bitwarden.multiwarden.*
+              com.x8bit.bitwarden.ui.tools.feature.send.*
+          - name: vault
+            tests: >-
+              com.x8bit.bitwarden.data.vault.manager.VaultLockManagerTest
+              com.x8bit.bitwarden.data.vault.repository.VaultRepositoryTest
+              com.x8bit.bitwarden.ui.platform.feature.rootnav.*
+              com.x8bit.bitwarden.ui.platform.feature.search.SearchViewModelTest
+              com.x8bit.bitwarden.ui.vault.feature.addedit.VaultAddEditViewModelTest
+              com.x8bit.bitwarden.ui.vault.feature.item.VaultItemViewModelTest
+              com.x8bit.bitwarden.ui.vault.feature.itemlisting.VaultItemListingViewModelTest
+              com.x8bit.bitwarden.ui.vault.feature.vault.VaultViewModelTest
+              com.x8bit.bitwarden.ui.vault.feature.verificationcode.VerificationCodeViewModelTest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
       - name: Test Multiwarden changes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TESTS: ${{ matrix.tests }}
         run: |
-          ./gradlew :app:testFdroidDebugUnitTest \
-            --tests 'com.x8bit.bitwarden.multiwarden.*' \
-            --tests 'com.x8bit.bitwarden.data.autofill.*' \
-            --tests 'com.x8bit.bitwarden.AutofillCallbackViewModelTest' \
-            --tests 'com.x8bit.bitwarden.CredentialProviderViewModelTest' \
-            --tests 'com.x8bit.bitwarden.MainViewModelTest' \
-            --tests 'com.x8bit.bitwarden.data.credentials.*' \
-            --tests 'com.x8bit.bitwarden.data.vault.manager.VaultLockManagerTest' \
-            --tests 'com.x8bit.bitwarden.data.vault.repository.VaultRepositoryTest' \
-            --tests 'com.x8bit.bitwarden.ui.platform.feature.rootnav.*' \
-            --tests 'com.x8bit.bitwarden.ui.platform.feature.search.SearchViewModelTest' \
-            --tests 'com.x8bit.bitwarden.ui.tools.feature.send.*' \
-            --tests 'com.x8bit.bitwarden.ui.vault.feature.addedit.VaultAddEditViewModelTest' \
-            --tests 'com.x8bit.bitwarden.ui.vault.feature.item.VaultItemViewModelTest' \
-            --tests 'com.x8bit.bitwarden.ui.vault.feature.itemlisting.VaultItemListingViewModelTest' \
-            --tests 'com.x8bit.bitwarden.ui.vault.feature.vault.VaultViewModelTest' \
-            --tests 'com.x8bit.bitwarden.ui.vault.feature.verificationcode.VerificationCodeViewModelTest'
+          set -f # keep the * in the test names
+          args=()
+          for test in $TESTS; do args+=(--tests "$test"); done
+          ./gradlew :app:testFdroidDebugUnitTest "${args[@]}"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: test-reports
+          name: test-reports-${{ strategy.job-index }}
           path: app/build/reports/tests
 
   build:
@@ -161,7 +192,7 @@ jobs:
   release:
     name: Publish release
     if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
-    needs: [test, build]
+    needs: [lint, test, build]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -219,7 +250,7 @@ jobs:
     name: Merge sync
     # Only for the upstream sync branches, started by multiwarden-upstream-sync.yml.
     if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/sync/bitwarden-')
-    needs: [test, build]
+    needs: [lint, test, build]
     runs-on: ubuntu-24.04
     permissions:
       actions: write
