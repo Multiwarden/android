@@ -2,14 +2,18 @@ package com.x8bit.bitwarden.multiwarden.ui.health
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -18,6 +22,7 @@ import com.bitwarden.ui.platform.base.util.standardHorizontalMargin
 import com.bitwarden.ui.platform.base.util.toListItemCardStyle
 import com.bitwarden.ui.platform.components.button.BitwardenOutlinedButton
 import com.bitwarden.ui.platform.components.header.BitwardenListHeaderText
+import com.bitwarden.ui.platform.components.indicator.BitwardenCircularProgressIndicator
 import com.bitwarden.ui.platform.components.model.CardStyle
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
@@ -90,34 +95,7 @@ private fun Summary(
 ) {
     val passwords = state.passwords
     Spacer(modifier = Modifier.height(height = 16.dp))
-    Text(
-        text = when (passwords) {
-            MultiwardenHealthState.Passwords.Checking -> {
-                stringResource(id = R.string.multiwarden_scanning_your_vault)
-            }
-
-            MultiwardenHealthState.Passwords.Failed -> {
-                stringResource(id = R.string.multiwarden_health_scan_failed)
-            }
-
-            is MultiwardenHealthState.Passwords.Ready -> if (passwords.atRiskCount > 0) {
-                stringResource(
-                    id = R.string.multiwarden_passwords_need_fixing,
-                    passwords.atRiskCount.toString(),
-                    passwords.totalCount.toString(),
-                )
-            } else {
-                stringResource(id = R.string.multiwarden_vault_is_healthy)
-            }
-        },
-        style = BitwardenTheme.typography.titleMedium,
-        color = BitwardenTheme.colorScheme.text.primary,
-        modifier = Modifier
-            .testTag(tag = "MultiwardenHealthSummary")
-            .fillMaxWidth()
-            .standardHorizontalMargin()
-            .padding(horizontal = 16.dp),
-    )
+    SummaryTitle(passwords = passwords)
     if (passwords == MultiwardenHealthState.Passwords.Failed) {
         Hint(text = stringResource(id = R.string.multiwarden_health_scan_failed_description))
         BitwardenOutlinedButton(
@@ -137,6 +115,53 @@ private fun Summary(
         )
     } else {
         Spacer(modifier = Modifier.height(height = 16.dp))
+    }
+}
+
+/**
+ * What the password check found, with a spinner while it runs.
+ */
+@Composable
+private fun SummaryTitle(passwords: MultiwardenHealthState.Passwords) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(space = 12.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .standardHorizontalMargin()
+            .padding(horizontal = 16.dp),
+    ) {
+        if (passwords == MultiwardenHealthState.Passwords.Checking) {
+            BitwardenCircularProgressIndicator(
+                modifier = Modifier
+                    .testTag(tag = "MultiwardenHealthScanning")
+                    .size(size = 24.dp),
+            )
+        }
+        Text(
+            text = when (passwords) {
+                MultiwardenHealthState.Passwords.Checking -> {
+                    stringResource(id = R.string.multiwarden_scanning_your_vault)
+                }
+
+                MultiwardenHealthState.Passwords.Failed -> {
+                    stringResource(id = R.string.multiwarden_health_scan_failed)
+                }
+
+                is MultiwardenHealthState.Passwords.Ready -> if (passwords.atRiskCount > 0) {
+                    stringResource(
+                        id = R.string.multiwarden_passwords_need_fixing,
+                        passwords.atRiskCount.toString(),
+                        passwords.totalCount.toString(),
+                    )
+                } else {
+                    stringResource(id = R.string.multiwarden_vault_is_healthy)
+                }
+            },
+            style = BitwardenTheme.typography.titleMedium,
+            color = BitwardenTheme.colorScheme.text.primary,
+            modifier = Modifier.testTag(tag = "MultiwardenHealthSummary"),
+        )
     }
 }
 
@@ -280,8 +305,8 @@ private fun Hint(text: String) {
 @get:DrawableRes
 private val PasswordRisk.iconRes: Int
     get() = when (this) {
-        PasswordRisk.EXPOSED -> BitwardenDrawable.ic_warning
-        PasswordRisk.WEAK -> BitwardenDrawable.ic_unlocked
+        PasswordRisk.EXPOSED -> BitwardenDrawable.ic_clear
+        PasswordRisk.WEAK -> BitwardenDrawable.ic_warning
         PasswordRisk.REUSED -> BitwardenDrawable.ic_refresh
     }
 

@@ -28,6 +28,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.SendData
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.ui.vault.feature.itemlisting.model.ListingItemOverflowAction.VaultAction
 import com.x8bit.bitwarden.ui.vault.feature.util.toOverflowActions
+import com.x8bit.bitwarden.ui.vault.feature.vault.model.VaultFilterType
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -57,6 +58,7 @@ class MultiwardenCombinedVaultTest {
         MutableStateFlow<DataState<VaultData>>(DataState.Loaded(ACTIVE_VAULT_DATA))
     private val vaultRepository: VaultRepository = mockk {
         every { vaultDataStateFlow } returns mutableVaultDataStateFlow
+        every { vaultFilterType } returns VaultFilterType.AllVaults
         every { sendDataStateFlow } returns
             MutableStateFlow(DataState.Loaded(SendData(sendViewList = listOf(ACTIVE_SEND))))
     }

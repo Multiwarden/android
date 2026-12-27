@@ -137,7 +137,7 @@
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/SettingsViewModel.kt": {
     "markers": 6,
-    "references": 18
+    "references": 20
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/settings/autofill/blockautofill/util/StringExtensions.kt": {
     "markers": 1,
@@ -193,7 +193,7 @@
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingScreen.kt": {
     "markers": 4,
-    "references": 30
+    "references": 32
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModel.kt": {
     "markers": 29,
@@ -201,11 +201,11 @@
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultScreen.kt": {
     "markers": 4,
-    "references": 30
+    "references": 31
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt": {
-    "markers": 17,
-    "references": 73
+    "markers": 18,
+    "references": 77
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/util/UserStateExtensions.kt": {
     "markers": 2,
@@ -214,6 +214,18 @@
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/verificationcode/VerificationCodeViewModel.kt": {
     "markers": 1,
     "references": 7
+  },
+  "app/src/main/res/drawable/ic_multiwarden.xml": {
+    "markers": 1,
+    "references": 1
+  },
+  "app/src/main/res/drawable/ic_multiwarden_health.xml": {
+    "markers": 1,
+    "references": 1
+  },
+  "app/src/main/res/drawable/ic_multiwarden_sort.xml": {
+    "markers": 1,
+    "references": 1
   },
   "app/src/test/kotlin/com/x8bit/bitwarden/AutofillCallbackViewModelTest.kt": {
     "markers": 1,
@@ -272,8 +284,8 @@
     "references": 16
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt": {
-    "markers": 6,
-    "references": 19
+    "markers": 8,
+    "references": 27
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/model/AccountSummary.kt": {
     "markers": 3,
