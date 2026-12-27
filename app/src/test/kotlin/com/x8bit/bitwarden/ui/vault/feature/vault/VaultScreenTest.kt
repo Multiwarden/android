@@ -1,17 +1,21 @@
 package com.x8bit.bitwarden.ui.vault.feature.vault
 
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isPopup
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -292,6 +296,42 @@ class VaultScreenTest : BitwardenComposeTest() {
             accountSummaries = accountSummaries,
         )
         assertTrue(onDimBottomNavBarRequestCalled)
+    }
+
+    @Suppress("MaxLineLength")
+    @Test
+    fun `account switcher shows no account as the active one while the combined vault is on`() {
+        mutableStateFlow.update {
+            it.copy(
+                accountSummaries = persistentListOf(
+                    ACTIVE_ACCOUNT_SUMMARY,
+                    LOCKED_ACCOUNT_SUMMARY.copy(isVaultUnlocked = true),
+                ),
+                isMultiwardenCombinedAvailable = true,
+            )
+        }
+        composeTestRule.performAccountIconClick()
+        composeTestRule
+            .onAllNodesWithText(text = "unlocked", useUnmergedTree = true)
+            .filter(hasTestTag("AccountStatusLabel"))
+            .assertCountEquals(1)
+        composeTestRule
+            .onAllNodesWithTag(testTag = "ActiveVaultIcon", useUnmergedTree = true)
+            .assertCountEquals(1)
+
+        mutableStateFlow.update { it.copy(isMultiwardenCombinedOn = true) }
+
+        composeTestRule
+            .onAllNodesWithText(text = "unlocked", useUnmergedTree = true)
+            .filter(hasTestTag("AccountStatusLabel"))
+            .assertCountEquals(2)
+        composeTestRule
+            .onAllNodesWithTag(testTag = "ActiveVaultIcon", useUnmergedTree = true)
+            .assertCountEquals(0)
+
+        // The account itself is passed on unchanged.
+        composeTestRule.performAccountClick(accountSummary = ACTIVE_ACCOUNT_SUMMARY)
+        verify { viewModel.trySendAction(VaultAction.SwitchAccountClick(ACTIVE_ACCOUNT_SUMMARY)) }
     }
 
     @Suppress("MaxLineLength")

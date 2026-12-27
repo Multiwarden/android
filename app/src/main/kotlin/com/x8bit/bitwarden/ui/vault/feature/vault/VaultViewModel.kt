@@ -2018,6 +2018,12 @@ data class VaultState(
 ) : Parcelable {
 
     /**
+     * Multiwarden: whether the screen shows the combined vault (every unlocked account's items).
+     */
+    val isMultiwardenCombinedShown: Boolean
+        get() = isMultiwardenCombinedOn && isMultiwardenCombinedAvailable
+
+    /**
      * Indicates what action card to display.
      */
     val actionCard: ActionCardState?

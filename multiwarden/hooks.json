@@ -193,7 +193,7 @@
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingScreen.kt": {
     "markers": 4,
-    "references": 30
+    "references": 32
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModel.kt": {
     "markers": 25,
@@ -201,11 +201,11 @@
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultScreen.kt": {
     "markers": 4,
-    "references": 30
+    "references": 31
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt": {
-    "markers": 14,
-    "references": 62
+    "markers": 15,
+    "references": 66
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/util/UserStateExtensions.kt": {
     "markers": 2,
@@ -252,8 +252,8 @@
     "references": 4
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt": {
-    "markers": 6,
-    "references": 19
+    "markers": 8,
+    "references": 27
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/model/AccountSummary.kt": {
     "markers": 3,
