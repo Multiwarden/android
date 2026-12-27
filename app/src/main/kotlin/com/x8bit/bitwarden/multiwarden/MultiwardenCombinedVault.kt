@@ -2,6 +2,7 @@ package com.x8bit.bitwarden.multiwarden
 
 import com.bitwarden.core.data.repository.model.DataState
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
+import com.x8bit.bitwarden.data.vault.manager.model.VerificationCodeItem
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.SendData
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
@@ -9,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.time.Instant
 
 /**
  * Multiwarden: the combined vault. When it is on and more than one account is unlocked, the vault
@@ -65,6 +67,30 @@ interface MultiwardenCombinedVault {
     fun otherOwnerOf(itemId: String): MultiwardenAccount?
 
     /**
+     * Whether the account that owns the item with the given [itemId] has Premium: what decides
+     * about actions on that item. [isActivePremium] is the answer outside the combined vault.
+     */
+    fun isOwnerPremium(itemId: String, isActivePremium: Boolean): Boolean
+
+    /**
+     * Whether the combined vault is on and any of its accounts has Premium: what decides about
+     * what the accounts share, such as opening the archive.
+     */
+    fun isAnyAccountPremium(): Boolean
+
+    /**
+     * The verification codes of the active account, or, in the combined vault, of every unlocked
+     * account, without the items whose own account has no access to codes.
+     */
+    fun getAuthCodesFlow(): Flow<DataState<List<VerificationCodeItem>>>
+
+    /**
+     * The IDs of the items [getAuthCodesFlow] has a code for. [isActivePremium] is whether the
+     * active account has Premium.
+     */
+    suspend fun getValidTotpCipherIds(isActivePremium: Boolean, time: Instant): Set<String>
+
+    /**
      * The link to share for a Send in the combined vault: the given [sendUrl], which Bitwarden
      * makes for the active account's server, on the server of the account the Send belongs to.
      */
@@ -104,6 +130,19 @@ interface MultiwardenCombinedVault {
                 override fun setItemSort(itemSort: MultiwardenItemSort) = Unit
                 override fun setCombinedModeOn(isOn: Boolean) = Unit
                 override fun otherOwnerOf(itemId: String): MultiwardenAccount? = null
+                override fun isOwnerPremium(itemId: String, isActivePremium: Boolean): Boolean =
+                    isActivePremium
+
+                override fun isAnyAccountPremium(): Boolean = false
+                override fun getAuthCodesFlow(): Flow<DataState<List<VerificationCodeItem>>> =
+                    vaultRepository.getAuthCodesFlow()
+
+                override suspend fun getValidTotpCipherIds(
+                    isActivePremium: Boolean,
+                    time: Instant,
+                ): Set<String> =
+                    vaultRepository.getValidTotpCipherIds(isPremium = isActivePremium, time = time)
+
                 override fun sendUrlOnOwnServer(sendUrl: String): String = sendUrl
                 override suspend fun getOtherAccountCipher(cipherId: String): GetCipherResult? =
                     null

@@ -67,6 +67,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UpdateCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.platform.feature.search.model.SearchType
 import com.x8bit.bitwarden.ui.platform.feature.search.util.createMockDisplayItemForCipher
 import com.x8bit.bitwarden.ui.platform.feature.search.util.filterAndOrganize
@@ -332,6 +333,49 @@ class SearchViewModelTest : BaseViewModelTest() {
                     SearchEvent.NavigateToPlanModal,
                     awaitItem(),
                 )
+            }
+        }
+
+    // Multiwarden: only the item's own account has Premium, or only the active one.
+    @Test
+    fun `ArchiveClick should need Premium of the combined item's own account`() =
+        runTest {
+            coEvery {
+                vaultRepository.archiveCipher(cipherId = any(), cipherView = any())
+            } returns ArchiveCipherResult.Success
+            listOf(true, false).forEach { isOwnerPremium ->
+                mutableUserStateFlow.update { userState ->
+                    userState?.copy(
+                        accounts = userState.accounts.map {
+                            it.copy(isPremium = !isOwnerPremium)
+                        },
+                    )
+                }
+                val combinedVault = object : MultiwardenCombinedVault by
+                MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository) {
+                    override fun isOwnerPremium(
+                        itemId: String,
+                        isActivePremium: Boolean,
+                    ): Boolean = isOwnerPremium
+                }
+                val viewModel = createViewModel(multiwardenCombinedVault = combinedVault)
+
+                viewModel.trySendAction(
+                    SearchAction.OverflowOptionClick(
+                        overflowAction = ListingItemOverflowAction.VaultAction.ArchiveClick(
+                            cipherId = "mockId-1",
+                        ),
+                    ),
+                )
+
+                assertEquals(
+                    !isOwnerPremium,
+                    viewModel.stateFlow.value.dialogState is
+                        SearchState.DialogState.ArchiveRequiresPremium,
+                )
+            }
+            coVerify(exactly = 1) {
+                vaultRepository.archiveCipher(cipherId = "mockId-1", cipherView = any())
             }
         }
 
@@ -2336,6 +2380,9 @@ class SearchViewModelTest : BaseViewModelTest() {
     @Suppress("CyclomaticComplexMethod")
     private fun createViewModel(
         initialState: SearchState? = null,
+        // Multiwarden: the combined vault.
+        multiwardenCombinedVault: MultiwardenCombinedVault =
+            MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
     ): SearchViewModel = SearchViewModel(
         route = VaultUnlockedGraph.SearchRoute(
             searchType = when (val searchType = initialState?.searchType) {
@@ -2383,6 +2430,7 @@ class SearchViewModelTest : BaseViewModelTest() {
         premiumStateManager = premiumStateManager,
         featureFlagManager = featureFlagManager,
         snackbarRelayManager = snackbarRelayManager,
+        multiwardenCombinedVault = multiwardenCombinedVault,
     )
 
     /**

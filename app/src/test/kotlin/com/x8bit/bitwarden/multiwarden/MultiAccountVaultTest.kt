@@ -219,6 +219,40 @@ class MultiAccountVaultTest {
         assertTrue(result is GenerateTotpResult.Error)
     }
 
+    @Test
+    fun `generateTotp should fail when the account that owns the item has no Premium`() = runTest {
+        mutableUserStateFlow.value = userState(
+            account(userId = ACTIVE_USER_ID, isVaultUnlocked = true, isPremium = true),
+            account(userId = OTHER_USER_ID, isVaultUnlocked = true, isPremium = false),
+        )
+        coEvery { vaultDiskSource.getCiphers(userId = OTHER_USER_ID) } returns emptyList()
+        coEvery {
+            vaultSdkSource.decryptCipherListWithFailures(
+                userId = OTHER_USER_ID,
+                cipherList = emptyList(),
+            )
+        } returns DecryptCipherListResult(
+            successes = listOf(createMockCipherListView(number = 1, id = CIPHER_ID)),
+            failures = emptyList(),
+        )
+            .asSuccess()
+
+        val result = multiAccountVault.generateTotp(
+            userId = OTHER_USER_ID,
+            cipherId = CIPHER_ID,
+            time = Instant.EPOCH,
+        )
+
+        assertTrue(result is GenerateTotpResult.Error)
+        coVerify(exactly = 0) {
+            vaultSdkSource.generateTotpForCipherListView(
+                userId = any(),
+                cipherListView = any(),
+                time = any(),
+            )
+        }
+    }
+
     private fun unlockOtherAccount() {
         mutableUserStateFlow.value = userState(
             account(userId = ACTIVE_USER_ID, isVaultUnlocked = true),

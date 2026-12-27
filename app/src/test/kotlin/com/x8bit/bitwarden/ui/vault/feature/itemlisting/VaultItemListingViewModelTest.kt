@@ -106,6 +106,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.GenerateTotpResult
 import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.credentials.manager.model.AssertFido2CredentialResult
 import com.x8bit.bitwarden.ui.credentials.manager.model.CreateCredentialResult
 import com.x8bit.bitwarden.ui.credentials.manager.model.GetCredentialsResult
@@ -1106,6 +1107,70 @@ class VaultItemListingViewModelTest : BaseViewModelTest() {
                     awaitItem(),
                 )
             }
+        }
+
+    // Multiwarden: only the item's own account has Premium, or only the active one.
+    @Test
+    fun `ArchiveClick should need Premium of the combined item's own account`() =
+        runTest {
+            coEvery {
+                vaultRepository.archiveCipher(cipherId = any(), cipherView = any())
+            } returns ArchiveCipherResult.Success
+            listOf(true, false).forEach { isOwnerPremium ->
+                mutableUserStateFlow.update { userState ->
+                    userState?.copy(
+                        accounts = userState.accounts.map {
+                            it.copy(isPremium = !isOwnerPremium)
+                        },
+                    )
+                }
+                val combinedVault = object : MultiwardenCombinedVault by
+                MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository) {
+                    override fun isOwnerPremium(
+                        itemId: String,
+                        isActivePremium: Boolean,
+                    ): Boolean = isOwnerPremium
+                }
+                val viewModel = createVaultItemListingViewModel(
+                    multiwardenCombinedVault = combinedVault,
+                )
+
+                viewModel.trySendAction(
+                    VaultItemListingsAction.OverflowOptionClick(
+                        action = ListingItemOverflowAction.VaultAction.ArchiveClick(
+                            cipherId = "mockId-1",
+                        ),
+                    ),
+                )
+
+                assertEquals(
+                    !isOwnerPremium,
+                    viewModel.stateFlow.value.dialogState is
+                        VaultItemListingState.DialogState.ArchiveRequiresPremium,
+                )
+            }
+            coVerify(exactly = 1) {
+                vaultRepository.archiveCipher(cipherId = "mockId-1", cipherView = any())
+            }
+        }
+
+    // Multiwarden: the archive also shows the other accounts' items.
+    @Test
+    fun `isMultiwardenAnyPremium should be set when another combined account has Premium`() =
+        runTest {
+            val combinedVault = object : MultiwardenCombinedVault by
+            MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository) {
+                override fun isAnyAccountPremium(): Boolean = true
+            }
+            assertFalse(
+                createVaultItemListingViewModel().stateFlow.value.isMultiwardenAnyPremium,
+            )
+            assertTrue(
+                createVaultItemListingViewModel(multiwardenCombinedVault = combinedVault)
+                    .stateFlow
+                    .value
+                    .isMultiwardenAnyPremium,
+            )
         }
 
     @Test
@@ -6779,6 +6844,9 @@ class VaultItemListingViewModelTest : BaseViewModelTest() {
 
     private fun createVaultItemListingViewModel(
         vaultItemListingType: VaultItemListingType = VaultItemListingType.Login,
+        // Multiwarden: the combined vault.
+        multiwardenCombinedVault: MultiwardenCombinedVault =
+            MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
     ): VaultItemListingViewModel =
         VaultItemListingViewModel(
             vaultItemListingType = vaultItemListingType,
@@ -6803,6 +6871,7 @@ class VaultItemListingViewModelTest : BaseViewModelTest() {
             premiumStateManager = premiumStateManager,
             relyingPartyParser = relyingPartyParser,
             featureFlagManager = featureFlagManager,
+            multiwardenCombinedVault = multiwardenCombinedVault,
         )
 
     @Suppress("MaxLineLength")

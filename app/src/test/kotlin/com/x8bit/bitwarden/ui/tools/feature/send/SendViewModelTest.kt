@@ -28,6 +28,7 @@ import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.DeleteSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.SendData
+import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.tools.feature.send.model.SendItemType
 import com.x8bit.bitwarden.ui.tools.feature.send.util.toViewState
@@ -181,6 +182,31 @@ class SendViewModelTest : BaseViewModelTest() {
             viewModel.stateFlow.value,
         )
     }
+
+    // Multiwarden: the new Send can go into any account of the combined vault.
+    @Test
+    fun `AddSendClick should allow a file Send when another combined account has Premium`() =
+        runTest {
+            mutableEffectiveSendPolicyFlow.value = DEFAULT_EFFECTIVE_SEND_POLICY.copy(
+                allowedSendTypes = listOf(SendTypeJson.FILE),
+            )
+            mutableUserStateFlow.value = DEFAULT_USER_STATE.copy(
+                accounts = listOf(DEFAULT_USER_ACCOUNT_STATE.copy(isPremium = false)),
+            )
+            val combinedVault = object : MultiwardenCombinedVault by
+            MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepo) {
+                override fun isAnyAccountPremium(): Boolean = true
+            }
+            val viewModel = createViewModel(multiwardenCombinedVault = combinedVault)
+
+            viewModel.eventFlow.test {
+                viewModel.trySendAction(SendAction.AddSendClick)
+                assertEquals(
+                    SendEvent.NavigateNewSend(sendType = SendItemType.FILE),
+                    awaitItem(),
+                )
+            }
+        }
 
     @Test
     fun `AddSendClick should warn when only file sends are allowed and sends are disabled`() {
@@ -922,6 +948,9 @@ class SendViewModelTest : BaseViewModelTest() {
         settingsRepository: SettingsRepository = settingsRepo,
         vaultRepository: VaultRepository = vaultRepo,
         policyManager: PolicyManager = this.policyManager,
+        // Multiwarden: the combined vault.
+        multiwardenCombinedVault: MultiwardenCombinedVault =
+            MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
     ): SendViewModel = SendViewModel(
         savedStateHandle = SavedStateHandle().apply {
             set("state", state)
@@ -935,6 +964,7 @@ class SendViewModelTest : BaseViewModelTest() {
         networkConnectionManager = networkConnectionManager,
         snackbarRelayManager = snackbarRelayManager,
         premiumStateManager = premiumStateManager,
+        multiwardenCombinedVault = multiwardenCombinedVault,
     )
 }
 

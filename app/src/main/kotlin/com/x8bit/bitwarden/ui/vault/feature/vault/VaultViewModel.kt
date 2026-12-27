@@ -246,8 +246,9 @@ class VaultViewModel @Inject constructor(
         multiwardenCombinedVault
             .vaultDataStateFlow
             .map {
-                vaultRepository.getValidTotpCipherIds(
-                    isPremium = state.isPremium,
+                // Multiwarden: also the codes of the other accounts in the combined vault.
+                multiwardenCombinedVault.getValidTotpCipherIds(
+                    isActivePremium = state.isPremium,
                     time = clock.instant(),
                 ) to it
             }
@@ -769,11 +770,18 @@ class VaultViewModel @Inject constructor(
         )
     }
 
+    /**
+     * Multiwarden: whether any account shown has Premium. Each item in the combined vault already
+     * says whether its own account may see its verification code.
+     */
+    private val multiwardenIsPremium: Boolean
+        get() = state.isPremium || multiwardenCombinedVault.isAnyAccountPremium()
+
     private fun handleArchiveClick() {
         val archivedItemsCount = (state.viewState as? VaultState.ViewState.Content)
             ?.archivedItemsCount
             ?: 0
-        if (state.isPremium || archivedItemsCount > 0) {
+        if (multiwardenIsPremium || archivedItemsCount > 0) {
             // We still navigate even if the user does not have Premium, since they have previously
             // archived ciphers to view.
             sendEvent(VaultEvent.NavigateToItemListing(VaultItemListingType.Archive))
@@ -1129,7 +1137,12 @@ class VaultViewModel @Inject constructor(
     }
 
     private fun handleArchiveClick(action: ListingItemOverflowAction.VaultAction.ArchiveClick) {
-        if (!state.isPremium) {
+        // Multiwarden: the item's own account decides.
+        val isPremium = multiwardenCombinedVault.isOwnerPremium(
+            itemId = action.cipherId,
+            isActivePremium = state.isPremium,
+        )
+        if (!isPremium) {
             mutableStateFlow.update {
                 it.copy(
                     dialog = VaultState.DialogState.ArchiveRequiresPremium(
@@ -1675,7 +1688,7 @@ class VaultViewModel @Inject constructor(
                     currentVaultState.copy(
                         viewState = it.toViewState(
                             baseIconUrl = state.baseIconUrl,
-                            isPremium = state.isPremium,
+                            isPremium = multiwardenIsPremium,
                             hasMasterPassword = state.hasMasterPassword,
                             vaultFilterType = vaultFilterTypeOrDefault,
                             isIconLoadingDisabled = state.isIconLoadingDisabled,
@@ -1761,7 +1774,7 @@ class VaultViewModel @Inject constructor(
                 viewState = vaultData.toViewState(
                     baseIconUrl = state.baseIconUrl,
                     isIconLoadingDisabled = state.isIconLoadingDisabled,
-                    isPremium = state.isPremium,
+                    isPremium = multiwardenIsPremium,
                     hasMasterPassword = state.hasMasterPassword,
                     vaultFilterType = vaultFilterTypeOrDefault,
                     restrictItemTypesPolicyOrgIds = state.restrictItemTypesPolicyOrgIds,
@@ -1821,7 +1834,7 @@ class VaultViewModel @Inject constructor(
                 viewState = vaultData.data.toViewState(
                     baseIconUrl = state.baseIconUrl,
                     isIconLoadingDisabled = state.isIconLoadingDisabled,
-                    isPremium = state.isPremium,
+                    isPremium = multiwardenIsPremium,
                     hasMasterPassword = state.hasMasterPassword,
                     vaultFilterType = vaultFilterTypeOrDefault,
                     restrictItemTypesPolicyOrgIds = state.restrictItemTypesPolicyOrgIds,

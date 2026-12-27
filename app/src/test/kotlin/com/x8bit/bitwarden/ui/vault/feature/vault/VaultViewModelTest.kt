@@ -73,6 +73,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.ArchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.GenerateTotpResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.vault.components.model.CreateVaultItemType
 import com.x8bit.bitwarden.ui.vault.feature.itemlisting.model.ListingItemOverflowAction
@@ -1129,6 +1130,49 @@ class VaultViewModelTest : BaseViewModelTest() {
                     VaultEvent.NavigateToUpgradePremium,
                     awaitItem(),
                 )
+            }
+        }
+
+    // Multiwarden: only the item's own account has Premium, or only the active one.
+    @Test
+    fun `ArchiveClick should need Premium of the combined item's own account`() =
+        runTest {
+            coEvery {
+                vaultRepository.archiveCipher(cipherId = any(), cipherView = any())
+            } returns ArchiveCipherResult.Success
+            listOf(true, false).forEach { isOwnerPremium ->
+                mutableUserStateFlow.update { userState ->
+                    userState?.copy(
+                        accounts = userState.accounts.map {
+                            it.copy(isPremium = !isOwnerPremium)
+                        },
+                    )
+                }
+                val combinedVault = object : MultiwardenCombinedVault by
+                MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository) {
+                    override fun isOwnerPremium(
+                        itemId: String,
+                        isActivePremium: Boolean,
+                    ): Boolean = isOwnerPremium
+                }
+                val viewModel = createViewModel(multiwardenCombinedVault = combinedVault)
+
+                viewModel.trySendAction(
+                    VaultAction.OverflowOptionClick(
+                        overflowAction = ListingItemOverflowAction.VaultAction.ArchiveClick(
+                            cipherId = "mockId-1",
+                        ),
+                    ),
+                )
+
+                assertEquals(
+                    !isOwnerPremium,
+                    viewModel.stateFlow.value.dialog is
+                        VaultState.DialogState.ArchiveRequiresPremium,
+                )
+            }
+            coVerify(exactly = 1) {
+                vaultRepository.archiveCipher(cipherId = "mockId-1", cipherView = any())
             }
         }
 
@@ -2552,6 +2596,30 @@ class VaultViewModelTest : BaseViewModelTest() {
                 viewModel.trySendAction(VaultAction.PassportGroupClick)
                 assertEquals(
                     VaultEvent.NavigateToItemListing(VaultItemListingType.Passport),
+                    awaitItem(),
+                )
+            }
+        }
+
+    // Multiwarden: the accounts of the combined vault share the archive.
+    @Test
+    fun `ArchiveClick should open the archive when another combined account has Premium`() =
+        runTest {
+            mutableUserStateFlow.update { userState ->
+                userState?.copy(
+                    accounts = userState.accounts.map { it.copy(isPremium = false) },
+                )
+            }
+            val combinedVault = object : MultiwardenCombinedVault by
+            MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository) {
+                override fun isAnyAccountPremium(): Boolean = true
+            }
+            val viewModel = createViewModel(multiwardenCombinedVault = combinedVault)
+
+            viewModel.eventFlow.test {
+                viewModel.trySendAction(VaultAction.ArchiveClick)
+                assertEquals(
+                    VaultEvent.NavigateToItemListing(VaultItemListingType.Archive),
                     awaitItem(),
                 )
             }
@@ -4920,7 +4988,11 @@ class VaultViewModelTest : BaseViewModelTest() {
             }
         }
 
-    private fun createViewModel(): VaultViewModel =
+    // Multiwarden: the combined vault.
+    private fun createViewModel(
+        multiwardenCombinedVault: MultiwardenCombinedVault =
+            MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
+    ): VaultViewModel =
         VaultViewModel(
             authRepository = authRepository,
             environmentRepository = environmentRepository,
@@ -4941,6 +5013,7 @@ class VaultViewModelTest : BaseViewModelTest() {
             userNotificationPolicyManager = userNotificationPolicyManager,
             buildInfoManager = buildInfoManager,
             featureFlagManager = featureFlagManager,
+            multiwardenCombinedVault = multiwardenCombinedVault,
         )
 }
 

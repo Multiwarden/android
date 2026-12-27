@@ -364,7 +364,8 @@ class SendViewModel @Inject constructor(
                 }
                 return
             }
-            if (!state.isPremiumUser) {
+            // Multiwarden: the new Send can go into any account with Premium.
+            if (!state.isPremiumUser && !multiwardenCombinedVault.isAnyAccountPremium()) {
                 mutableStateFlow.update {
                     it.copy(
                         dialogState = SendState.DialogState.FileTypeRequiresPremium(

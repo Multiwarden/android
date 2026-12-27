@@ -1004,7 +1004,8 @@ class VaultItemListingViewModel @AssistedInject constructor(
             is VaultItemListingState.ItemListingType.Send -> {
                 when (val sendType = itemListingType.toSendItemType()) {
                     SendItemType.FILE -> {
-                        if (state.isPremium) {
+                        // Multiwarden: the new Send can go into any account with Premium.
+                        if (state.isPremium || state.isMultiwardenAnyPremium) {
                             sendEvent(VaultItemListingEvent.NavigateToAddSendItem(sendType))
                         } else {
                             mutableStateFlow.update {
@@ -1544,7 +1545,12 @@ class VaultItemListingViewModel @AssistedInject constructor(
     }
 
     private fun handleArchiveClick(action: ListingItemOverflowAction.VaultAction.ArchiveClick) {
-        if (!state.isPremium) {
+        // Multiwarden: the item's own account decides.
+        val isPremium = multiwardenCombinedVault.isOwnerPremium(
+            itemId = action.cipherId,
+            isActivePremium = state.isPremium,
+        )
+        if (!isPremium) {
             mutableStateFlow.update {
                 it.copy(
                     dialogState = VaultItemListingState.DialogState.ArchiveRequiresPremium(
@@ -1829,6 +1835,7 @@ class VaultItemListingViewModel @AssistedInject constructor(
                     it.copy(
                         isMultiwardenCombinedOn = action.isOn,
                         isMultiwardenCombinedAvailable = action.isAvailable,
+                        isMultiwardenAnyPremium = multiwardenCombinedVault.isAnyAccountPremium(),
                     )
                 }
             }
@@ -3125,6 +3132,8 @@ data class VaultItemListingState(
     // Multiwarden: the combined vault is on / can be offered (more than one account unlocked).
     val isMultiwardenCombinedOn: Boolean = false,
     val isMultiwardenCombinedAvailable: Boolean = false,
+    // Multiwarden: the combined vault is on and one of its accounts has Premium.
+    val isMultiwardenAnyPremium: Boolean = false,
     val multiwardenListOptions: MultiwardenListOptions = MultiwardenListOptions(),
 ) {
     /**
@@ -3153,7 +3162,11 @@ data class VaultItemListingState(
         get() = when (itemListingType) {
             ItemListingType.Vault.Archive -> {
                 (viewState as? ViewState.Content)?.let {
-                    if (!isPremium && it.displayItemList.isNotEmpty()) {
+                    // Multiwarden: not while another account in the list has Premium.
+                    if (!isPremium &&
+                        !isMultiwardenAnyPremium &&
+                        it.displayItemList.isNotEmpty()
+                    ) {
                         ActionCardState.PremiumSubscription
                     } else {
                         null

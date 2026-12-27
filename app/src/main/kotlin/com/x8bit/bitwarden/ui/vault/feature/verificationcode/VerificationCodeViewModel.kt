@@ -20,6 +20,7 @@ import com.x8bit.bitwarden.data.platform.repository.EnvironmentRepository
 import com.x8bit.bitwarden.data.platform.repository.SettingsRepository
 import com.x8bit.bitwarden.data.vault.manager.model.VerificationCodeItem
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
+import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.ui.vault.feature.vault.model.VaultFilterType
 import com.x8bit.bitwarden.ui.vault.feature.vault.util.toLoginIconData
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -38,7 +39,7 @@ private const val KEY_STATE = "state"
  * Handles [VerificationCodeAction],
  * and launches [VerificationCodeEvent] for the [VerificationCodeScreen].
  */
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions", "LongParameterList")
 @HiltViewModel
 class VerificationCodeViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
@@ -47,6 +48,9 @@ class VerificationCodeViewModel @Inject constructor(
     private val environmentRepository: EnvironmentRepository,
     private val settingsRepository: SettingsRepository,
     private val vaultRepository: VaultRepository,
+    // Multiwarden: the combined vault's codes (every unlocked account's).
+    multiwardenCombinedVault: MultiwardenCombinedVault =
+        MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
 ) : BaseViewModel<VerificationCodeState, VerificationCodeEvent, VerificationCodeAction>(
     // We load the state from the savedStateHandle for testing purposes.
     initialState = savedStateHandle[KEY_STATE] ?: run {
@@ -80,7 +84,7 @@ class VerificationCodeViewModel @Inject constructor(
             .onEach(::sendAction)
             .launchIn(viewModelScope)
 
-        vaultRepository
+        multiwardenCombinedVault
             .getAuthCodesFlow()
             .combine(authRepository.userStateFlow) { listDataState, userState ->
                 if (listDataState is DataState.Loaded) {
