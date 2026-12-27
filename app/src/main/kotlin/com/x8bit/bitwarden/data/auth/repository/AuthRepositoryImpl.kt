@@ -1379,10 +1379,14 @@ internal class AuthRepositoryImpl(
                 onFailure = { PasswordStrengthResult.Error(error = it) },
             )
 
-    override suspend fun validatePassword(password: String): ValidatePasswordResult {
+    override suspend fun validatePassword(
+        password: String,
+        multiwardenUserId: String?,
+    ): ValidatePasswordResult {
         val profile = authDiskSource
             .userState
-            ?.activeAccount
+            // Multiwarden: the account that owns the item, when it isn't the active one.
+            ?.let { it.accounts[multiwardenUserId ?: it.activeUserId] }
             ?.profile
             ?: return ValidatePasswordResult.Error(error = NoActiveUserException())
         val userId = profile.userId

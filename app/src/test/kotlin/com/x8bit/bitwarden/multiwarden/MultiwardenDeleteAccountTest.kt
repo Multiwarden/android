@@ -54,7 +54,7 @@ class MultiwardenDeleteAccountTest : BaseViewModelTest() {
     fun `no account should be chosen until the user does`() {
         val state = createViewModel().stateFlow.value
 
-        assertEquals(MultiwardenDeleteAccounts(ACCOUNTS.accounts), state.multiwardenAccounts)
+        assertEquals(MultiwardenAccountChoice(ACCOUNTS.accounts), state.multiwardenAccounts)
         assertFalse(state.multiwardenIsAccountChosen)
         verify(exactly = 0) { activeAccount.hold(holder = any(), userId = any()) }
     }
@@ -81,7 +81,7 @@ class MultiwardenDeleteAccountTest : BaseViewModelTest() {
                 dialog = null,
                 isUnlockWithPasswordEnabled = true,
                 isUserManagedByOrganization = false,
-                multiwardenAccounts = MultiwardenDeleteAccounts(
+                multiwardenAccounts = MultiwardenAccountChoice(
                     accounts = ACCOUNTS.accounts,
                     selectedUserId = OTHER_USER_ID,
                 ),

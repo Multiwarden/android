@@ -60,6 +60,9 @@ class CredentialProviderViewModel @Inject constructor(
     private fun handleCreateCredential(request: CreateCredentialRequest) {
         bitwardenCredentialManager.isUserVerified = request.isUserPreVerified
 
+        // Multiwarden: the user chose this account, so nothing may return to another one.
+        multiwardenActiveAccount.leaveOtherAccount()
+
         // Switch accounts if the selected user is not the active user
         if (authRepository.activeUserId != null &&
             authRepository.activeUserId != request.userId

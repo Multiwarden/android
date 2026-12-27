@@ -25,6 +25,8 @@ import com.x8bit.bitwarden.data.platform.manager.model.OrganizationEvent
 import com.x8bit.bitwarden.data.platform.manager.util.hasRestrictItemTypes
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.ExportVaultDataResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountChoice
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.ui.auth.feature.completeregistration.PasswordStrengthState
 import com.x8bit.bitwarden.ui.platform.feature.settings.exportvault.model.ExportVaultFormat
 import com.x8bit.bitwarden.ui.platform.feature.settings.exportvault.model.toExportFormat
@@ -50,11 +52,14 @@ private const val KEY_STATE = "state"
 class ExportVaultViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val policyManager: PolicyManager,
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val vaultRepository: VaultRepository,
     private val fileManager: FileManager,
     private val clock: Clock,
     private val organizationEventManager: OrganizationEventManager,
+    // Multiwarden: works in the account that is chosen to be exported.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<ExportVaultState, ExportVaultEvent, ExportVaultAction>(
     initialState = savedStateHandle[KEY_STATE]
         ?: ExportVaultState(
@@ -73,7 +78,11 @@ class ExportVaultViewModel @Inject constructor(
                 .value
                 ?.activeAccount
                 ?.hasMasterPassword == false,
-        ),
+            // Multiwarden: the combined vault doesn't show which account is active, so it asks.
+            multiwardenAccounts = multiwardenActiveAccount
+                .newItemAccounts(isAutofillSave = false)
+                ?.let { MultiwardenAccountChoice(accounts = it.accounts) },
+        ).multiwardenWithoutActiveAccount(),
 ) {
     /**
      * Keeps track of async request to get password strength. Should be cancelled
@@ -82,14 +91,59 @@ class ExportVaultViewModel @Inject constructor(
     private var passwordStrengthJob: Job = Job().apply { complete() }
 
     init {
+        // Multiwarden: a restored screen continues in the account that was chosen on it.
+        state.multiwardenAccounts?.selectedUserId?.let { selectMultiwardenAccount(userId = it) }
         // As state updates, write to saved state handle.
         stateFlow
             .onEach { savedStateHandle[KEY_STATE] = it }
             .launchIn(viewModelScope)
     }
 
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.release(holder = savedStateHandle)
+        super.onCleared()
+    }
+
+    /**
+     * Multiwarden: continues in the account with the given [userId], or without a choice when that
+     * account is locked or gone by now.
+     */
+    private fun selectMultiwardenAccount(userId: String) {
+        val account = authRepository
+            .userStateFlow
+            .value
+            ?.accounts
+            ?.firstOrNull { it.userId == userId }
+            ?.takeIf {
+                multiwardenActiveAccount.hold(holder = savedStateHandle, userId = userId)
+            }
+        mutableStateFlow.update { currentState ->
+            currentState.copy(
+                exportData = null,
+                passwordInput = "",
+                policyPreventsExport = account != null &&
+                    policyManager
+                        .getUserPolicies(
+                            userId = account.userId,
+                            type = PolicyType.DISABLE_PERSONAL_VAULT_EXPORT,
+                        )
+                        .any(),
+                showSendCodeButton = account?.hasMasterPassword == false,
+                multiwardenAccounts = currentState
+                    .multiwardenAccounts
+                    ?.copy(selectedUserId = account?.userId),
+            )
+        }
+    }
+
     override fun handleAction(action: ExportVaultAction) {
         when (action) {
+            // Multiwarden: the account to export.
+            is ExportVaultAction.MultiwardenAccountSelect -> {
+                selectMultiwardenAccount(userId = action.userId)
+            }
+
             ExportVaultAction.CloseButtonClick -> handleCloseButtonClicked()
             ExportVaultAction.ConfirmExportVaultClicked -> handleConfirmExportVaultClicked()
             is ExportVaultAction.ConfirmFilePasswordInputChange -> {
@@ -474,6 +528,16 @@ class ExportVaultViewModel @Inject constructor(
 }
 
 /**
+ * Multiwarden: leaves out what only holds for the active account while no account is chosen yet.
+ */
+private fun ExportVaultState.multiwardenWithoutActiveAccount(): ExportVaultState =
+    if (multiwardenIsAccountChosen) {
+        this
+    } else {
+        copy(policyPreventsExport = false, showSendCodeButton = false)
+    }
+
+/**
  * Models state of the Export Vault screen.
  */
 @Parcelize
@@ -488,7 +552,15 @@ data class ExportVaultState(
     val passwordStrengthState: PasswordStrengthState,
     val policyPreventsExport: Boolean,
     val showSendCodeButton: Boolean,
+    // Multiwarden: the account to export, in the combined vault.
+    val multiwardenAccounts: MultiwardenAccountChoice? = null,
 ) : Parcelable {
+    /**
+     * Multiwarden: whether it is clear which account is exported.
+     */
+    val multiwardenIsAccountChosen: Boolean
+        get() = multiwardenAccounts == null || multiwardenAccounts.selectedUserId != null
+
     /**
      * Represents the current state of any dialogs on the screen.
      */
@@ -554,6 +626,11 @@ sealed class ExportVaultEvent {
  * Models actions for the Export Vault screen.
  */
 sealed class ExportVaultAction {
+    /**
+     * Multiwarden: the user chose the account to export.
+     */
+    data class MultiwardenAccountSelect(val userId: String) : ExportVaultAction()
+
     /**
      * Indicates that the top-bar close button was clicked.
      */

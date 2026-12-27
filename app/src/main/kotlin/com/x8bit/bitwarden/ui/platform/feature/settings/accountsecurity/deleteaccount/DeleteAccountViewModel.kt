@@ -11,7 +11,7 @@ import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.DeleteAccountResult
 import com.x8bit.bitwarden.data.auth.repository.model.ValidatePasswordResult
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
-import com.x8bit.bitwarden.multiwarden.MultiwardenDeleteAccounts
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountChoice
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
@@ -42,7 +42,7 @@ class DeleteAccountViewModel @Inject constructor(
         // Multiwarden: the combined vault doesn't show which account is active, so it asks.
         val multiwardenAccounts = multiwardenActiveAccount
             .newItemAccounts(isAutofillSave = false)
-            ?.let { MultiwardenDeleteAccounts(accounts = it.accounts) }
+            ?.let { MultiwardenAccountChoice(accounts = it.accounts) }
         DeleteAccountState(
             dialog = null,
             isUnlockWithPasswordEnabled = account.hasMasterPassword,
@@ -223,7 +223,7 @@ data class DeleteAccountState(
     val isUnlockWithPasswordEnabled: Boolean,
     val isUserManagedByOrganization: Boolean,
     // Multiwarden: the accounts to choose from, when there is a choice.
-    val multiwardenAccounts: MultiwardenDeleteAccounts? = null,
+    val multiwardenAccounts: MultiwardenAccountChoice? = null,
 ) : Parcelable {
     /**
      * Multiwarden: whether it is clear which account to delete.

@@ -64,6 +64,8 @@ import com.x8bit.bitwarden.multiwarden.MultiwardenAccountSession
 import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
 import com.x8bit.bitwarden.multiwarden.MultiwardenListOptions
+import com.x8bit.bitwarden.multiwarden.multiwardenItemId
+import com.x8bit.bitwarden.multiwarden.repromptUserId
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.vault.components.model.CreateVaultItemType
 import com.x8bit.bitwarden.ui.vault.components.util.toVaultItemCipherTypeOrNull
@@ -770,6 +772,16 @@ class VaultViewModel @Inject constructor(
         )
     }
 
+    /** Multiwarden: see [MultiwardenCombinedVault.hasMasterPassword]. */
+    private val multiwardenHasMasterPassword: Boolean
+        get() = multiwardenCombinedVault.hasMasterPassword(isActive = state.hasMasterPassword)
+
+    /** Multiwarden: see [MultiwardenCombinedVault.restrictionsLeft]. */
+    private val multiwardenRestrictItemTypesPolicyOrgIds: List<String>
+        get() = multiwardenCombinedVault.restrictionsLeft(
+            organizationIds = state.restrictItemTypesPolicyOrgIds,
+        )
+
     /**
      * Multiwarden: whether any account shown has Premium. Each item in the combined vault already
      * says whether its own account may see its verification code.
@@ -944,7 +956,13 @@ class VaultViewModel @Inject constructor(
         action: VaultAction.OverflowMasterPasswordRepromptSubmit,
     ) {
         viewModelScope.launch {
-            val result = authRepository.validatePassword(action.password)
+            val result = authRepository.validatePassword(
+                password = action.password,
+                // Multiwarden: the master password of the account that owns the item.
+                multiwardenUserId = multiwardenCombinedVault.repromptUserId(
+                    itemId = action.overflowAction.multiwardenItemId,
+                ),
+            )
             sendAction(
                 VaultAction.Internal.OverflowValidatePasswordResultReceive(
                     overflowAction = action.overflowAction,
@@ -958,7 +976,13 @@ class VaultViewModel @Inject constructor(
         action: VaultAction.MasterPasswordRepromptSubmit,
     ) {
         viewModelScope.launch {
-            val result = authRepository.validatePassword(password = action.password)
+            val result = authRepository.validatePassword(
+                password = action.password,
+                // Multiwarden: the master password of the account that owns the item.
+                multiwardenUserId = multiwardenCombinedVault.repromptUserId(
+                    itemId = action.item.id,
+                ),
+            )
             sendAction(
                 VaultAction.Internal.ValidatePasswordResultReceive(
                     item = action.item,
@@ -1689,10 +1713,11 @@ class VaultViewModel @Inject constructor(
                         viewState = it.toViewState(
                             baseIconUrl = state.baseIconUrl,
                             isPremium = multiwardenIsPremium,
-                            hasMasterPassword = state.hasMasterPassword,
+                            hasMasterPassword = multiwardenHasMasterPassword,
                             vaultFilterType = vaultFilterTypeOrDefault,
                             isIconLoadingDisabled = state.isIconLoadingDisabled,
-                            restrictItemTypesPolicyOrgIds = state.restrictItemTypesPolicyOrgIds,
+                            restrictItemTypesPolicyOrgIds =
+                                multiwardenRestrictItemTypesPolicyOrgIds,
                             validTotpIds = validTotpIds,
                             isNewItemTypesEnabled = state.isNewItemTypesEnabled,
                             isVfo1FoundationEnabled = state.isVfo1FoundationEnabled,
@@ -1775,9 +1800,9 @@ class VaultViewModel @Inject constructor(
                     baseIconUrl = state.baseIconUrl,
                     isIconLoadingDisabled = state.isIconLoadingDisabled,
                     isPremium = multiwardenIsPremium,
-                    hasMasterPassword = state.hasMasterPassword,
+                    hasMasterPassword = multiwardenHasMasterPassword,
                     vaultFilterType = vaultFilterTypeOrDefault,
-                    restrictItemTypesPolicyOrgIds = state.restrictItemTypesPolicyOrgIds,
+                    restrictItemTypesPolicyOrgIds = multiwardenRestrictItemTypesPolicyOrgIds,
                     validTotpIds = validTotpIds,
                     isNewItemTypesEnabled = state.isNewItemTypesEnabled,
                     isVfo1FoundationEnabled = state.isVfo1FoundationEnabled,
@@ -1835,9 +1860,9 @@ class VaultViewModel @Inject constructor(
                     baseIconUrl = state.baseIconUrl,
                     isIconLoadingDisabled = state.isIconLoadingDisabled,
                     isPremium = multiwardenIsPremium,
-                    hasMasterPassword = state.hasMasterPassword,
+                    hasMasterPassword = multiwardenHasMasterPassword,
                     vaultFilterType = vaultFilterTypeOrDefault,
-                    restrictItemTypesPolicyOrgIds = state.restrictItemTypesPolicyOrgIds,
+                    restrictItemTypesPolicyOrgIds = multiwardenRestrictItemTypesPolicyOrgIds,
                     validTotpIds = validTotpIds,
                     isNewItemTypesEnabled = state.isNewItemTypesEnabled,
                     isVfo1FoundationEnabled = state.isVfo1FoundationEnabled,

@@ -5,15 +5,21 @@ import com.bitwarden.core.data.manager.dispatcher.FakeDispatcherManager
 import com.bitwarden.core.data.repository.model.DataState
 import com.bitwarden.data.datasource.disk.base.FakeSharedPreferences
 import com.bitwarden.data.repository.model.Environment
+import com.bitwarden.data.repository.util.baseIconUrl
 import com.bitwarden.data.repository.util.baseWebSendUrl
 import com.bitwarden.network.model.createMockCipher
+import com.bitwarden.policies.PolicyType
 import com.bitwarden.vault.CipherListView
+import com.bitwarden.vault.CipherListViewType
+import com.bitwarden.vault.CipherRepromptType
 import com.bitwarden.vault.DecryptCipherListResult
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.autofill.util.login
+import com.x8bit.bitwarden.data.platform.manager.PolicyManager
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
+import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCardListView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherListView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCollectionView
@@ -36,6 +42,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -95,6 +102,9 @@ class MultiwardenCombinedVaultTest {
             )
         }
     }
+    private val policyManager: PolicyManager = mockk {
+        every { getUserPolicies(userId = any(), type = any()) } returns emptyList()
+    }
     private val sharedPreferences = FakeSharedPreferences()
     private val session = MultiwardenAccountSession()
     private val lastUsed = MultiwardenLastUsed(
@@ -114,7 +124,13 @@ class MultiwardenCombinedVaultTest {
         settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences),
         lastUsed = lastUsed,
         totpCodeManager = totpCodeManager,
+        policyManager = policyManager,
     )
+
+    @AfterEach
+    fun tearDown() {
+        MultiwardenIconServers.set(urls = emptyMap())
+    }
 
     @Test
     fun `combined vault should be available only while another account is unlocked`() {
@@ -478,6 +494,112 @@ class MultiwardenCombinedVaultTest {
     }
 
     @Test
+    fun `an account without a master password should not have protected items`() = runTest {
+        mutableUserStateFlow.value = userState(
+            account(ACTIVE_USER_ID, isVaultUnlocked = true, hasMasterPassword = false),
+            account(OTHER_USER_ID, isVaultUnlocked = true),
+        )
+        mutableVaultDataStateFlow.value = DataState.Loaded(
+            ACTIVE_VAULT_DATA.withCiphers(PROTECTED_CIPHER),
+        )
+        setOtherCiphers(OTHER_CIPHER.copy(reprompt = CipherRepromptType.PASSWORD))
+        val combinedVault = createCombinedVault()
+        assertFalse(combinedVault.hasMasterPassword(isActive = false))
+        combinedVault.setCombinedModeOn(isOn = true)
+
+        combinedVault.vaultDataStateFlow.test {
+            assertEquals(
+                listOf(CipherRepromptType.NONE, CipherRepromptType.PASSWORD),
+                expectMostRecentItem().ciphers.map { it.reprompt },
+            )
+            assertTrue(combinedVault.hasMasterPassword(isActive = false))
+        }
+    }
+
+    @Test
+    fun `each account's own policy should decide which cards are left out`() = runTest {
+        every {
+            policyManager.getUserPolicies(
+                userId = OTHER_USER_ID,
+                type = PolicyType.RESTRICTED_ITEM_TYPES,
+            )
+        } returns listOf(mockk { every { organizationId } returns "organization" })
+        mutableVaultDataStateFlow.value = DataState.Loaded(
+            ACTIVE_VAULT_DATA.withCiphers(card(number = 1)),
+        )
+        setOtherCiphers(card(number = 2), OTHER_CIPHER.copy(id = "login"))
+        val combinedVault = createCombinedVault()
+        assertEquals(listOf("id"), combinedVault.restrictionsLeft(organizationIds = listOf("id")))
+        combinedVault.setCombinedModeOn(isOn = true)
+
+        combinedVault.vaultDataStateFlow.test {
+            assertEquals(
+                listOf(ACTIVE_CIPHER_ID, "login"),
+                expectMostRecentItem().ciphers.map { it.id },
+            )
+            assertEquals(
+                emptyList<String>(),
+                combinedVault.restrictionsLeft(organizationIds = listOf("id")),
+            )
+        }
+    }
+
+    @Test
+    fun `icons should come from the server of the item's own account`() = runTest {
+        val combinedVault = createCombinedVault()
+        combinedVault.setCombinedModeOn(isOn = true)
+
+        combinedVault.vaultDataStateFlow.test {
+            expectMostRecentItem()
+            assertEquals(
+                Environment.Prod.Eu.baseIconUrl,
+                MultiwardenIconServers.urlFor(itemId = OTHER_CIPHER_ID, baseIconUrl = "default"),
+            )
+            assertEquals(
+                Environment.Prod.Us.baseIconUrl,
+                MultiwardenIconServers.urlFor(itemId = ACTIVE_CIPHER_ID, baseIconUrl = "default"),
+            )
+
+            combinedVault.setCombinedModeOn(isOn = false)
+            expectMostRecentItem()
+            assertEquals(
+                "default",
+                MultiwardenIconServers.urlFor(itemId = OTHER_CIPHER_ID, baseIconUrl = "default"),
+            )
+        }
+    }
+
+    @Test
+    fun `findFolder should find the account and the real name of a labelled folder`() = runTest {
+        val combinedVault = createCombinedVault()
+        combinedVault.setCombinedModeOn(isOn = true)
+
+        combinedVault.vaultDataStateFlow.test {
+            expectMostRecentItem()
+            assertEquals(
+                MultiwardenFolder(account = OTHER_ACCOUNT, name = "mockName-2"),
+                combinedVault.findFolder(name = "$OTHER_USER_ID · mockName-2"),
+            )
+            assertEquals(
+                MultiwardenFolder(account = ACTIVE_ACCOUNT, name = "mockName-1"),
+                combinedVault.findFolder(name = "$ACTIVE_USER_ID · mockName-1"),
+            )
+            assertNull(combinedVault.findFolder(name = "mockName-1"))
+        }
+    }
+
+    private fun setOtherCiphers(vararg ciphers: CipherListView) {
+        coEvery {
+            vaultSdkSource.decryptCipherListWithFailures(
+                userId = OTHER_USER_ID,
+                cipherList = emptyList(),
+            )
+        } returns Result.success(
+            DecryptCipherListResult(successes = ciphers.toList(), failures = emptyList()),
+        )
+    }
+
+    @Test
     fun `label should be the part of the email address before the at sign`() {
         assertEquals(OTHER_USER_ID, OTHER_ACCOUNT.label)
         assertEquals("Work", OTHER_ACCOUNT.copy(name = "Work").label)
@@ -512,6 +634,24 @@ private val ACTIVE_VAULT_DATA = VaultData(
     sendViewList = listOf(ACTIVE_SEND),
 )
 
+private val PROTECTED_CIPHER = createMockCipherListView(
+    number = 1,
+    reprompt = CipherRepromptType.PASSWORD,
+)
+
+private val DataState<VaultData>.ciphers: List<CipherListView>
+    get() = data?.decryptCipherListResult?.successes.orEmpty()
+
+private fun VaultData.withCiphers(vararg ciphers: CipherListView): VaultData = copy(
+    decryptCipherListResult = decryptCipherListResult.copy(successes = ciphers.toList()),
+)
+
+private fun card(number: Int): CipherListView = createMockCipherListView(
+    number = number,
+    organizationId = null,
+    type = CipherListViewType.Card(createMockCardListView(number = number)),
+)
+
 private fun verificationCodeItem(cipher: CipherListView) = VerificationCodeItem(
     code = "123456",
     periodSeconds = 30,
@@ -534,6 +674,7 @@ private fun account(
     userId: String,
     isVaultUnlocked: Boolean,
     isPremium: Boolean = false,
+    hasMasterPassword: Boolean = true,
 ): UserState.Account = mockk {
     every { this@mockk.userId } returns userId
     every { email } returns "$userId@example.com"
@@ -542,6 +683,7 @@ private fun account(
     every { this@mockk.isVaultUnlocked } returns isVaultUnlocked
     every { isLoggedIn } returns true
     every { this@mockk.isPremium } returns isPremium
+    every { this@mockk.hasMasterPassword } returns hasMasterPassword
     every { environment } returns
         if (userId == OTHER_USER_ID) Environment.Prod.Eu else Environment.Prod.Us
 }

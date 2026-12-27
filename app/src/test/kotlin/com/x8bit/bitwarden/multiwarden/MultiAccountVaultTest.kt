@@ -294,4 +294,5 @@ private fun account(
     every { this@mockk.isVaultUnlocked } returns isVaultUnlocked
     every { this@mockk.isLoggedIn } returns isLoggedIn
     every { this@mockk.isPremium } returns isPremium
+    every { hasMasterPassword } returns true
 }

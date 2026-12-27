@@ -101,5 +101,6 @@ class MultiAccountVaultImpl(
             email = email,
             isPremium = isPremium,
             name = multiwardenName,
+            hasMasterPassword = hasMasterPassword,
         )
 }

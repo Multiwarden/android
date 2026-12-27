@@ -47,6 +47,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.ImportCredentialsResult
 import com.x8bit.bitwarden.data.vault.repository.model.RemovePasswordSendResult
 import com.x8bit.bitwarden.data.vault.repository.model.TotpCodeResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
+import com.x8bit.bitwarden.data.vault.repository.model.UpdateCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultUnlockResult
 import com.x8bit.bitwarden.data.vault.repository.model.onVaultUnlockSuccess
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
@@ -54,10 +55,10 @@ import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkFolder
 import com.x8bit.bitwarden.data.vault.repository.util.toSdkAccount
 import com.x8bit.bitwarden.data.vault.repository.util.toSdkMasterPasswordUnlock
 import com.x8bit.bitwarden.data.vault.repository.util.toVaultUnlockResult
+import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.ui.vault.feature.vault.model.VaultFilterType
 import com.x8bit.bitwarden.ui.vault.feature.vault.util.toFilteredList
-import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -177,6 +178,15 @@ internal class VaultRepositoryImpl(
     override suspend fun removePasswordSend(sendId: String): RemovePasswordSendResult =
         multiwardenActiveAccountProvider().withOwnerOfSend(sendId = sendId) {
             sendManager.removePasswordSend(sendId = sendId)
+        }
+
+    // Multiwarden: changes another account's item in its own account.
+    override suspend fun updateCipher(
+        cipherId: String,
+        cipherView: CipherView,
+    ): UpdateCipherResult =
+        multiwardenActiveAccountProvider().withOwnerOf(cipherId = cipherId) {
+            cipherManager.updateCipher(cipherId = cipherId, cipherView = cipherView)
         }
 
     // Multiwarden: archives another account's item in its own account.

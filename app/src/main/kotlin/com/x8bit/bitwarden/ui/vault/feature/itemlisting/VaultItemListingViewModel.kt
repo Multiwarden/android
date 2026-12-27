@@ -91,7 +91,9 @@ import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
 import com.x8bit.bitwarden.multiwarden.MultiwardenItemSort
 import com.x8bit.bitwarden.multiwarden.MultiwardenListOptions
 import com.x8bit.bitwarden.multiwarden.holdOwnerOfCredential
+import com.x8bit.bitwarden.multiwarden.multiwardenItemId
 import com.x8bit.bitwarden.multiwarden.releaseOwnerOfCredential
+import com.x8bit.bitwarden.multiwarden.repromptUserId
 import com.x8bit.bitwarden.ui.credentials.manager.model.AssertFido2CredentialResult
 import com.x8bit.bitwarden.ui.credentials.manager.model.CreateCredentialResult
 import com.x8bit.bitwarden.ui.credentials.manager.model.GetCredentialsResult
@@ -330,10 +332,31 @@ class VaultItemListingViewModel @AssistedInject constructor(
      * where a passkey or a TOTP code is picked, which only work with the active account's items.
      */
     private val multiwardenVaultDataStateFlow: StateFlow<DataState<VaultData>>
-        get() = if (state.shouldShowNavigationIcon || state.autofillSelectionData != null) {
+        get() = if (multiwardenIsCombinedVaultUsed) {
             multiwardenCombinedVault.vaultDataStateFlow
         } else {
             vaultRepository.vaultDataStateFlow
+        }
+
+    private val multiwardenIsCombinedVaultUsed: Boolean
+        get() = state.shouldShowNavigationIcon || state.autofillSelectionData != null
+
+    /** Multiwarden: see [MultiwardenCombinedVault.hasMasterPassword]. */
+    private val multiwardenHasMasterPassword: Boolean
+        get() = if (multiwardenIsCombinedVaultUsed) {
+            multiwardenCombinedVault.hasMasterPassword(isActive = state.hasMasterPassword)
+        } else {
+            state.hasMasterPassword
+        }
+
+    /** Multiwarden: see [MultiwardenCombinedVault.restrictionsLeft]. */
+    private val multiwardenRestrictItemTypesPolicyOrgIds: List<String>
+        get() = if (multiwardenIsCombinedVaultUsed) {
+            multiwardenCombinedVault.restrictionsLeft(
+                organizationIds = state.restrictItemTypesPolicyOrgIds,
+            )
+        } else {
+            state.restrictItemTypesPolicyOrgIds
         }
 
     // Multiwarden: back to the user's own account.
@@ -1350,7 +1373,13 @@ class VaultItemListingViewModel @AssistedInject constructor(
         action: VaultItemListingsAction.MasterPasswordRepromptSubmit,
     ) {
         viewModelScope.launch {
-            val result = authRepository.validatePassword(action.password)
+            val result = authRepository.validatePassword(
+                password = action.password,
+                // Multiwarden: the master password of the account that owns the item.
+                multiwardenUserId = multiwardenCombinedVault.repromptUserId(
+                    itemId = action.masterPasswordRepromptData.multiwardenItemId,
+                ),
+            )
             sendAction(
                 VaultItemListingsAction.Internal.ValidatePasswordResultReceive(
                     masterPasswordRepromptData = action.masterPasswordRepromptData,
@@ -2888,14 +2917,15 @@ class VaultItemListingViewModel @AssistedInject constructor(
                         vaultData.toViewState(
                             itemListingType = listingType,
                             vaultFilterType = state.vaultFilterType,
-                            hasMasterPassword = state.hasMasterPassword,
+                            hasMasterPassword = multiwardenHasMasterPassword,
                             baseIconUrl = state.baseIconUrl,
                             isIconLoadingDisabled = state.isIconLoadingDisabled,
                             autofillSelectionData = state.autofillSelectionData,
                             createCredentialRequestData = state.createCredentialRequest,
                             totpData = state.totpData,
                             isPremiumUser = state.isPremium,
-                            restrictItemTypesPolicyOrgIds = state.restrictItemTypesPolicyOrgIds,
+                            restrictItemTypesPolicyOrgIds =
+                                multiwardenRestrictItemTypesPolicyOrgIds,
                             isVfo1FoundationEnabled = state.isVfo1FoundationEnabled,
                         )
                     }

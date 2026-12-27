@@ -355,7 +355,11 @@ interface AuthRepository :
     /**
      * Validates the master password for the current logged-in user.
      */
-    suspend fun validatePassword(password: String): ValidatePasswordResult
+    suspend fun validatePassword(
+        password: String,
+        // Multiwarden: the account to check instead of the active one.
+        multiwardenUserId: String? = null,
+    ): ValidatePasswordResult
 
     /**
      * Validates the PIN for the current logged-in user.

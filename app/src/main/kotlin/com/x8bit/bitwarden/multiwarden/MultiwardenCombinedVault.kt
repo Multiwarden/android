@@ -21,6 +21,7 @@ import java.time.Instant
  * Bitwarden's screens keep reading the vault through [vaultDataStateFlow] instead of
  * [VaultRepository.vaultDataStateFlow]; outside the combined vault the two are the same.
  */
+@Suppress("TooManyFunctions")
 interface MultiwardenCombinedVault {
     /**
      * Whether the combined vault is switched on (it stays on until a single account is picked).
@@ -79,6 +80,26 @@ interface MultiwardenCombinedVault {
     fun isAnyAccountPremium(): Boolean
 
     /**
+     * Whether an item in the combined vault can ask for a master password: whether any of its
+     * accounts has one. The items of an account without one are not marked as protected in
+     * [vaultDataStateFlow]. [isActive] is the answer outside the combined vault.
+     */
+    fun hasMasterPassword(isActive: Boolean): Boolean
+
+    /**
+     * The organizations whose policy against cards still has to be applied to
+     * [vaultDataStateFlow]: the active account's [organizationIds] outside the combined vault,
+     * and none in it, where every account's own policies are applied already.
+     */
+    fun restrictionsLeft(organizationIds: List<String>): List<String>
+
+    /**
+     * The account and real name of the folder that is called [name] in the combined vault, or
+     * `null` outside it.
+     */
+    fun findFolder(name: String): MultiwardenFolder?
+
+    /**
      * The verification codes of the active account, or, in the combined vault, of every unlocked
      * account, without the items whose own account has no access to codes.
      */
@@ -134,6 +155,11 @@ interface MultiwardenCombinedVault {
                     isActivePremium
 
                 override fun isAnyAccountPremium(): Boolean = false
+                override fun hasMasterPassword(isActive: Boolean): Boolean = isActive
+                override fun restrictionsLeft(organizationIds: List<String>): List<String> =
+                    organizationIds
+
+                override fun findFolder(name: String): MultiwardenFolder? = null
                 override fun getAuthCodesFlow(): Flow<DataState<List<VerificationCodeItem>>> =
                     vaultRepository.getAuthCodesFlow()
 
@@ -149,3 +175,14 @@ interface MultiwardenCombinedVault {
             }
     }
 }
+
+/**
+ * Multiwarden: a folder in the combined vault.
+ *
+ * @property account The account it belongs to.
+ * @property name Its name, without the account that the combined vault puts in front of it.
+ */
+data class MultiwardenFolder(
+    val account: MultiwardenAccount,
+    val name: String,
+)

@@ -38,6 +38,7 @@ import com.bitwarden.ui.platform.components.util.rememberVectorPainter
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.platform.theme.BitwardenTheme
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAccountPicker
 import kotlinx.collections.immutable.persistentListOf
 
 /**
@@ -116,6 +117,21 @@ fun FolderAddEditScreen(
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     Spacer(modifier = Modifier.height(height = 12.dp))
+                    // Multiwarden: the account a new folder goes into, in the combined vault.
+                    state.multiwardenAccounts?.let { accounts ->
+                        MultiwardenAccountPicker(
+                            accounts = accounts,
+                            onAccountSelect = {
+                                viewModel.trySendAction(
+                                    FolderAddEditAction.MultiwardenAccountSelect(it),
+                                )
+                            },
+                            modifier = Modifier
+                                .standardHorizontalMargin()
+                                .fillMaxWidth(),
+                        )
+                        Spacer(modifier = Modifier.height(height = 8.dp))
+                    }
                     BitwardenTextField(
                         label = stringResource(id = BitwardenString.name),
                         value = viewState.folderName,

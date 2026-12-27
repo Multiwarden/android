@@ -69,6 +69,7 @@ object MultiwardenModule {
         settings: MultiwardenSettings,
         lastUsed: MultiwardenLastUsed,
         totpCodeManager: TotpCodeManager,
+        policyManager: PolicyManager,
     ): MultiwardenCombinedVault =
         MultiwardenCombinedVaultImpl(
             authRepository = authRepository,
@@ -81,6 +82,7 @@ object MultiwardenModule {
             settings = settings,
             lastUsed = lastUsed,
             totpCodeManager = totpCodeManager,
+            policyManager = policyManager,
         )
 
     @Provides
@@ -93,6 +95,7 @@ object MultiwardenModule {
         vaultDiskSource: VaultDiskSource,
         @UnencryptedPreferences sharedPreferences: SharedPreferences,
         saveAccounts: MultiwardenSaveAccounts,
+        environmentRepository: EnvironmentRepository,
     ): MultiwardenActiveAccount =
         MultiwardenActiveAccountImpl(
             authRepository = authRepository,
@@ -102,6 +105,7 @@ object MultiwardenModule {
             vaultDiskSource = vaultDiskSource,
             sharedPreferences = sharedPreferences,
             saveAccounts = saveAccounts,
+            environmentRepository = environmentRepository,
         )
 
     @Provides

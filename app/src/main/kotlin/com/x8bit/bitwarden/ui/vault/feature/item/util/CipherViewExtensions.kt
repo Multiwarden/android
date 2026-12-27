@@ -20,6 +20,7 @@ import com.bitwarden.vault.FieldView
 import com.bitwarden.vault.IdentityView
 import com.bitwarden.vault.LoginUriView
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.multiwarden.MultiwardenIconServers
 import com.x8bit.bitwarden.ui.vault.feature.attachments.util.isLargeFile
 import com.x8bit.bitwarden.ui.vault.feature.item.VaultItemState
 import com.x8bit.bitwarden.ui.vault.feature.item.model.TotpCodeItemData
@@ -336,7 +337,7 @@ private fun CipherView.toIconData(
     return when (this.type) {
         CipherType.LOGIN -> {
             login?.uris.toLoginIconData(
-                baseIconUrl = baseIconUrl,
+                baseIconUrl = MultiwardenIconServers.urlFor(id, baseIconUrl),
                 isIconLoadingDisabled = isIconLoadingDisabled,
                 usePasskeyDefaultIcon = false,
             )

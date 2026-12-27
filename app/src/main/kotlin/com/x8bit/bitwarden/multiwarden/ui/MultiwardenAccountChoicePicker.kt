@@ -12,20 +12,20 @@ import com.bitwarden.ui.platform.components.dropdown.BitwardenMultiSelectButton
 import com.bitwarden.ui.platform.components.model.CardStyle
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.platform.theme.BitwardenTheme
-import com.x8bit.bitwarden.multiwarden.MultiwardenDeleteAccounts
+import com.x8bit.bitwarden.multiwarden.MultiwardenAccountChoice
 import com.x8bit.bitwarden.multiwarden.MultiwardenNewItemAccounts
 import kotlinx.collections.immutable.toImmutableList
 
 /**
- * Multiwarden: the account that "Delete account" is about.
+ * Multiwarden: the account that "Delete account" or "Export vault" is about.
  *
  * @param accounts The accounts to choose from and the current choice.
  * @param onAccountSelect Called with the user ID of the chosen account.
  * @param modifier The [Modifier] for the button.
  */
 @Composable
-fun MultiwardenDeleteAccountPicker(
-    accounts: MultiwardenDeleteAccounts,
+fun MultiwardenAccountChoicePicker(
+    accounts: MultiwardenAccountChoice,
     onAccountSelect: (userId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -41,7 +41,7 @@ fun MultiwardenDeleteAccountPicker(
                 ?.let { onAccountSelect(it.userId) }
         },
         cardStyle = CardStyle.Full,
-        modifier = modifier.testTag(tag = "MultiwardenDeleteAccountPicker"),
+        modifier = modifier.testTag(tag = "MultiwardenAccountPicker"),
     )
 }
 

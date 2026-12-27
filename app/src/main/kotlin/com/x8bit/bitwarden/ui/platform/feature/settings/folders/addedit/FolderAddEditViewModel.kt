@@ -16,6 +16,9 @@ import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.CreateFolderResult
 import com.x8bit.bitwarden.data.vault.repository.model.DeleteFolderResult
 import com.x8bit.bitwarden.data.vault.repository.model.UpdateFolderResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
+import com.x8bit.bitwarden.multiwarden.MultiwardenCombinedVault
+import com.x8bit.bitwarden.multiwarden.MultiwardenNewItemAccounts
 import com.x8bit.bitwarden.ui.platform.feature.settings.folders.model.FolderAddEditType
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
@@ -37,24 +40,51 @@ private const val KEY_STATE = "state"
  * and launches [FolderAddEditEvent] for the [FolderAddEditScreen].
  */
 @HiltViewModel(assistedFactory = FolderAddEditViewModel.Factory::class)
-@Suppress("TooManyFunctions", "LargeClass")
+@Suppress("TooManyFunctions", "LargeClass", "LongParameterList")
 class FolderAddEditViewModel @AssistedInject constructor(
     @Assisted route: VaultUnlockedGraph.FolderAddEditRoute,
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val clock: Clock,
     private val vaultRepository: VaultRepository,
     private val relayManager: SnackbarRelayManager<SnackbarRelay>,
+    // Multiwarden: works in the account that owns the folder, or that a new folder goes into.
+    private val multiwardenActiveAccount: MultiwardenActiveAccount =
+        MultiwardenActiveAccount.SingleAccount,
+    private val multiwardenCombinedVault: MultiwardenCombinedVault =
+        MultiwardenCombinedVault.passThrough(vaultRepository = vaultRepository),
 ) : BaseViewModel<FolderAddEditState, FolderAddEditEvent, FolderAddEditAction>(
     // We load the state from the savedStateHandle for testing purposes.
-    initialState = savedStateHandle[KEY_STATE] ?: FolderAddEditState(
-        folderAddEditType = route.folderAddEditType,
-        viewState = when (route.folderAddEditType) {
-            is FolderAddEditType.AddItem -> FolderAddEditState.ViewState.Content("")
-            is FolderAddEditType.EditItem -> FolderAddEditState.ViewState.Loading
-        },
-        dialog = null,
-        parentFolderName = route.parentFolderName?.takeUnless { it.isEmpty() },
-    ),
+    initialState = savedStateHandle[KEY_STATE] ?: run {
+        // Multiwarden: a folder inside another one goes into the same account.
+        val parentFolder = route
+            .parentFolderName
+            ?.let { multiwardenCombinedVault.findFolder(name = it) }
+        FolderAddEditState(
+            folderAddEditType = route.folderAddEditType,
+            viewState = when (route.folderAddEditType) {
+                is FolderAddEditType.AddItem -> FolderAddEditState.ViewState.Content("")
+                is FolderAddEditType.EditItem -> FolderAddEditState.ViewState.Loading
+            },
+            dialog = null,
+            parentFolderName = (parentFolder?.name ?: route.parentFolderName)
+                ?.takeUnless { it.isEmpty() },
+            multiwardenAccounts = multiwardenActiveAccount
+                .newItemAccounts(isAutofillSave = false)
+                ?.takeIf { route.folderAddEditType is FolderAddEditType.AddItem }
+                ?.let { choices ->
+                    parentFolder
+                        ?.let { parent ->
+                            choices.copy(
+                                accounts = choices
+                                    .accounts
+                                    .filter { it.userId == parent.account.userId },
+                                selectedUserId = parent.account.userId,
+                            )
+                        }
+                        ?: choices
+                },
+        )
+    },
 ) {
     /**
      * Factory for creating a [FolderAddEditViewModel] for a specific
@@ -69,6 +99,10 @@ class FolderAddEditViewModel @AssistedInject constructor(
     }
 
     init {
+        // Multiwarden: before anything is saved. Also when the screen is restored.
+        state.multiwardenAccounts?.let {
+            multiwardenActiveAccount.hold(holder = savedStateHandle, userId = it.selectedUserId)
+        }
         state
             .folderAddEditType
             .folderId
@@ -80,8 +114,28 @@ class FolderAddEditViewModel @AssistedInject constructor(
             }
     }
 
+    // Multiwarden: back to the user's own account.
+    override fun onCleared() {
+        multiwardenActiveAccount.release(holder = savedStateHandle)
+        super.onCleared()
+    }
+
+    /** Multiwarden: the new folder goes into the account with the given [userId]. */
+    private fun selectMultiwardenAccount(userId: String) {
+        val accounts = state.multiwardenAccounts ?: return
+        if (!multiwardenActiveAccount.hold(holder = savedStateHandle, userId = userId)) return
+        mutableStateFlow.update {
+            it.copy(multiwardenAccounts = accounts.copy(selectedUserId = userId))
+        }
+    }
+
     override fun handleAction(action: FolderAddEditAction) {
         when (action) {
+            // Multiwarden: the account the new folder goes into.
+            is FolderAddEditAction.MultiwardenAccountSelect -> {
+                selectMultiwardenAccount(userId = action.userId)
+            }
+
             is FolderAddEditAction.CloseClick -> handleCloseClick()
             is FolderAddEditAction.DeleteClick -> handleDeleteClick()
             is FolderAddEditAction.DismissDialog -> handleDismissDialog()
@@ -373,6 +427,8 @@ data class FolderAddEditState(
     val viewState: ViewState,
     val dialog: DialogState?,
     val parentFolderName: String?,
+    // Multiwarden: the accounts a new folder can go into, in the combined vault.
+    val multiwardenAccounts: MultiwardenNewItemAccounts? = null,
 ) : Parcelable {
 
     /**
@@ -457,6 +513,11 @@ sealed class FolderAddEditEvent {
  * Represents a set of actions related to the process of adding or editing a folder.
  */
 sealed class FolderAddEditAction {
+
+    /**
+     * Multiwarden: the user chose the account the new folder goes into.
+     */
+    data class MultiwardenAccountSelect(val userId: String) : FolderAddEditAction()
 
     /**
      * User clicked close.

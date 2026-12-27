@@ -56,10 +56,12 @@ interface MultiAccountVault {
  * @property email The account's email address, used to label its items when it has no [name].
  * @property isPremium Whether the account has premium features, such as TOTP.
  * @property name The user's own name for the account, if it has one.
+ * @property hasMasterPassword Whether the account has a master password to ask for.
  */
 data class MultiwardenAccount(
     val userId: String,
     val email: String,
     val isPremium: Boolean,
     val name: String? = null,
+    val hasMasterPassword: Boolean = true,
 )

@@ -7090,6 +7090,27 @@ class AuthRepositoryTest {
         )
     }
 
+    // Multiwarden: the password of an item's own account.
+    @Test
+    fun `validatePassword should check the given account instead of the active one`() = runTest {
+        val password = "password"
+        val passwordHash = "passwordHash2"
+        fakeAuthDiskSource.userState = MULTI_USER_STATE
+        fakeAuthDiskSource.storeMasterPasswordHash(userId = USER_ID_2, passwordHash = passwordHash)
+        coEvery {
+            vaultSdkSource.validatePassword(
+                userId = USER_ID_2,
+                password = password,
+                passwordHash = passwordHash,
+            )
+        } returns true.asSuccess()
+
+        assertEquals(
+            ValidatePasswordResult.Success(isValid = true),
+            repository.validatePassword(password = password, multiwardenUserId = USER_ID_2),
+        )
+    }
+
     @Suppress("MaxLineLength")
     @Test
     fun `validatePassword with no stored password hash and a stored masterKeyWrappedUserKey with sdk failure returns ValidatePasswordResult Success invalid`() =

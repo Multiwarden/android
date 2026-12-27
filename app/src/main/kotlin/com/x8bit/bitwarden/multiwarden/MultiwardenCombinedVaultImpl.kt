@@ -6,15 +6,19 @@ import com.bitwarden.collections.CollectionView
 import com.bitwarden.core.data.manager.dispatcher.DispatcherManager
 import com.bitwarden.core.data.repository.model.DataState
 import com.bitwarden.core.data.repository.util.map
+import com.bitwarden.data.repository.util.baseIconUrl
 import com.bitwarden.data.repository.util.baseWebSendUrl
 import com.bitwarden.network.model.SyncResponseJson
+import com.bitwarden.policies.PolicyType
 import com.bitwarden.send.SendView
 import com.bitwarden.vault.CipherListView
 import com.bitwarden.vault.CipherListViewType
+import com.bitwarden.vault.CipherRepromptType
 import com.bitwarden.vault.FolderView
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.autofill.util.login
+import com.x8bit.bitwarden.data.platform.manager.PolicyManager
 import com.x8bit.bitwarden.data.platform.util.isActive
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
@@ -28,6 +32,7 @@ import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCollectionList
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkFolderList
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkSendList
+import com.x8bit.bitwarden.ui.vault.feature.vault.util.applyRestrictItemTypesPolicy
 import com.x8bit.bitwarden.ui.vault.feature.vault.util.toFilteredList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -79,6 +84,7 @@ class MultiwardenCombinedVaultImpl(
     private val settings: MultiwardenSettings,
     lastUsed: MultiwardenLastUsed,
     private val totpCodeManager: TotpCodeManager,
+    private val policyManager: PolicyManager,
 ) : MultiwardenCombinedVault {
     private val scope = CoroutineScope(dispatcherManager.unconfined)
 
@@ -206,6 +212,34 @@ class MultiwardenCombinedVaultImpl(
             accountsFlow.value.let { accounts ->
                 (accounts.others + listOfNotNull(accounts.active)).any { it.isPremium }
             }
+
+    override fun hasMasterPassword(isActive: Boolean): Boolean =
+        if (cipherOwners.isEmpty()) {
+            isActive
+        } else {
+            accountsFlow.value.let { accounts ->
+                (accounts.others + listOfNotNull(accounts.active)).any { it.hasMasterPassword }
+            }
+        }
+
+    override fun restrictionsLeft(organizationIds: List<String>): List<String> =
+        if (cipherOwners.isEmpty()) organizationIds else emptyList()
+
+    override fun findFolder(name: String): MultiwardenFolder? {
+        if (lastCombinedData == null) return null
+        val folderId = vaultDataStateFlow
+            .value
+            .data
+            ?.folderViewList
+            ?.firstOrNull { it.name == name }
+            ?.id
+            ?: return null
+        val account = otherOwnerOf(itemId = folderId) ?: accountsFlow.value.active ?: return null
+        return MultiwardenFolder(
+            account = account,
+            name = name.removePrefix("${account.label}$LABEL_SEPARATOR"),
+        )
+    }
 
     override fun getAuthCodesFlow(): Flow<DataState<List<VerificationCodeItem>>> =
         mutableCombinedModeOnFlow.flatMapLatest { isOn ->
@@ -337,6 +371,7 @@ class MultiwardenCombinedVaultImpl(
             cipherOwners = emptyMap()
             sendOwners = emptyMap()
             lastCombinedData = null
+            MultiwardenIconServers.set(urls = emptyMap())
             return dataState
         }
         val isReloading = dataState is DataState.Loading ||
@@ -356,6 +391,7 @@ class MultiwardenCombinedVaultImpl(
                 )
             }
         }
+        setIconServers()
         sendOwners = buildMap {
             otherVaults.forEach { putSendOwner(sends = it.sends, userId = it.account.userId) }
             accounts.active?.let {
@@ -366,8 +402,54 @@ class MultiwardenCombinedVaultImpl(
             }
         }
         return dataState
-            .map { it.withOtherVaults(active = accounts.active, others = otherVaults) }
+            .map { vaultData ->
+                vaultData
+                    .withoutRestrictedItems(userId = accounts.active?.userId)
+                    .withOtherVaults(
+                        active = accounts.active,
+                        others = otherVaults.map { vault ->
+                            vault.copy(
+                                ciphers = vault.ciphers.withoutRestrictedItems(
+                                    userId = vault.account.userId,
+                                ),
+                            )
+                        },
+                    )
+            }
             .also { lastCombinedData = it }
+    }
+
+    /** Each item's icon comes from its own account's server. */
+    private fun setIconServers() {
+        val urls = authRepository
+            .userStateFlow
+            .value
+            ?.accounts
+            .orEmpty()
+            .associate { it.userId to it.environment.baseIconUrl }
+        MultiwardenIconServers.set(
+            urls = cipherOwners
+                .mapNotNull { (itemId, owner) -> urls[owner.userId]?.let { itemId to it } }
+                .toMap(),
+        )
+    }
+
+    private fun VaultData.withoutRestrictedItems(userId: String?): VaultData = copy(
+        decryptCipherListResult = decryptCipherListResult.copy(
+            successes = decryptCipherListResult.successes.withoutRestrictedItems(userId = userId),
+        ),
+    )
+
+    /** Leaves out the cards that the policies of the account with the given [userId] forbid. */
+    private fun List<CipherListView>.withoutRestrictedItems(
+        userId: String?,
+    ): List<CipherListView> {
+        userId ?: return this
+        return applyRestrictItemTypesPolicy(
+            restrictItemTypesPolicyOrgIds = policyManager
+                .getUserPolicies(userId = userId, type = PolicyType.RESTRICTED_ITEM_TYPES)
+                .map { it.organizationId },
+        )
     }
 
     /** Whether another account's item is open and the user's own account is still unlocked. */
@@ -456,13 +538,17 @@ internal fun VaultData.withOtherVaults(
             .map {
                 it
                     .withTotpAccessOf(owner = vault.account)
+                    .withRepromptOf(owner = vault.account)
                     .withAccountLabel(label = vault.account.label)
             }
     }
     return copy(
         decryptCipherListResult = decryptCipherListResult.copy(
             successes = decryptCipherListResult.successes.map {
-                it.withTotpAccessOf(owner = active).withAccountLabel(label = activeLabel)
+                it
+                    .withTotpAccessOf(owner = active)
+                    .withRepromptOf(owner = active)
+                    .withAccountLabel(label = activeLabel)
             } + otherCiphers,
         ),
         folderViewList = folderViewList.map { it.withAccountLabel(label = activeLabel) } +
@@ -508,6 +594,17 @@ private fun List<OtherVault>.ownersOfOthersThan(
  */
 internal val MultiwardenAccount.label: String
     get() = name ?: email.substringBefore("@")
+
+/**
+ * An account without a master password can't be asked for one, so its items open without, as they
+ * do in Bitwarden.
+ */
+private fun CipherListView.withRepromptOf(owner: MultiwardenAccount?): CipherListView =
+    if (owner?.hasMasterPassword == false) {
+        copy(reprompt = CipherRepromptType.NONE)
+    } else {
+        this
+    }
 
 private fun CipherListView.withAccountLabel(label: String?): CipherListView {
     if (label.isNullOrBlank()) return this
@@ -576,6 +673,7 @@ private fun UserState?.toAccounts(): Accounts {
             email = it.email,
             isPremium = it.isPremium,
             name = it.multiwardenName,
+            hasMasterPassword = it.hasMasterPassword,
         )
     }
     return Accounts(

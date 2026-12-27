@@ -44,7 +44,7 @@ import com.bitwarden.ui.platform.components.util.rememberVectorPainter
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.resource.BitwardenString
 import com.bitwarden.ui.platform.theme.BitwardenTheme
-import com.x8bit.bitwarden.multiwarden.ui.MultiwardenDeleteAccountPicker
+import com.x8bit.bitwarden.multiwarden.ui.MultiwardenAccountChoicePicker
 import com.x8bit.bitwarden.ui.platform.components.dialog.BitwardenMasterPasswordDialog
 
 /**
@@ -116,7 +116,7 @@ fun DeleteAccountScreen(
             Spacer(modifier = Modifier.height(16.dp))
             // Multiwarden: the account to delete, in the combined vault.
             state.multiwardenAccounts?.let { accounts ->
-                MultiwardenDeleteAccountPicker(
+                MultiwardenAccountChoicePicker(
                     accounts = accounts,
                     onAccountSelect = {
                         viewModel.trySendAction(DeleteAccountAction.MultiwardenAccountSelect(it))
