@@ -165,4 +165,3 @@ private fun CipherView.hasNothingToLoseTo(other: CipherView): Boolean {
 
 private fun String?.isBlankOrEqualTo(other: String?): Boolean =
     isNullOrBlank() || trim() == other?.trim()
-

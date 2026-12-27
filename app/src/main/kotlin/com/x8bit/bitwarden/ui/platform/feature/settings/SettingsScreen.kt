@@ -42,7 +42,7 @@ import com.bitwarden.ui.util.asText
 /**
  * Displays the settings screen.
  */
-@Suppress("LongMethod")
+@Suppress("LongMethod", "CyclomaticComplexMethod")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
