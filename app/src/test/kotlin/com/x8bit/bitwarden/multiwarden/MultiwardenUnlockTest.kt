@@ -9,6 +9,7 @@ import com.bitwarden.core.data.util.asSuccess
 import com.bitwarden.crypto.Kdf
 import com.bitwarden.data.manager.appstate.FakeAppStateManager
 import com.x8bit.bitwarden.data.auth.datasource.disk.util.FakeAuthDiskSource
+import com.x8bit.bitwarden.data.platform.repository.model.VaultTimeout
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.InitializeCryptoResult
 import com.x8bit.bitwarden.data.vault.manager.VaultLockManagerImpl
@@ -21,6 +22,7 @@ import io.mockk.mockk
 import io.mockk.runs
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -38,10 +40,16 @@ class MultiwardenUnlockTest {
         authDiskSource = FakeAuthDiskSource(),
         authSdkSource = mockk(),
         vaultSdkSource = vaultSdkSource,
-        settingsRepository = mockk(relaxed = true),
+        settingsRepository = mockk {
+            every {
+                getVaultTimeoutStateFlow(userId = any())
+            } returns MutableStateFlow(VaultTimeout.ThirtyMinutes)
+        },
         appStateManager = FakeAppStateManager(),
         userLogoutManager = mockk { every { logoutEventFlow } returns MutableSharedFlow() },
-        trustedDeviceManager = mockk(relaxed = true),
+        trustedDeviceManager = mockk {
+            coEvery { trustThisDeviceIfNecessary(userId = any()) } returns false.asSuccess()
+        },
         kdfManager = mockk(),
         pinProtectedUserKeyManager = mockk(relaxed = true),
         passwordPolicyManager = mockk(),
