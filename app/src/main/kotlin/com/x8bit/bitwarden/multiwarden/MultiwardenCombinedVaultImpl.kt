@@ -54,7 +54,7 @@ private const val COMBINED_MODE_KEY: String = "multiwarden:combinedMode"
 /**
  * Separates a folder's or item's own text from its account label.
  */
-internal const val LABEL_SEPARATOR: String = " · "
+private const val LABEL_SEPARATOR: String = " · "
 
 /**
  * How long the combined vault data keeps being computed after its last subscriber leaves.

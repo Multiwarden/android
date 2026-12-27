@@ -4,6 +4,8 @@ import com.bitwarden.vault.CipherListView
 import com.bitwarden.vault.CopyableCipherFields
 import com.x8bit.bitwarden.data.vault.manager.model.VerificationCodeItem
 
+private const val LABEL_SEPARATOR: String = " · "
+
 /**
  * Bitwarden's lists offer the verification code when the active account has Premium or the item's
  * organization allows it. This settles it for the item's own account instead: marked as allowed
