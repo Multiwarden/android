@@ -108,8 +108,8 @@
     "references": 4
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/VaultLockManagerImpl.kt": {
-    "markers": 4,
-    "references": 12
+    "markers": 6,
+    "references": 16
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/VaultSyncManagerImpl.kt": {
     "markers": 4,
@@ -130,6 +130,10 @@
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/auth/feature/login/LoginViewModel.kt": {
     "markers": 3,
     "references": 12
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/auth/feature/vaultunlock/VaultUnlockViewModel.kt": {
+    "markers": 2,
+    "references": 8
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/platform/feature/rootnav/RootNavViewModel.kt": {
     "markers": 2,

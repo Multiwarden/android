@@ -29,6 +29,7 @@ import com.x8bit.bitwarden.data.platform.manager.util.toGetCredentialsRequestOrN
 import com.x8bit.bitwarden.data.vault.manager.VaultLockManager
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.VaultUnlockResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
 import com.x8bit.bitwarden.ui.auth.feature.auth.AuthGraph
 import com.x8bit.bitwarden.ui.auth.feature.vaultunlock.model.UnlockType
 import com.x8bit.bitwarden.ui.auth.feature.vaultunlock.util.emptyInputDialogMessage
@@ -67,9 +68,13 @@ class VaultUnlockViewModel @AssistedInject constructor(
     private val appResumeManager: AppResumeManager,
     private val vaultLockManager: VaultLockManager,
     savedStateHandle: SavedStateHandle,
+    // Multiwarden: another account can still be the active one when the user's own gets locked.
+    multiwardenActiveAccount: MultiwardenActiveAccount = MultiwardenActiveAccount.SingleAccount,
 ) : BaseViewModel<VaultUnlockState, VaultUnlockEvent, VaultUnlockAction>(
     // We load the state from the savedStateHandle for testing purposes.
     initialState = savedStateHandle[KEY_STATE] ?: run {
+        // Multiwarden: unlock the account whose lock screen this is.
+        multiwardenActiveAccount.returnToLockedHomeAccount()
         val userState = authRepository.userStateFlow.value
         val activeAccount = userState?.activeAccount ?: run {
             // We use this empty account to avoid a crash that can occur during a race condition.

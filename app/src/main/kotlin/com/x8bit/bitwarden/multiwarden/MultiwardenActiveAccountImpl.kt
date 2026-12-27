@@ -107,6 +107,21 @@ class MultiwardenActiveAccountImpl(
         }
     }
 
+    @Synchronized
+    override fun returnToLockedHomeAccount() {
+        val homeUserId = session.homeUserId ?: return
+        val userState = authRepository.userStateFlow.value ?: return
+        // The navigation shows the lock screen of the user's own account only in this case.
+        if (userState.activeUserId == homeUserId ||
+            session.visibleUserState(userState = userState)?.activeUserId != homeUserId ||
+            userState.accounts.any { it.userId == homeUserId && it.isVaultUnlocked }
+        ) {
+            return
+        }
+        leaveOtherAccount()
+        authRepository.switchAccount(userId = homeUserId)
+    }
+
     override suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T =
         withAccount(account = findOtherOwnerOrNull(cipherId = cipherId), block = block)
 

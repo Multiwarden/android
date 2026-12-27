@@ -70,6 +70,12 @@ interface MultiwardenActiveAccount {
     fun restoreHomeAccount()
 
     /**
+     * Returns to the user's own account when that got locked while another account's item was
+     * open. To be called by the lock screen, which would otherwise unlock the other account.
+     */
+    fun returnToLockedHomeAccount()
+
+    /**
      * The accounts a new item or Send can go into, or `null` when there is nothing to choose.
      *
      * @param isAutofillSave Whether the item is a login that autofill offered to save, for which
@@ -105,6 +111,7 @@ interface MultiwardenActiveAccount {
 
         override fun prepareForCredentialOf(userId: String) = Unit
         override fun restoreHomeAccount() = Unit
+        override fun returnToLockedHomeAccount() = Unit
         override fun newItemAccounts(isAutofillSave: Boolean): MultiwardenNewItemAccounts? = null
         override fun holdSaveAccountOf(holder: Any, saveItem: AutofillSaveItem?) = Unit
         override fun rememberSaveAccountOf(saveItem: AutofillSaveItem?) = Unit
