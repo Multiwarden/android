@@ -20,7 +20,7 @@ import io.mockk.just
 import io.mockk.mockk
 import io.mockk.runs
 import io.mockk.verify
-import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -40,7 +40,7 @@ class MultiwardenUnlockTest {
         vaultSdkSource = vaultSdkSource,
         settingsRepository = mockk(relaxed = true),
         appStateManager = FakeAppStateManager(),
-        userLogoutManager = mockk { every { logoutEventFlow } returns emptyFlow() },
+        userLogoutManager = mockk { every { logoutEventFlow } returns MutableSharedFlow() },
         trustedDeviceManager = mockk(relaxed = true),
         kdfManager = mockk(),
         pinProtectedUserKeyManager = mockk(relaxed = true),
