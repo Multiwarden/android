@@ -228,8 +228,8 @@
     "references": 4
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt": {
-    "markers": 3,
-    "references": 12
+    "markers": 4,
+    "references": 13
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/theme/color/ColorScheme.kt": {
     "markers": 1,

@@ -75,8 +75,10 @@ import kotlinx.collections.immutable.toImmutableList
 /**
  * The maximum number of accounts before the "Add account" button will be hidden to prevent the user
  * from adding any more.
+ *
+ * Multiwarden: no limit (upstream 5).
  */
-private const val MAXIMUM_ACCOUNT_LIMIT = 5
+private const val MAXIMUM_ACCOUNT_LIMIT = Int.MAX_VALUE
 
 /**
  * An account switcher that will slide down inside whatever parent is it placed in and add a
