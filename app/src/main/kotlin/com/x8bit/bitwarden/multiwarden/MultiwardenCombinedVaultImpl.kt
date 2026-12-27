@@ -10,12 +10,17 @@ import com.bitwarden.data.repository.util.baseWebSendUrl
 import com.bitwarden.network.model.SyncResponseJson
 import com.bitwarden.send.SendView
 import com.bitwarden.vault.CipherListView
+import com.bitwarden.vault.CipherListViewType
 import com.bitwarden.vault.FolderView
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
+import com.x8bit.bitwarden.data.autofill.util.login
+import com.x8bit.bitwarden.data.platform.util.isActive
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
+import com.x8bit.bitwarden.data.vault.manager.TotpCodeManager
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
+import com.x8bit.bitwarden.data.vault.manager.model.VerificationCodeItem
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.SendData
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
@@ -23,6 +28,7 @@ import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCollectionList
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkFolderList
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkSendList
+import com.x8bit.bitwarden.ui.vault.feature.vault.util.toFilteredList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -38,6 +44,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
+import java.time.Instant
 
 /**
  * Where the combined vault setting is stored.
@@ -60,7 +67,7 @@ private const val STOP_TIMEOUT_MS: Long = 5_000L
  * way [MultiAccountVaultImpl] does for autofill, so they update whenever that account syncs.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions")
 class MultiwardenCombinedVaultImpl(
     private val authRepository: AuthRepository,
     private val vaultRepository: VaultRepository,
@@ -71,6 +78,7 @@ class MultiwardenCombinedVaultImpl(
     private val session: MultiwardenAccountSession,
     private val settings: MultiwardenSettings,
     lastUsed: MultiwardenLastUsed,
+    private val totpCodeManager: TotpCodeManager,
 ) : MultiwardenCombinedVault {
     private val scope = CoroutineScope(dispatcherManager.unconfined)
 
@@ -91,6 +99,10 @@ class MultiwardenCombinedVaultImpl(
     /** Which other account each item, folder, collection and Send belongs to, by its ID. */
     @Volatile
     private var otherOwners: Map<String, MultiwardenAccount> = emptyMap()
+
+    /** Which account each item in the combined vault belongs to, the active one included. */
+    @Volatile
+    private var cipherOwners: Map<String, MultiwardenAccount> = emptyMap()
 
     /** The user ID of the account each Send belongs to, by its access ID. */
     @Volatile
@@ -182,6 +194,112 @@ class MultiwardenCombinedVaultImpl(
         return owner.takeIf { it.userId != accountsFlow.value.active?.userId }
     }
 
+    override fun isOwnerPremium(itemId: String, isActivePremium: Boolean): Boolean =
+        if (mutableCombinedModeOnFlow.value) {
+            ownerOfCipher(cipherId = itemId)?.isPremium ?: isActivePremium
+        } else {
+            isActivePremium
+        }
+
+    override fun isAnyAccountPremium(): Boolean =
+        mutableCombinedModeOnFlow.value &&
+            accountsFlow.value.let { accounts ->
+                (accounts.others + listOfNotNull(accounts.active)).any { it.isPremium }
+            }
+
+    override fun getAuthCodesFlow(): Flow<DataState<List<VerificationCodeItem>>> =
+        mutableCombinedModeOnFlow.flatMapLatest { isOn ->
+            if (isOn) {
+                vaultDataStateFlow.flatMapLatest { combinedAuthCodesFlow(dataState = it) }
+            } else {
+                vaultRepository.getAuthCodesFlow()
+            }
+        }
+
+    override suspend fun getValidTotpCipherIds(
+        isActivePremium: Boolean,
+        time: Instant,
+    ): Set<String> {
+        if (!mutableCombinedModeOnFlow.value) {
+            return vaultRepository.getValidTotpCipherIds(isPremium = isActivePremium, time = time)
+        }
+        return vaultDataStateFlow
+            .value
+            .data
+            .ciphersWithTotpAccess()
+            .filter { (owner, cipher) ->
+                vaultSdkSource
+                    .generateTotpForCipherListView(
+                        userId = owner.userId,
+                        cipherListView = cipher,
+                        time = time,
+                    )
+                    .isSuccess
+            }
+            .mapNotNull { (_, cipher) -> cipher.id }
+            .toSet()
+    }
+
+    private fun combinedAuthCodesFlow(
+        dataState: DataState<VaultData>,
+    ): Flow<DataState<List<VerificationCodeItem>>> {
+        val isIncomplete = accountsFlow.value.others.isNotEmpty() && cipherOwners.isEmpty()
+        if (dataState is DataState.Loading || isIncomplete) return flowOf(DataState.Loading)
+        val isLabelled = accountsFlow.value.others.isNotEmpty()
+        val codeFlows = dataState
+            .data
+            .ciphersWithTotpAccess()
+            .groupBy(keySelector = { it.first }, valueTransform = { it.second })
+            .mapValues { (_, ciphers) ->
+                ciphers.toFilteredList(vaultFilterType = vaultRepository.vaultFilterType)
+            }
+            .filterValues { it.isNotEmpty() }
+            .map { (owner, ciphers) ->
+                totpCodeManager
+                    .getTotpCodesForCipherListViewsStateFlow(
+                        userId = owner.userId,
+                        cipherListViews = ciphers,
+                    )
+                    .map { codes ->
+                        codes.map { items ->
+                            items.map { it.withAccountLabel(owner.label.takeIf { isLabelled }) }
+                        }
+                    }
+            }
+        if (codeFlows.isEmpty()) {
+            return flowOf(dataState.map { emptyList<VerificationCodeItem>() })
+        }
+        return combine(codeFlows) { codes ->
+            if (codes.any { it is DataState.Loading }) {
+                DataState.Loading
+            } else {
+                dataState.map { codes.flatMap { it.data.orEmpty() } }
+            }
+        }
+    }
+
+    /** The items with a verification code that their own account may see, with that account. */
+    private fun VaultData?.ciphersWithTotpAccess(): List<Pair<MultiwardenAccount, CipherListView>> =
+        this
+            ?.decryptCipherListResult
+            ?.successes
+            .orEmpty()
+            .filter {
+                it.type is CipherListViewType.Login &&
+                    !it.login?.totp.isNullOrBlank() &&
+                    it.isActive
+            }
+            .mapNotNull { cipher ->
+                ownerOfCipher(cipherId = cipher.id)
+                    ?.takeIf { it.isPremium || cipher.organizationUseTotp }
+                    // The screen leaves out codes that are not marked as allowed.
+                    ?.let { it to cipher.withTotpAccessOf(owner = it) }
+            }
+
+    /** The account the item belongs to: the active one while no other account is combined. */
+    private fun ownerOfCipher(cipherId: String?): MultiwardenAccount? =
+        cipherId?.let { cipherOwners[it] } ?: accountsFlow.value.active
+
     override fun sendUrlOnOwnServer(sendUrl: String): String {
         val (accessId, userId) = sendOwners
             .entries
@@ -216,6 +334,7 @@ class MultiwardenCombinedVaultImpl(
     ): DataState<VaultData> {
         if (otherVaults.isEmpty()) {
             otherOwners = emptyMap()
+            cipherOwners = emptyMap()
             sendOwners = emptyMap()
             lastCombinedData = null
             return dataState
@@ -228,6 +347,15 @@ class MultiwardenCombinedVaultImpl(
             lastCombinedData?.let { return it }
         }
         otherOwners = otherVaults.ownersOfOthersThan(activeData = dataState.data)
+        cipherOwners = buildMap {
+            otherVaults.forEach { putCipherOwner(ciphers = it.ciphers, owner = it.account) }
+            accounts.active?.let {
+                putCipherOwner(
+                    ciphers = dataState.data?.decryptCipherListResult?.successes.orEmpty(),
+                    owner = it,
+                )
+            }
+        }
         sendOwners = buildMap {
             otherVaults.forEach { putSendOwner(sends = it.sends, userId = it.account.userId) }
             accounts.active?.let {
@@ -325,12 +453,17 @@ internal fun VaultData.withOtherVaults(
     val otherCiphers = others.flatMap { vault ->
         vault.ciphers
             .filter { it.id == null || it.id !in activeIds }
-            .map { it.withAccountLabel(label = vault.account.label) }
+            .map {
+                it
+                    .withTotpAccessOf(owner = vault.account)
+                    .withAccountLabel(label = vault.account.label)
+            }
     }
     return copy(
         decryptCipherListResult = decryptCipherListResult.copy(
-            successes = decryptCipherListResult.successes
-                .map { it.withAccountLabel(label = activeLabel) } + otherCiphers,
+            successes = decryptCipherListResult.successes.map {
+                it.withTotpAccessOf(owner = active).withAccountLabel(label = activeLabel)
+            } + otherCiphers,
         ),
         folderViewList = folderViewList.map { it.withAccountLabel(label = activeLabel) } +
             others.flatMap { vault ->
@@ -393,6 +526,13 @@ private fun FolderView.withAccountLabel(label: String?): FolderView {
 private fun SendView.withAccountLabel(label: String?): SendView {
     if (label.isNullOrBlank()) return this
     return copy(name = "$name$LABEL_SEPARATOR$label")
+}
+
+private fun MutableMap<String, MultiwardenAccount>.putCipherOwner(
+    ciphers: List<CipherListView>,
+    owner: MultiwardenAccount,
+) {
+    ciphers.forEach { cipher -> cipher.id?.let { put(it, owner) } }
 }
 
 private fun MutableMap<String, String>.putSendOwner(sends: List<SendView>, userId: String) {

@@ -487,7 +487,12 @@ class SearchViewModel @AssistedInject constructor(
     }
 
     private fun handleArchiveClick(action: ListingItemOverflowAction.VaultAction.ArchiveClick) {
-        if (!state.isPremium) {
+        // Multiwarden: the item's own account decides.
+        val isPremium = multiwardenCombinedVault.isOwnerPremium(
+            itemId = action.cipherId,
+            isActivePremium = state.isPremium,
+        )
+        if (!isPremium) {
             mutableStateFlow.update {
                 it.copy(
                     dialogState = SearchState.DialogState.ArchiveRequiresPremium(

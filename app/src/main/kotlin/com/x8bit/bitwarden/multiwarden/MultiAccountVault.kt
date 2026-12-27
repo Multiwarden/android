@@ -43,7 +43,8 @@ interface MultiAccountVault {
 
     /**
      * Generates the current TOTP code of the cipher with the given [cipherId] in the account with
-     * the given [userId].
+     * the given [userId]. Fails when neither that account's Premium nor the item's organization
+     * gives access to codes.
      */
     suspend fun generateTotp(userId: String, cipherId: String, time: Instant): GenerateTotpResult
 }

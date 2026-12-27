@@ -11,6 +11,7 @@ import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
+import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherListView
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.GenerateTotpResult
 import com.x8bit.bitwarden.data.vault.repository.util.toEncryptedSdkCipher
@@ -217,6 +218,40 @@ class MultiAccountVaultTest {
         )
 
         assertTrue(result is GenerateTotpResult.Error)
+    }
+
+    @Test
+    fun `generateTotp should fail when the account that owns the item has no Premium`() = runTest {
+        mutableUserStateFlow.value = userState(
+            account(userId = ACTIVE_USER_ID, isVaultUnlocked = true, isPremium = true),
+            account(userId = OTHER_USER_ID, isVaultUnlocked = true, isPremium = false),
+        )
+        coEvery { vaultDiskSource.getCiphers(userId = OTHER_USER_ID) } returns emptyList()
+        coEvery {
+            vaultSdkSource.decryptCipherListWithFailures(
+                userId = OTHER_USER_ID,
+                cipherList = emptyList(),
+            )
+        } returns DecryptCipherListResult(
+            successes = listOf(createMockCipherListView(number = 1, id = CIPHER_ID)),
+            failures = emptyList(),
+        )
+            .asSuccess()
+
+        val result = multiAccountVault.generateTotp(
+            userId = OTHER_USER_ID,
+            cipherId = CIPHER_ID,
+            time = Instant.EPOCH,
+        )
+
+        assertTrue(result is GenerateTotpResult.Error)
+        coVerify(exactly = 0) {
+            vaultSdkSource.generateTotpForCipherListView(
+                userId = any(),
+                cipherListView = any(),
+                time = any(),
+            )
+        }
     }
 
     private fun unlockOtherAccount() {

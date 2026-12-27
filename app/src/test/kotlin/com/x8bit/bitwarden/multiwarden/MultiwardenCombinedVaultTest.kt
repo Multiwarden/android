@@ -7,9 +7,11 @@ import com.bitwarden.data.datasource.disk.base.FakeSharedPreferences
 import com.bitwarden.data.repository.model.Environment
 import com.bitwarden.data.repository.util.baseWebSendUrl
 import com.bitwarden.network.model.createMockCipher
+import com.bitwarden.vault.CipherListView
 import com.bitwarden.vault.DecryptCipherListResult
 import com.x8bit.bitwarden.data.auth.repository.AuthRepository
 import com.x8bit.bitwarden.data.auth.repository.model.UserState
+import com.x8bit.bitwarden.data.autofill.util.login
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCipherListView
@@ -18,10 +20,15 @@ import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockCollectionV
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockDecryptCipherListResult
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockFolderView
 import com.x8bit.bitwarden.data.vault.datasource.sdk.model.createMockSendView
+import com.x8bit.bitwarden.data.vault.manager.TotpCodeManager
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
+import com.x8bit.bitwarden.data.vault.manager.model.VerificationCodeItem
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.data.vault.repository.model.SendData
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
+import com.x8bit.bitwarden.ui.vault.feature.itemlisting.model.ListingItemOverflowAction.VaultAction
+import com.x8bit.bitwarden.ui.vault.feature.util.toOverflowActions
+import com.x8bit.bitwarden.ui.vault.feature.vault.model.VaultFilterType
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -35,6 +42,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.Clock
+import java.time.Instant
 
 class MultiwardenCombinedVaultTest {
     private val mutableUserStateFlow = MutableStateFlow<UserState?>(
@@ -50,6 +58,7 @@ class MultiwardenCombinedVaultTest {
         MutableStateFlow<DataState<VaultData>>(DataState.Loaded(ACTIVE_VAULT_DATA))
     private val vaultRepository: VaultRepository = mockk {
         every { vaultDataStateFlow } returns mutableVaultDataStateFlow
+        every { vaultFilterType } returns VaultFilterType.AllVaults
         every { sendDataStateFlow } returns
             MutableStateFlow(DataState.Loaded(SendData(sendViewList = listOf(ACTIVE_SEND))))
     }
@@ -75,6 +84,17 @@ class MultiwardenCombinedVaultTest {
             decryptSendList(userId = OTHER_USER_ID, sendList = emptyList())
         } returns Result.success(listOf(OTHER_SEND))
     }
+    private val totpCodeManager: TotpCodeManager = mockk {
+        every {
+            getTotpCodesForCipherListViewsStateFlow(userId = any(), cipherListViews = any())
+        } answers {
+            MutableStateFlow(
+                DataState.Loaded(
+                    secondArg<List<CipherListView>>().map { verificationCodeItem(cipher = it) },
+                ),
+            )
+        }
+    }
     private val sharedPreferences = FakeSharedPreferences()
     private val session = MultiwardenAccountSession()
     private val lastUsed = MultiwardenLastUsed(
@@ -93,6 +113,7 @@ class MultiwardenCombinedVaultTest {
         session = session,
         settings = MultiwardenSettingsImpl(sharedPreferences = sharedPreferences),
         lastUsed = lastUsed,
+        totpCodeManager = totpCodeManager,
     )
 
     @Test
@@ -329,6 +350,134 @@ class MultiwardenCombinedVaultTest {
     }
 
     @Test
+    fun `isOwnerPremium should follow the item's own account, not the active one`() = runTest {
+        setPremiumAccounts(OTHER_USER_ID)
+        val combinedVault = createCombinedVault()
+        combinedVault.setCombinedModeOn(isOn = true)
+
+        combinedVault.vaultDataStateFlow.test {
+            expectMostRecentItem()
+            assertFalse(combinedVault.isOwnerPremium(ACTIVE_CIPHER_ID, isActivePremium = false))
+            assertTrue(combinedVault.isOwnerPremium(OTHER_CIPHER_ID, isActivePremium = false))
+
+            setPremiumAccounts(ACTIVE_USER_ID)
+
+            assertTrue(combinedVault.isOwnerPremium(ACTIVE_CIPHER_ID, isActivePremium = true))
+            assertFalse(combinedVault.isOwnerPremium(OTHER_CIPHER_ID, isActivePremium = true))
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `isAnyAccountPremium should only count the other accounts in the combined vault`() {
+        setPremiumAccounts(OTHER_USER_ID)
+        val combinedVault = createCombinedVault()
+        assertFalse(combinedVault.isAnyAccountPremium())
+
+        combinedVault.setCombinedModeOn(isOn = true)
+        assertTrue(combinedVault.isAnyAccountPremium())
+
+        setPremiumAccounts()
+        assertFalse(combinedVault.isAnyAccountPremium())
+    }
+
+    @Test
+    fun `the lists should offer the codes of Premium accounts' items only`() = runTest {
+        listOf(ACTIVE_USER_ID to ACTIVE_CIPHER_ID, OTHER_USER_ID to OTHER_CIPHER_ID)
+            .forEach { (premiumUserId, premiumCipherId) ->
+                setPremiumAccounts(premiumUserId)
+                val combinedVault = createCombinedVault()
+                combinedVault.setCombinedModeOn(isOn = true)
+
+                combinedVault.vaultDataStateFlow.test {
+                    val ciphers = expectMostRecentItem()
+                        .data
+                        ?.decryptCipherListResult
+                        ?.successes
+                        .orEmpty()
+                    // Whichever account is active.
+                    listOf(true, false).forEach { isActivePremium ->
+                        assertEquals(
+                            listOf(premiumCipherId),
+                            ciphers
+                                .filter { cipher ->
+                                    cipher
+                                        .toOverflowActions(
+                                            hasMasterPassword = true,
+                                            isPremiumUser = isActivePremium,
+                                        )
+                                        .any {
+                                            it is VaultAction.CopyTotpClick
+                                        }
+                                }
+                                .map { it.id },
+                        )
+                    }
+                }
+            }
+    }
+
+    @Test
+    fun `getAuthCodesFlow should have the codes of Premium accounts only, labelled`() = runTest {
+        setPremiumAccounts(OTHER_USER_ID)
+        val combinedVault = createCombinedVault()
+        combinedVault.setCombinedModeOn(isOn = true)
+
+        combinedVault.getAuthCodesFlow().test {
+            val codes = expectMostRecentItem().data.orEmpty()
+            assertEquals(listOf(OTHER_CIPHER_ID), codes.map { it.id })
+            assertEquals(listOf("mockUsername-2 · $OTHER_USER_ID"), codes.map { it.username })
+            // Without this, the screen leaves the code out while the active account is free.
+            assertTrue(codes.all { it.orgUsesTotp })
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `getAuthCodesFlow should be the active account's while the vault is not combined`() =
+        runTest {
+            val codes = DataState.Loaded(emptyList<VerificationCodeItem>())
+            every { vaultRepository.getAuthCodesFlow() } returns MutableStateFlow(codes)
+
+            createCombinedVault().getAuthCodesFlow().test {
+                assertEquals(codes, expectMostRecentItem())
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
+    fun `getValidTotpCipherIds should use each item's own account`() = runTest {
+        setPremiumAccounts(OTHER_USER_ID)
+        coEvery {
+            vaultSdkSource.generateTotpForCipherListView(
+                userId = OTHER_USER_ID,
+                cipherListView = any(),
+                time = Instant.EPOCH,
+            )
+        } returns Result.success(mockk())
+        val combinedVault = createCombinedVault()
+        combinedVault.setCombinedModeOn(isOn = true)
+
+        combinedVault.vaultDataStateFlow.test {
+            expectMostRecentItem()
+            assertEquals(
+                setOf(OTHER_CIPHER_ID),
+                combinedVault.getValidTotpCipherIds(
+                    isActivePremium = false,
+                    time = Instant.EPOCH,
+                ),
+            )
+        }
+    }
+
+    private fun setPremiumAccounts(vararg userIds: String) {
+        mutableUserStateFlow.value = userState(
+            account(ACTIVE_USER_ID, isVaultUnlocked = true, isPremium = ACTIVE_USER_ID in userIds),
+            account(OTHER_USER_ID, isVaultUnlocked = true, isPremium = OTHER_USER_ID in userIds),
+        )
+    }
+
+    @Test
     fun `label should be the part of the email address before the at sign`() {
         assertEquals(OTHER_USER_ID, OTHER_ACCOUNT.label)
         assertEquals("Work", OTHER_ACCOUNT.copy(name = "Work").label)
@@ -363,6 +512,19 @@ private val ACTIVE_VAULT_DATA = VaultData(
     sendViewList = listOf(ACTIVE_SEND),
 )
 
+private fun verificationCodeItem(cipher: CipherListView) = VerificationCodeItem(
+    code = "123456",
+    periodSeconds = 30,
+    timeLeftSeconds = 30,
+    issueTime = 0,
+    uriLoginViewList = null,
+    id = cipher.id.orEmpty(),
+    name = cipher.name,
+    username = cipher.login?.username,
+    hasPasswordReprompt = false,
+    orgUsesTotp = cipher.organizationUseTotp,
+)
+
 private fun userState(vararg accounts: UserState.Account): UserState = mockk {
     every { activeUserId } returns ACTIVE_USER_ID
     every { this@mockk.accounts } returns accounts.toList()
@@ -371,6 +533,7 @@ private fun userState(vararg accounts: UserState.Account): UserState = mockk {
 private fun account(
     userId: String,
     isVaultUnlocked: Boolean,
+    isPremium: Boolean = false,
 ): UserState.Account = mockk {
     every { this@mockk.userId } returns userId
     every { email } returns "$userId@example.com"
@@ -378,7 +541,7 @@ private fun account(
     every { multiwardenName } returns null
     every { this@mockk.isVaultUnlocked } returns isVaultUnlocked
     every { isLoggedIn } returns true
-    every { isPremium } returns false
+    every { this@mockk.isPremium } returns isPremium
     every { environment } returns
         if (userId == OTHER_USER_ID) Environment.Prod.Eu else Environment.Prod.Us
 }

@@ -74,6 +74,10 @@ class MultiAccountVaultImpl(
         val cipherListView = getCipherListViews(userId = userId)
             ?.firstOrNull { it.id == cipherId }
             ?: return GenerateTotpResult.Error(error = IllegalArgumentException(cipherId))
+        val isPremium = otherUnlockedAccounts().any { it.userId == userId && it.isPremium }
+        if (!isPremium && !cipherListView.organizationUseTotp) {
+            return GenerateTotpResult.Error(error = IllegalStateException("Premium required"))
+        }
         return vaultSdkSource
             .generateTotpForCipherListView(
                 userId = userId,

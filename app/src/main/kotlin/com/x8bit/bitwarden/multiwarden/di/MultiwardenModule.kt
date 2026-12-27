@@ -11,6 +11,7 @@ import com.x8bit.bitwarden.data.platform.manager.ResourceCacheManager
 import com.x8bit.bitwarden.data.platform.repository.EnvironmentRepository
 import com.x8bit.bitwarden.data.vault.datasource.disk.VaultDiskSource
 import com.x8bit.bitwarden.data.vault.datasource.sdk.VaultSdkSource
+import com.x8bit.bitwarden.data.vault.manager.TotpCodeManager
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.multiwarden.MultiAccountVault
 import com.x8bit.bitwarden.multiwarden.MultiAccountVaultImpl
@@ -67,6 +68,7 @@ object MultiwardenModule {
         session: MultiwardenAccountSession,
         settings: MultiwardenSettings,
         lastUsed: MultiwardenLastUsed,
+        totpCodeManager: TotpCodeManager,
     ): MultiwardenCombinedVault =
         MultiwardenCombinedVaultImpl(
             authRepository = authRepository,
@@ -78,6 +80,7 @@ object MultiwardenModule {
             session = session,
             settings = settings,
             lastUsed = lastUsed,
+            totpCodeManager = totpCodeManager,
         )
 
     @Provides

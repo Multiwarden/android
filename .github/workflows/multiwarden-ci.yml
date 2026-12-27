@@ -73,7 +73,8 @@ jobs:
             --tests 'com.x8bit.bitwarden.ui.vault.feature.addedit.VaultAddEditViewModelTest' \
             --tests 'com.x8bit.bitwarden.ui.vault.feature.item.VaultItemViewModelTest' \
             --tests 'com.x8bit.bitwarden.ui.vault.feature.itemlisting.VaultItemListingViewModelTest' \
-            --tests 'com.x8bit.bitwarden.ui.vault.feature.vault.VaultViewModelTest'
+            --tests 'com.x8bit.bitwarden.ui.vault.feature.vault.VaultViewModelTest' \
+            --tests 'com.x8bit.bitwarden.ui.vault.feature.verificationcode.VerificationCodeViewModelTest'
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
