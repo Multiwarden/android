@@ -204,7 +204,7 @@ their `main` branch.
 - **Settings → Actions → General → Workflow permissions**: tick "Allow GitHub Actions to create
   and approve pull requests" (the sync opens PRs, Merge sync merges them).
 - **Settings → Branches**: a rule for `main` that requires the Multiwarden CI checks
-  (`Lint and test`, `Build APK`) before merging.
+  (`Lint`, `Build APK` and the three `Test ...` checks) before merging.
 - **Settings → Secrets and variables → Actions**: the signing secrets above.
 
 ## What is next
