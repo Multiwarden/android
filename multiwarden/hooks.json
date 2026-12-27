@@ -201,11 +201,11 @@
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultScreen.kt": {
     "markers": 4,
-    "references": 33
+    "references": 31
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt": {
-    "markers": 14,
-    "references": 62
+    "markers": 15,
+    "references": 66
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/util/UserStateExtensions.kt": {
     "markers": 2,
