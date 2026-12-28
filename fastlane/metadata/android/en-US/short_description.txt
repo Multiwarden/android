@@ -1,1 +1,1 @@
-Bitwarden with every unlocked account in autofill, not only the active one
+Autofill, passkeys and one vault for all your Bitwarden accounts
