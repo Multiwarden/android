@@ -121,7 +121,7 @@ interface MultiwardenActiveAccount {
 /**
  * Multiwarden: the accounts a new item can go into.
  *
- * @property accounts The unlocked accounts, active account first.
+ * @property accounts The unlocked accounts, in the account switcher's order.
  * @property selectedUserId The account the item goes into.
  */
 @Parcelize

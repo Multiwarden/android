@@ -356,8 +356,8 @@
     "references": 16
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/BitwardenAccountSwitcher.kt": {
-    "markers": 8,
-    "references": 27
+    "markers": 12,
+    "references": 35
   },
   "ui/src/main/kotlin/com/bitwarden/ui/platform/components/account/model/AccountSummary.kt": {
     "markers": 3,
@@ -370,5 +370,9 @@
   "ui/src/main/kotlin/com/bitwarden/ui/platform/theme/color/ColorScheme.kt": {
     "markers": 1,
     "references": 3
+  },
+  "ui/src/testFixtures/kotlin/com/bitwarden/ui/util/BitwardenAccountSwitcherTestHelpers.kt": {
+    "markers": 1,
+    "references": 1
   }
 }

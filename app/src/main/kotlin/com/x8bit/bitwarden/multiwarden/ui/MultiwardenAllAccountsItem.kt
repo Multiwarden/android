@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bitwarden.ui.platform.components.account.model.AccountSummary
+import com.bitwarden.ui.platform.components.account.multiwardenChosenRow
 import com.bitwarden.ui.platform.components.util.rememberVectorPainter
 import com.bitwarden.ui.platform.resource.BitwardenDrawable
 import com.bitwarden.ui.platform.theme.BitwardenTheme
@@ -30,7 +31,7 @@ import com.x8bit.bitwarden.R
  *
  * @param accountSummaries Every account in the account switcher; the row shows the unlocked ones'
  * avatars, as the account button does while the combined vault is on.
- * @param isSelected Whether the combined vault is on (the row shows a check mark).
+ * @param isSelected Whether the combined vault is on (the row is then the chosen one).
  * @param onClick Called when the row is clicked.
  */
 @Composable
@@ -44,6 +45,7 @@ fun MultiwardenAllAccountsItem(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .testTag("MultiwardenAllAccountsCell")
+            .multiwardenChosenRow(isChosen = isSelected)
             .fillMaxWidth()
             .requiredHeightIn(min = 60.dp)
             .clickable(role = Role.Button, onClick = onClick)

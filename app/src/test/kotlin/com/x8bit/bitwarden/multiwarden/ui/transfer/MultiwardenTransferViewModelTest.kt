@@ -102,6 +102,22 @@ class MultiwardenTransferViewModelTest : BaseViewModelTest() {
     }
 
     @Test
+    fun `the dialog should say which account the item is in`() {
+        mutableUserStateFlow.value = UserState(
+            activeUserId = HOME_USER_ID,
+            accounts = listOf(
+                UserState.EMPTY_ACCOUNT.copy(userId = HOME_USER_ID, email = "anna@example.com"),
+            ),
+        )
+        val viewModel = createViewModel()
+
+        viewModel.trySendAction(MultiwardenTransferAction.OpenClick(itemId = ITEM_ID))
+
+        val dialog = viewModel.stateFlow.value.dialog as MultiwardenTransferState.Dialog.Choose
+        assertEquals("anna@example.com", dialog.sourceLabel)
+    }
+
+    @Test
     fun `an item that may not go to any account should say so`() {
         every { transfer.targetsFor(cipher = any()) } returns emptyList()
         val viewModel = createViewModel()

@@ -312,9 +312,9 @@ class VaultScreenTest : BitwardenComposeTest() {
         }
         composeTestRule.performAccountIconClick()
         composeTestRule
-            .onAllNodesWithText(text = "unlocked", useUnmergedTree = true)
+            .onAllNodesWithText(text = "Unlocked", useUnmergedTree = true)
             .filter(hasTestTag("AccountStatusLabel"))
-            .assertCountEquals(1)
+            .assertCountEquals(2)
         composeTestRule
             .onAllNodesWithTag(testTag = "ActiveVaultIcon", useUnmergedTree = true)
             .assertCountEquals(1)
@@ -322,7 +322,7 @@ class VaultScreenTest : BitwardenComposeTest() {
         mutableStateFlow.update { it.copy(isMultiwardenCombinedOn = true) }
 
         composeTestRule
-            .onAllNodesWithText(text = "unlocked", useUnmergedTree = true)
+            .onAllNodesWithText(text = "Unlocked", useUnmergedTree = true)
             .filter(hasTestTag("AccountStatusLabel"))
             .assertCountEquals(2)
         composeTestRule

@@ -10,6 +10,7 @@ import com.x8bit.bitwarden.data.auth.repository.model.UserState
 import com.x8bit.bitwarden.data.vault.manager.model.GetCipherResult
 import com.x8bit.bitwarden.data.vault.repository.VaultRepository
 import com.x8bit.bitwarden.multiwarden.MultiwardenTransfer
+import com.x8bit.bitwarden.multiwarden.multiwardenLabelAmong
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -91,6 +92,7 @@ class MultiwardenTransferViewModel @Inject constructor(
                     cipherId = cipherId,
                     name = cipher.name,
                     sourceUserId = action.userId,
+                    sourceLabel = labelOf(userId = action.userId),
                     targets = targets,
                     // With one other account there is nothing to choose.
                     selectedTarget = targets.singleOrNull(),
@@ -98,6 +100,13 @@ class MultiwardenTransferViewModel @Inject constructor(
                 ),
             )
         }
+    }
+
+    private fun labelOf(userId: String): String? {
+        val accounts = authRepository.userStateFlow.value?.accounts.orEmpty()
+        return accounts
+            .find { it.userId == userId }
+            ?.multiwardenLabelAmong(accounts = accounts)
     }
 
     private fun handleTargetSelect(action: MultiwardenTransferAction.TargetSelect) {
@@ -201,6 +210,7 @@ data class MultiwardenTransferState(
             val cipherId: String,
             val name: String,
             val sourceUserId: String,
+            val sourceLabel: String?,
             val targets: List<MultiwardenTransfer.Target>,
             val selectedTarget: MultiwardenTransfer.Target?,
             val canMove: Boolean,
