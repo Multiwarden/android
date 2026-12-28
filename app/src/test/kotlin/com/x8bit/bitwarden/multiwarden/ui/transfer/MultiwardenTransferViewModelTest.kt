@@ -113,10 +113,8 @@ class MultiwardenTransferViewModelTest : BaseViewModelTest() {
 
         viewModel.trySendAction(MultiwardenTransferAction.OpenClick(itemId = ITEM_ID))
 
-        assertEquals(
-            "anna@example.com",
-            (viewModel.stateFlow.value.dialog as MultiwardenTransferState.Dialog.Choose).sourceLabel,
-        )
+        val dialog = viewModel.stateFlow.value.dialog as MultiwardenTransferState.Dialog.Choose
+        assertEquals("anna@example.com", dialog.sourceLabel)
     }
 
     @Test

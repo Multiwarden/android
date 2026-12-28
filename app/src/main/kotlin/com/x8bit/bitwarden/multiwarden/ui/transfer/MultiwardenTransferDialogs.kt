@@ -112,25 +112,7 @@ private fun ChooseDialog(
             }
         },
     ) {
-        Text(
-            text = dialog.name,
-            style = BitwardenTheme.typography.titleMedium,
-            color = BitwardenTheme.colorScheme.text.primary,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-        )
-        dialog.sourceLabel?.let { label ->
-            Text(
-                text = label,
-                style = BitwardenTheme.typography.bodyMedium,
-                color = BitwardenTheme.colorScheme.text.secondary,
-                modifier = Modifier
-                    .testTag(tag = "MultiwardenTransferSource")
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
-            )
-        }
+        ItemName(name = dialog.name, accountLabel = dialog.sourceLabel)
         Text(
             text = stringResource(
                 id = if (dialog.canMove) {
@@ -152,5 +134,34 @@ private fun ChooseDialog(
                 isSelected = target == dialog.selectedTarget,
             )
         }
+    }
+}
+
+/**
+ * The item's name, with the account it is in now below it.
+ */
+@Composable
+private fun ItemName(
+    name: String,
+    accountLabel: String?,
+) {
+    Text(
+        text = name,
+        style = BitwardenTheme.typography.titleMedium,
+        color = BitwardenTheme.colorScheme.text.primary,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp),
+    )
+    accountLabel?.let { label ->
+        Text(
+            text = label,
+            style = BitwardenTheme.typography.bodyMedium,
+            color = BitwardenTheme.colorScheme.text.secondary,
+            modifier = Modifier
+                .testTag(tag = "MultiwardenTransferSource")
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp),
+        )
     }
 }
