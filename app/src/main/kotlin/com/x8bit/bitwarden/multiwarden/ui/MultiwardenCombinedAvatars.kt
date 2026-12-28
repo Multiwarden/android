@@ -54,13 +54,12 @@ private const val INITIALS_LINE_HEIGHT_FRACTION: Float = 0.55f
 
 /**
  * Multiwarden: the accounts whose vaults the combined vault shows (the active account and every
- * other unlocked account), at most [MAX_COMBINED_AVATARS], active account first.
+ * other unlocked account), at most [MAX_COMBINED_AVATARS], in the account switcher's order.
  */
 internal fun List<AccountSummary>.combinedVaultAccounts(): List<AccountSummary> =
     filter {
         it.status == AccountSummary.Status.ACTIVE || it.status == AccountSummary.Status.UNLOCKED
     }
-        .sortedByDescending { it.isActive }
         .take(MAX_COMBINED_AVATARS)
 
 /**

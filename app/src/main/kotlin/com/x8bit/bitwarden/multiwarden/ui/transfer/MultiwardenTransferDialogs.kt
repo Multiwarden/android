@@ -120,6 +120,17 @@ private fun ChooseDialog(
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp),
         )
+        dialog.sourceLabel?.let { label ->
+            Text(
+                text = label,
+                style = BitwardenTheme.typography.bodyMedium,
+                color = BitwardenTheme.colorScheme.text.secondary,
+                modifier = Modifier
+                    .testTag(tag = "MultiwardenTransferSource")
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp),
+            )
+        }
         Text(
             text = stringResource(
                 id = if (dialog.canMove) {

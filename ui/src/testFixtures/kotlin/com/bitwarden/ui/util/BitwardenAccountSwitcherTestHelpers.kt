@@ -32,7 +32,12 @@ fun ComposeContentTestRule.assertSwitcherIsDisplayed(
                 *listOfNotNull(
                     accountSummary.email,
                     accountSummary.environmentLabel,
-                    "locked".takeUnless { accountSummary.isVaultUnlocked },
+                    // Multiwarden: the active account says whether it is locked too.
+                    when {
+                        !accountSummary.isLoggedIn -> "Logged out"
+                        accountSummary.isVaultUnlocked -> "Unlocked"
+                        else -> "Locked"
+                    },
                 )
                     .toTypedArray(),
             ),

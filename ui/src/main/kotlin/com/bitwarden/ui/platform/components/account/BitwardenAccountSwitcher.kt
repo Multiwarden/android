@@ -5,6 +5,7 @@ import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -42,15 +43,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bitwarden.ui.platform.base.util.interactiveBorder
-import com.bitwarden.ui.platform.base.util.lowercaseWithCurrentLocal
 import com.bitwarden.ui.platform.base.util.scrolledContainerBackground
 import com.bitwarden.ui.platform.base.util.toSafeOverlayColor
 import com.bitwarden.ui.platform.base.util.toUnscaledTextUnit
@@ -311,11 +314,14 @@ private fun AccountSummaryItem(
     modifier: Modifier = Modifier,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
+    // Multiwarden: only the chosen account has a coloured row and a check mark.
+    val isChosen = statusSummary.status == AccountSummary.Status.ACTIVE
     Row(
         horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .testTag("AccountCell")
+            .multiwardenChosenRow(isChosen = isChosen)
             .requiredHeightIn(min = 60.dp)
             .combinedClickable(
                 interactionSource = interactionSource,
@@ -387,32 +393,68 @@ private fun AccountSummaryItem(
                 modifier = Modifier.testTag("AccountEnvironmentLabel"),
             )
 
-            statusSummary.supportingTextResOrNull?.let { supportingTextResId ->
-                Text(
-                    text = stringResource(id = supportingTextResId).lowercaseWithCurrentLocal(),
-                    style = BitwardenTheme.typography.bodyMedium,
-                    color = BitwardenTheme.colorScheme.text.secondary,
-                    modifier = Modifier.testTag("AccountStatusLabel"),
-                )
-            }
+            // Multiwarden: the chosen account says whether it is locked too, and the lock is here
+            // instead of where the chosen account has its check mark.
+            MultiwardenAccountStatus(accountSummary = accountSummary.copy(isActive = false))
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
-
-        Icon(
-            painter = rememberVectorPainter(id = statusSummary.iconRes),
-            contentDescription = null,
-            tint = when (statusSummary.status) {
-                AccountSummary.Status.ACTIVE -> BitwardenTheme.colorScheme.icon.secondary
-                else -> BitwardenTheme.colorScheme.icon.primary
-            },
-            modifier = Modifier
-                .testTag(statusSummary.iconTestTag)
-                .size(24.dp),
-        )
+        if (isChosen) {
+            Spacer(modifier = Modifier.width(16.dp))
+            Icon(
+                painter = rememberVectorPainter(id = statusSummary.iconRes),
+                contentDescription = null,
+                tint = BitwardenTheme.colorScheme.icon.secondary,
+                modifier = Modifier
+                    .testTag(statusSummary.iconTestTag)
+                    .size(24.dp),
+            )
+        }
 
         Spacer(modifier = Modifier.width(8.dp))
     }
+}
+
+/**
+ * Multiwarden: whether an account is locked, below its name. Only a locked one has an icon.
+ */
+@Composable
+private fun MultiwardenAccountStatus(accountSummary: AccountSummary) {
+    val textRes = accountSummary.supportingTextResOrNull ?: return
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (accountSummary.status != AccountSummary.Status.UNLOCKED) {
+            Icon(
+                painter = rememberVectorPainter(id = accountSummary.iconRes),
+                contentDescription = null,
+                tint = BitwardenTheme.colorScheme.icon.primary,
+                modifier = Modifier
+                    .testTag(accountSummary.iconTestTag)
+                    .size(16.dp),
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+        }
+        Text(
+            text = stringResource(id = textRes),
+            style = BitwardenTheme.typography.bodyMedium,
+            color = BitwardenTheme.colorScheme.text.secondary,
+            modifier = Modifier.testTag("AccountStatusLabel"),
+        )
+    }
+}
+
+/**
+ * Multiwarden: the coloured background of the row that is chosen in the account switcher, which is
+ * an account or "Combined".
+ */
+@Composable
+fun Modifier.multiwardenChosenRow(isChosen: Boolean): Modifier {
+    val color = if (isChosen) {
+        BitwardenTheme.colorScheme.statusBadge.primary.background
+    } else {
+        Color.Transparent
+    }
+    return this
+        .background(color = color)
+        .semantics { selected = isChosen }
 }
 
 @Composable

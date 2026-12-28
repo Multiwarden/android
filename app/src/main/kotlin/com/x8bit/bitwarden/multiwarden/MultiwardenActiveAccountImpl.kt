@@ -157,7 +157,6 @@ class MultiwardenActiveAccountImpl(
             ?.accounts
             .orEmpty()
             .filter { it.isLoggedIn && it.isVaultUnlocked }
-            .sortedByDescending { it.userId == activeUserId }
         if (accounts.size < 2) return null
         return MultiwardenNewItemAccounts(
             accounts = accounts.map { account ->

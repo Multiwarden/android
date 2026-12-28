@@ -299,19 +299,19 @@ class MultiwardenActiveAccountTest {
     }
 
     @Test
-    fun `newItemAccounts should list the unlocked accounts, active one first`() {
+    fun `newItemAccounts should list the unlocked accounts in a fixed order`() {
         activeAccount.hold(holder = EDIT_SCREEN, userId = OTHER_USER_ID)
 
         assertEquals(
             MultiwardenNewItemAccounts(
                 accounts = listOf(
                     MultiwardenNewItemAccounts.Account(
-                        userId = OTHER_USER_ID,
-                        label = "$OTHER_USER_ID@example.com",
-                    ),
-                    MultiwardenNewItemAccounts.Account(
                         userId = HOME_USER_ID,
                         label = "$HOME_USER_ID@example.com",
+                    ),
+                    MultiwardenNewItemAccounts.Account(
+                        userId = OTHER_USER_ID,
+                        label = "$OTHER_USER_ID@example.com",
                     ),
                 ),
                 selectedUserId = OTHER_USER_ID,
