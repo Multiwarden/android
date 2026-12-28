@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://multiwarden.com">Website</a> ·
   <a href="https://github.com/multiwarden/android/releases">Releases</a> ·
-  <a href="https://github.com/multiwarden/clients">Browser extension</a> ·
+  <a href="https://github.com/multiwarden/clients">Browser extension and desktop app</a> ·
   <a href="../multiwarden/README.md">Maintainer notes</a>
 </p>
 
@@ -25,7 +25,8 @@
 ## Overview
 
 The official Bitwarden app lets you sign in to several accounts, but only the _active_ account
-takes part in autofill. To fill a login from another account you first have to switch to it.
+takes part in autofill, saving and passkeys. To use a login from another account you first have to
+switch to it.
 
 Multiwarden for Android is an unofficial fork of the Bitwarden Android app in which every
 unlocked account takes part. It is the Android counterpart of the
@@ -39,15 +40,22 @@ small, marked hooks.
 
 ## What changes
 
-| Area               | Upstream Bitwarden  | Multiwarden                                                            |
-| ------------------ | ------------------- | ---------------------------------------------------------------------- |
-| **Autofill**       | Active account only | Suggestions from all unlocked accounts, each labelled with its account |
-| **Locked state**   | Active account      | Autofill works while any account is unlocked                           |
-| **TOTP auto-copy** | Active account      | Uses the account that owns the login                                   |
-| **App**            | Bitwarden           | Own app ID, name and icon, so it installs next to the official app     |
+| Area                                     | Upstream Bitwarden                 | Multiwarden                                                                                                                    |
+| ---------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Autofill**                             | Active account only                | Suggestions from all unlocked accounts, each labelled with its account; the account last used for a website or app comes first |
+| **Locked state**                         | Active account                     | Autofill works while any account is unlocked                                                                                   |
+| **Passkeys and passwords** (Android 14+) | Active account                     | Offered from every unlocked account through Android's Credential Manager                                                       |
+| **Saving a login**                       | Active account                     | Asks which account, pre-set to the one last used for that website or app                                                       |
+| **TOTP auto-copy**                       | Active account                     | Uses the account that owns the login                                                                                           |
+| **Vault view**                           | One account at a time              | Optional **Combined** view: all vaults and Sends in one list, each item labelled with its account                              |
+| **Health**                               | Not in the app                     | Exposed, weak and reused passwords of every unlocked account, and merging duplicate logins                                     |
+| **Copy or move**                         | Not between accounts               | Copies or moves an item to another account, with its passkeys and attachments, even between servers                            |
+| **Accounts**                             | Up to five, shown by email address | No limit, with your own name for each; any of them can be left out of autofill                                                 |
+| **App**                                  | Bitwarden                          | Own app ID, name and icon, so it installs next to the official app                                                             |
 
-Coming next: passkeys and passwords through Android's Credential Manager, choosing the account
-when saving a new login, and a combined vault view.
+Also included: sorting the vault list, wildcards in the list of blocked sites, and a
+**Settings → Multiwarden** page. The [feature parity table](https://github.com/multiwarden/multiwarden/blob/main/spec/parity.md)
+lists what works on which platform and since which version.
 
 ## Install
 
@@ -57,12 +65,17 @@ when saving a new login, and a combined vault view.
    phone. Obtainium installs Multiwarden from the latest release and updates it whenever a new
    release is published. Or add `https://github.com/multiwarden/android` in Obtainium by hand.
 
-   **Without Obtainium:** download `multiwarden-<version>.apk` from the
+   **With F-Droid, Droid-ify or Neo Store:** add the
+   [Multiwarden repository](https://multiwarden.com/fdroid/repo/), which also keeps Multiwarden up to
+   date.
+
+   **By hand:** download `multiwarden-<version>.apk` from the
    [latest release](https://github.com/multiwarden/android/releases/latest) and open it on your
    phone. Allow installing from your browser or file manager when Android asks. You will have to
    install updates the same way. Most phones need the `arm64-v8a` APK; the APK without a CPU type
    works on every phone but is larger.
-2. Sign in to each account through the account switcher (up to five) and unlock them.
+
+2. Sign in to each account through the account switcher and unlock them.
 3. In Android's settings, choose **Multiwarden** as the autofill service.
 
 An account stays unlocked after you switch away from it until its own vault timeout passes, so
@@ -87,6 +100,15 @@ bitwarden/android  ──nightly sync──▶  multiwarden/android  ──CI─
 
 Build steps, the file map and the sync process are in the
 [maintainer notes](../multiwarden/README.md).
+
+## Repositories
+
+| Repository                                                            | Contents                                     |
+| --------------------------------------------------------------------- | -------------------------------------------- |
+| [multiwarden/clients](https://github.com/multiwarden/clients)         | The browser extension and the desktop app    |
+| [multiwarden/android](https://github.com/multiwarden/android)         | The Android app (this repository)            |
+| [multiwarden/ios](https://github.com/multiwarden/ios)                 | The iOS app                                  |
+| [multiwarden/multiwarden](https://github.com/multiwarden/multiwarden) | The website, brand material and feature spec |
 
 ## License and trademarks
 

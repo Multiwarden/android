@@ -3,7 +3,7 @@
 Multiwarden for Android is a fork of [bitwarden/android](https://github.com/bitwarden/android)
 that makes the Password Manager app work with **several unlocked Bitwarden accounts at the same
 time**. It is the Android counterpart of the Multiwarden browser extension
-([multiwarden/clients](https://github.com/multiwarden/clients)) and follows the same rules. This
+and desktop app ([multiwarden/clients](https://github.com/multiwarden/clients)) and follows the same rules. This
 file records exactly where Multiwarden differs from upstream, so that upstream syncs stay easy.
 
 ## How multiple accounts work on Android
@@ -218,7 +218,7 @@ their `main` branch.
   (`Lint`, `Build APK` and the three `Test ...` checks) before merging.
 - **Settings → Secrets and variables → Actions**: the signing secrets above.
 
-## What is next
+## Status
 
 | Area                                                     | Status                                                                                              |
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
