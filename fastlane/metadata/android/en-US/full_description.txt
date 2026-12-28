@@ -1,15 +1,21 @@
-<p>Multiwarden is an unofficial fork of the Bitwarden Android app in which every unlocked account takes part in autofill, instead of only the active one.</p>
+<p>Multiwarden is an unofficial fork of the Bitwarden Android app in which every unlocked account takes part, instead of only the active one.</p>
 
-<p>The official app lets you sign in to several accounts, but to fill a login from another account you first have to switch to it. With Multiwarden you sign in to your accounts once, unlock them, and autofill suggests items from all of them, each labelled with the account it belongs to.</p>
+<p>The official app lets you sign in to several accounts, but to fill a login from another account you first have to switch to it. With Multiwarden you sign in to your accounts once, unlock them, and use them together: in autofill, for passkeys and in one combined vault.</p>
 
 <p><b>What changes</b></p>
 <ul>
 <li>Autofill suggestions from all unlocked accounts, each labelled with its account</li>
-<li>Autofill keeps working while any account is unlocked</li>
-<li>TOTP auto-copy uses the account that owns the login</li>
+<li>Passkeys and passwords from every unlocked account, on Android 14 and later</li>
+<li>Choose the account when you save a login; Multiwarden remembers it for each website and app</li>
+<li>Combined vault: every account's items and Sends in one list</li>
+<li>Health: finds exposed, weak and reused passwords in every account, and merges duplicate logins</li>
+<li>Copy or move items to another account, with their passkeys and attachments</li>
+<li>Your own name for each account, and no limit on the number of accounts</li>
+<li>Autofill keeps working while any account is unlocked, and an account can be left out of it</li>
+<li>Verification codes come from the account that owns the login</li>
 <li>Own app ID, name and icon, so it installs next to the official Bitwarden app</li>
 </ul>
 
-<p>Nothing is sent to a server and no keys are copied between accounts: Multiwarden decrypts each account's vault with that account's own keys, on your device. It builds Bitwarden's F-Droid flavor, without Google services.</p>
+<p>There are no Multiwarden servers and no keys are copied between accounts: Multiwarden decrypts each account's vault with that account's own keys, on your device. To find exposed passwords, Health sends only the first five characters of each password's hash to Have I Been Pwned. It builds Bitwarden's F-Droid flavor, without Google services.</p>
 
 <p>Multiwarden is experimental, not audited, and not affiliated with, endorsed by or supported by Bitwarden, Inc. "Bitwarden" is a registered trademark of Bitwarden Inc., used here only to describe compatibility. Please report Multiwarden issues to Multiwarden, not to Bitwarden.</p>
