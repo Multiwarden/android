@@ -153,7 +153,10 @@ class MultiwardenCombinedVaultTest {
         combinedVault.setCombinedModeOn(isOn = true)
 
         assertTrue(combinedVault.isCombinedModeOnFlow.value)
+        assertTrue(session.isCombinedModeOn)
+        session.isCombinedModeOn = false
         assertTrue(createCombinedVault().isCombinedModeOnFlow.value)
+        assertTrue(session.isCombinedModeOn)
     }
 
     @Test

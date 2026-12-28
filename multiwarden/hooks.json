@@ -108,8 +108,8 @@
     "references": 4
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/VaultLockManagerImpl.kt": {
-    "markers": 6,
-    "references": 16
+    "markers": 7,
+    "references": 18
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/data/vault/manager/VaultSyncManagerImpl.kt": {
     "markers": 4,

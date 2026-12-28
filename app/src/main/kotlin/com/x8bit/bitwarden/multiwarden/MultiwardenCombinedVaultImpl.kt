@@ -90,6 +90,7 @@ class MultiwardenCombinedVaultImpl(
 
     private val mutableCombinedModeOnFlow =
         MutableStateFlow(sharedPreferences.getBoolean(COMBINED_MODE_KEY, false))
+            .also { session.isCombinedModeOn = it.value }
 
     /** The active account and the other unlocked accounts. */
     private val accountsFlow: StateFlow<Accounts> = authRepository
@@ -187,6 +188,7 @@ class MultiwardenCombinedVaultImpl(
     override fun setCombinedModeOn(isOn: Boolean) {
         sharedPreferences.edit { putBoolean(COMBINED_MODE_KEY, isOn) }
         mutableCombinedModeOnFlow.value = isOn
+        session.isCombinedModeOn = isOn
     }
 
     override fun setItemSort(itemSort: MultiwardenItemSort) {
