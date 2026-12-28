@@ -5,6 +5,7 @@ import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -82,7 +83,10 @@ class MultiwardenSettingsImpl(
 
     override fun setHidePremiumNotices(isHidden: Boolean) {
         sharedPreferences.edit { putBoolean(KEY_HIDE_PREMIUM_NOTICES, isHidden) }
+        // Before the lists hear of it, as they read it while they are rebuilt.
+        MultiwardenArchive.arePremiumNoticesHidden = isHidden
         mutableHidePremiumNoticesFlow.value = isHidden
+        mutableListOptionsFlow.update { it.copy(arePremiumNoticesHidden = isHidden) }
     }
 
     private val mutableRememberSaveAccountFlow = MutableStateFlow(
@@ -103,6 +107,7 @@ class MultiwardenSettingsImpl(
                 .getString(KEY_ITEM_SORT, null)
                 .let { name -> MultiwardenItemSort.entries.firstOrNull { it.name == name } }
                 ?: MultiwardenItemSort.NAME,
+            arePremiumNoticesHidden = mutableHidePremiumNoticesFlow.value,
         ),
     )
 
@@ -112,6 +117,10 @@ class MultiwardenSettingsImpl(
     override fun setListOptions(listOptions: MultiwardenListOptions) {
         sharedPreferences.edit { putString(KEY_ITEM_SORT, listOptions.itemSort.name) }
         mutableListOptionsFlow.value = listOptions
+    }
+
+    init {
+        MultiwardenArchive.arePremiumNoticesHidden = mutableHidePremiumNoticesFlow.value
     }
 
     private val mutablePreferLastUsedAccountFlow = MutableStateFlow(

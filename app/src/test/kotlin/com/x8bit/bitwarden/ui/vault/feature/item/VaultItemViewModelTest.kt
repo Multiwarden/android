@@ -49,6 +49,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.DeleteCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.DownloadAttachmentResult
 import com.x8bit.bitwarden.data.vault.repository.model.RestoreCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
+import com.x8bit.bitwarden.multiwarden.MultiwardenArchive
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.vault.feature.item.model.TotpCodeItemData
@@ -77,6 +78,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
@@ -152,6 +155,19 @@ class VaultItemViewModelTest : BaseViewModelTest() {
     fun tearDown() {
         unmockkStatic(CipherView::toViewState)
         unmockkStatic(Uri::class)
+        MultiwardenArchive.arePremiumNoticesHidden = false
+    }
+
+    // Multiwarden: "Hide Premium notices".
+    @Test
+    fun `displayArchiveButton should need Premium only while its notices are hidden`() {
+        val state = DEFAULT_STATE.copy(viewState = DEFAULT_VIEW_STATE)
+        assertTrue(state.copy(hasPremium = false).displayArchiveButton)
+
+        MultiwardenArchive.arePremiumNoticesHidden = true
+
+        assertFalse(state.copy(hasPremium = false).displayArchiveButton)
+        assertTrue(state.copy(hasPremium = true).displayArchiveButton)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.x8bit.bitwarden.multiwarden
 
 import com.bitwarden.data.datasource.disk.base.FakeSharedPreferences
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -8,6 +9,11 @@ import org.junit.jupiter.api.Test
 
 class MultiwardenSettingsTest {
     private val sharedPreferences = FakeSharedPreferences()
+
+    @AfterEach
+    fun tearDown() {
+        MultiwardenArchive.arePremiumNoticesHidden = false
+    }
 
     @Test
     fun `hide premium notices should be off by default`() {

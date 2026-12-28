@@ -68,6 +68,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UpdateCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
+import com.x8bit.bitwarden.multiwarden.MultiwardenArchive
 import com.x8bit.bitwarden.multiwarden.MultiwardenNewItemAccounts
 import com.x8bit.bitwarden.ui.credentials.manager.model.CreateCredentialResult
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
@@ -2990,7 +2991,9 @@ data class VaultAddEditState(
      * Helper to determine if the UI should display the archive button.
      */
     val displayArchiveButton: Boolean
+        // Multiwarden: not without Premium when its notices are hidden.
         get() = isEditItemMode &&
+            MultiwardenArchive.isOffered(isPremium = hasPremium) &&
             (viewState as? ViewState.Content)
                 ?.common
                 ?.originalCipher
