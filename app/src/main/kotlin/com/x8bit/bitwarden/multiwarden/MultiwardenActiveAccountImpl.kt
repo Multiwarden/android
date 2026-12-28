@@ -107,6 +107,17 @@ class MultiwardenActiveAccountImpl(
         }
     }
 
+    @Synchronized
+    override fun returnToLockedHomeAccount() {
+        val userState = authRepository.userStateFlow.value ?: return
+        // What the navigation goes by: the user's own account while another one is active.
+        val visibleAccount = session.visibleUserState(userState = userState)?.activeAccount
+        val homeUserId = visibleAccount?.userId?.takeIf { it != userState.activeUserId } ?: return
+        if (visibleAccount.isVaultUnlocked) return
+        leaveOtherAccount()
+        authRepository.switchAccount(userId = homeUserId)
+    }
+
     override suspend fun <T> withOwnerOf(cipherId: String, block: suspend () -> T): T =
         withAccount(account = findOtherOwnerOrNull(cipherId = cipherId), block = block)
 

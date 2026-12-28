@@ -219,6 +219,34 @@ class MultiwardenActiveAccountTest {
     }
 
     @Test
+    fun `returnToLockedHomeAccount should switch back once the user's own account is locked`() {
+        activeAccount.holdOwnerOf(ITEM_SCREEN, OTHER_ITEM_ID)
+        mutableUserStateFlow.value = UserState(
+            activeUserId = OTHER_USER_ID,
+            accounts = listOf(
+                account(userId = HOME_USER_ID, isVaultUnlocked = false),
+                account(userId = OTHER_USER_ID),
+            ),
+        )
+
+        activeAccount.returnToLockedHomeAccount()
+        activeAccount.release(ITEM_SCREEN)
+
+        assertEquals(HOME_USER_ID, authRepository.activeUserId)
+        assertNull(session.homeUserId)
+    }
+
+    @Test
+    fun `returnToLockedHomeAccount should do nothing while the own account is unlocked`() {
+        activeAccount.holdOwnerOf(ITEM_SCREEN, OTHER_ITEM_ID)
+
+        activeAccount.returnToLockedHomeAccount()
+
+        assertEquals(OTHER_USER_ID, authRepository.activeUserId)
+        assertEquals(HOME_USER_ID, session.homeUserId)
+    }
+
+    @Test
     fun `withOwnerOfSend should run in the Send's account and return`() = runTest {
         val userIdDuring = activeAccount.withOwnerOfSend(sendId = OTHER_ITEM_ID) {
             authRepository.activeUserId

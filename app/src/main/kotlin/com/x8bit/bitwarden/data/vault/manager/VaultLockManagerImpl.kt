@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import com.bitwarden.core.EncryptionSettingsException
 import com.bitwarden.core.InitOrgCryptoRequest
 import com.bitwarden.core.InitUserCryptoMethod
 import com.bitwarden.core.InitUserCryptoRequest
@@ -197,20 +198,20 @@ internal class VaultLockManagerImpl(
         flow {
             setVaultToUnlocking(userId = userId)
             emit(
-                vaultSdkSource
-                    .initializeCrypto(
+                // Multiwarden: also works when the account's keys are still loaded.
+                multiwardenInitializeCrypto(
+                    userId = userId,
+                    request = InitUserCryptoRequest(
+                        accountCryptographicState = accountCryptographicState,
+                        kdfParams = kdf,
+                        email = email,
+                        method = initUserCryptoMethod,
                         userId = userId,
-                        request = InitUserCryptoRequest(
-                            accountCryptographicState = accountCryptographicState,
-                            kdfParams = kdf,
-                            email = email,
-                            method = initUserCryptoMethod,
-                            userId = userId,
-                            upgradeToken = authDiskSource
-                                .getV2UpgradeToken(userId = userId)
-                                ?.toV2UpgradeToken(),
-                        ),
-                    )
+                        upgradeToken = authDiskSource
+                            .getV2UpgradeToken(userId = userId)
+                            ?.toV2UpgradeToken(),
+                    ),
+                )
                     .flatMap { result ->
                         // Initialize the SDK for organizations if necessary
                         if (organizationKeys != null && result is InitializeCryptoResult.Success) {
@@ -251,6 +252,25 @@ internal class VaultLockManagerImpl(
         }
             .onCompletion { setVaultToNotUnlocking(userId = userId) }
             .first()
+    }
+
+    /**
+     * Multiwarden: the SDK refuses to unlock an account whose keys are already loaded, which an
+     * unlock that ended halfway leaves behind while the account shows as locked. Every later
+     * unlock would then fail until the app restarts, so this starts over with a clean client. The
+     * SDK only gets to that check after the password, PIN or key turned out to be right.
+     */
+    private suspend fun multiwardenInitializeCrypto(
+        userId: String,
+        request: InitUserCryptoRequest,
+    ): Result<InitializeCryptoResult> {
+        val result = vaultSdkSource.initializeCrypto(userId = userId, request = request)
+        if (result.exceptionOrNull() !is EncryptionSettingsException.CryptoInitialization) {
+            return result
+        }
+        Timber.w("[Auth] Vault keys could not be loaded, trying again with a clean client")
+        vaultSdkSource.clearCrypto(userId = userId)
+        return vaultSdkSource.initializeCrypto(userId = userId, request = request)
     }
 
     private fun onUnlockError(

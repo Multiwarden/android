@@ -82,6 +82,7 @@ jobs:
               com.x8bit.bitwarden.data.vault.manager.VaultLockManagerTest
               com.x8bit.bitwarden.data.vault.manager.VaultSyncManagerTest
               com.x8bit.bitwarden.data.vault.repository.VaultRepositoryTest
+              com.x8bit.bitwarden.ui.auth.feature.vaultunlock.VaultUnlockViewModelTest
               com.x8bit.bitwarden.ui.platform.feature.rootnav.*
               com.x8bit.bitwarden.ui.platform.feature.search.SearchViewModelTest
               com.x8bit.bitwarden.ui.platform.feature.settings.exportvault.ExportVaultViewModelTest
