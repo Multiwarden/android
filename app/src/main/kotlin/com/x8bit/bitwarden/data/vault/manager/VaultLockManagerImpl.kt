@@ -179,6 +179,13 @@ internal class VaultLockManagerImpl(
     }
 
     override fun lockVaultForCurrentUser(isUserInitiated: Boolean) {
+        // Multiwarden: the combined vault locks every account, the current one last.
+        if (multiwardenAccountSession.isCombinedModeOn) {
+            vaultUnlockDataStateFlow.value
+                .map { it.userId }
+                .filter { it != activeUserId }
+                .forEach { lockVault(userId = it, isUserInitiated = isUserInitiated) }
+        }
         activeUserId?.let {
             lockVault(
                 userId = it,

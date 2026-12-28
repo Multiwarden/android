@@ -15,6 +15,13 @@ import javax.inject.Singleton
  */
 @Singleton
 class MultiwardenAccountSession @Inject constructor() {
+    /**
+     * Whether the combined vault is switched on (see [MultiwardenCombinedVault]): "Lock" is about
+     * every account then.
+     */
+    @Volatile
+    var isCombinedModeOn: Boolean = false
+
     /** The account each open screen works in, oldest screen first. */
     private val holders = LinkedHashMap<Any, String>()
 
