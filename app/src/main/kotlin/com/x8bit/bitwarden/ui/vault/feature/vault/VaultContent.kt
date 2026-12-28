@@ -593,26 +593,33 @@ private fun LazyListScope.hiddenItemsSection(
     expandingSectionHeader(
         section = VaultSection.HIDDEN_ITEMS,
         labelRes = BitwardenString.hidden_items,
-        supportingLabel = HIDDEN_TYPES_COUNT.toString(),
+        supportingLabel = if (state.isMultiwardenArchiveShown) {
+            HIDDEN_TYPES_COUNT.toString()
+        } else {
+            (HIDDEN_TYPES_COUNT - 1).toString()
+        },
         collapsedSections = collapsedSections,
         onClick = vaultHandlers.sectionHeaderClick,
     )
     if (VaultSection.HIDDEN_ITEMS in collapsedSections) return
-    item(key = "archive_group") {
-        BitwardenGroupItem(
-            startIcon = IconData.Local(iconRes = BitwardenDrawable.ic_archive),
-            endIcon = state.archiveEndIcon?.let { IconData.Local(iconRes = it) },
-            label = stringResource(id = BitwardenString.archive_noun),
-            subLabel = state.archiveSubText?.invoke(),
-            supportingLabel = state.archivedItemsCount?.toString().orEmpty(),
-            onClick = vaultHandlers.archiveClick,
-            cardStyle = CardStyle.Top(dividerPadding = 56.dp),
-            modifier = Modifier
-                .animateItem()
-                .fillMaxWidth()
-                .testTag(tag = "ArchiveFilter")
-                .standardHorizontalMargin(),
-        )
+    // Multiwarden: not when it only leads to an upgrade and those notices are hidden.
+    if (state.isMultiwardenArchiveShown) {
+        item(key = "archive_group") {
+            BitwardenGroupItem(
+                startIcon = IconData.Local(iconRes = BitwardenDrawable.ic_archive),
+                endIcon = state.archiveEndIcon?.let { IconData.Local(iconRes = it) },
+                label = stringResource(id = BitwardenString.archive_noun),
+                subLabel = state.archiveSubText?.invoke(),
+                supportingLabel = state.archivedItemsCount?.toString().orEmpty(),
+                onClick = vaultHandlers.archiveClick,
+                cardStyle = CardStyle.Top(dividerPadding = 56.dp),
+                modifier = Modifier
+                    .animateItem()
+                    .fillMaxWidth()
+                    .testTag(tag = "ArchiveFilter")
+                    .standardHorizontalMargin(),
+            )
+        }
     }
 
     item(key = "trash_group") {
@@ -621,7 +628,11 @@ private fun LazyListScope.hiddenItemsSection(
             label = stringResource(id = BitwardenString.trash),
             supportingLabel = state.trashItemsCount.toString(),
             onClick = vaultHandlers.trashClick,
-            cardStyle = CardStyle.Bottom,
+            cardStyle = if (state.isMultiwardenArchiveShown) {
+                CardStyle.Bottom
+            } else {
+                CardStyle.Full
+            },
             modifier = Modifier
                 .animateItem()
                 .fillMaxWidth()

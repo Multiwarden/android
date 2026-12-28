@@ -374,6 +374,7 @@ class MultiwardenCombinedVaultImpl(
             sendOwners = emptyMap()
             lastCombinedData = null
             MultiwardenIconServers.set(urls = emptyMap())
+            MultiwardenArchive.isOwnerPremium = emptyMap()
             return dataState
         }
         val isReloading = dataState is DataState.Loading ||
@@ -394,6 +395,7 @@ class MultiwardenCombinedVaultImpl(
             }
         }
         setIconServers()
+        MultiwardenArchive.isOwnerPremium = cipherOwners.mapValues { it.value.isPremium }
         sendOwners = buildMap {
             otherVaults.forEach { putSendOwner(sends = it.sends, userId = it.account.userId) }
             accounts.active?.let {

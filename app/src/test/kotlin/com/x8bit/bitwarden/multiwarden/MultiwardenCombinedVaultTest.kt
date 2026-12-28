@@ -130,6 +130,8 @@ class MultiwardenCombinedVaultTest {
     @AfterEach
     fun tearDown() {
         MultiwardenIconServers.set(urls = emptyMap())
+        MultiwardenArchive.arePremiumNoticesHidden = false
+        MultiwardenArchive.isOwnerPremium = emptyMap()
     }
 
     @Test
@@ -435,6 +437,28 @@ class MultiwardenCombinedVaultTest {
                 }
             }
     }
+
+    @Test
+    fun `archiving should be offered for Premium accounts' items only with the notices hidden`() =
+        runTest {
+            setPremiumAccounts(OTHER_USER_ID)
+            val combinedVault = createCombinedVault()
+            MultiwardenArchive.arePremiumNoticesHidden = true
+            combinedVault.setCombinedModeOn(isOn = true)
+
+            combinedVault.vaultDataStateFlow.test {
+                expectMostRecentItem()
+
+                assertFalse(MultiwardenArchive.isOffered(ACTIVE_CIPHER_ID, isPremium = true))
+                assertTrue(MultiwardenArchive.isOffered(OTHER_CIPHER_ID, isPremium = false))
+
+                combinedVault.setCombinedModeOn(isOn = false)
+                expectMostRecentItem()
+
+                assertTrue(MultiwardenArchive.isOffered(ACTIVE_CIPHER_ID, isPremium = true))
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
 
     @Test
     fun `getAuthCodesFlow should have the codes of Premium accounts only, labelled`() = runTest {

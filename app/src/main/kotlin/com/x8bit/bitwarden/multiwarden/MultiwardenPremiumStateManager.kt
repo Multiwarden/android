@@ -12,7 +12,8 @@ import kotlinx.coroutines.flow.stateIn
  * Multiwarden: "Hide Premium notices". Wraps Bitwarden's [PremiumStateManager] so that, while the
  * setting is on, the vault's "Upgrade to Premium" card, the "Upgraded to Premium" card and the
  * Plan row in Settings are not offered. A "needs attention" card about an existing subscription
- * still shows, and features that need Premium still say so when used.
+ * still shows, and features that need Premium still say so when used. Archive is left out by
+ * [MultiwardenArchive].
  */
 class MultiwardenPremiumStateManager(
     private val delegate: PremiumStateManager,

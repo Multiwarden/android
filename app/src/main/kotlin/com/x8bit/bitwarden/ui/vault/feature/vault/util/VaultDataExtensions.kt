@@ -16,6 +16,7 @@ import com.x8bit.bitwarden.data.autofill.util.login
 import com.x8bit.bitwarden.data.platform.util.isActive
 import com.x8bit.bitwarden.data.vault.repository.model.VaultData
 import com.x8bit.bitwarden.data.vault.repository.util.toFailureCipherListView
+import com.x8bit.bitwarden.multiwarden.MultiwardenArchive
 import com.x8bit.bitwarden.multiwarden.MultiwardenIconServers
 import com.x8bit.bitwarden.ui.vault.feature.util.getFilteredCollections
 import com.x8bit.bitwarden.ui.vault.feature.util.getFilteredFolders
@@ -227,6 +228,9 @@ fun VaultData.toViewState(
                 .premium_subscription_required
                 .asText()
                 .takeIf { !isPremium && archiveCount == 0 },
+            // Multiwarden: not when it only leads to an upgrade and those notices are hidden.
+            isMultiwardenArchiveShown = archiveCount > 0 ||
+                MultiwardenArchive.isOffered(isPremium = isPremium),
             showCardGroup = cardCount != 0 || restrictItemTypesPolicyOrgIds.isEmpty(),
             showBankAccountGroup = isNewItemTypesEnabled,
             showLicenseGroup = isNewItemTypesEnabled,

@@ -1855,7 +1855,7 @@ class VaultItemListingViewModel @AssistedInject constructor(
 
             // Multiwarden: the order of the items and whether its shortcuts are shown.
             is VaultItemListingsAction.Internal.MultiwardenListOptionsReceive -> {
-                mutableStateFlow.update { it.copy(multiwardenListOptions = action.listOptions) }
+                handleMultiwardenListOptionsReceive(action)
             }
 
             // Multiwarden: the combined vault's setting and availability.
@@ -2901,6 +2901,23 @@ class VaultItemListingViewModel @AssistedInject constructor(
         sendEvent(VaultItemListingEvent.ShowSnackbar(action.data))
     }
 
+    /**
+     * Multiwarden: the menus of the items depend on the Premium notices.
+     */
+    private fun handleMultiwardenListOptionsReceive(
+        action: VaultItemListingsAction.Internal.MultiwardenListOptionsReceive,
+    ) {
+        val werePremiumNoticesHidden = state.multiwardenListOptions.arePremiumNoticesHidden
+        mutableStateFlow.update { it.copy(multiwardenListOptions = action.listOptions) }
+        if (werePremiumNoticesHidden != action.listOptions.arePremiumNoticesHidden &&
+            state.viewState is VaultItemListingState.ViewState.Content
+        ) {
+            multiwardenVaultDataStateFlow.value.data?.let { vaultData ->
+                updateStateWithVaultData(vaultData, clearDialogState = false)
+            }
+        }
+    }
+
     private fun updateStateWithVaultData(vaultData: VaultData, clearDialogState: Boolean) {
         mutableStateFlow.update { currentState ->
             currentState.copy(
@@ -3186,17 +3203,22 @@ data class VaultItemListingState(
         get() = itemListingType is ItemListingType.Vault
 
     /**
+     * Multiwarden: whether to say that the archive needs Premium. Not while another account in the
+     * list has it, nor with "Hide Premium notices" on.
+     */
+    private val isMultiwardenPremiumMissing: Boolean
+        get() = !isPremium &&
+            !isMultiwardenAnyPremium &&
+            !multiwardenListOptions.arePremiumNoticesHidden
+
+    /**
      * Indicates what action card to display.
      */
     val actionCard: ActionCardState?
         get() = when (itemListingType) {
             ItemListingType.Vault.Archive -> {
                 (viewState as? ViewState.Content)?.let {
-                    // Multiwarden: not while another account in the list has Premium.
-                    if (!isPremium &&
-                        !isMultiwardenAnyPremium &&
-                        it.displayItemList.isNotEmpty()
-                    ) {
+                    if (isMultiwardenPremiumMissing && it.displayItemList.isNotEmpty()) {
                         ActionCardState.PremiumSubscription
                     } else {
                         null
