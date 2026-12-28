@@ -23,10 +23,12 @@ enum class MultiwardenItemSort(@get:StringRes val labelRes: Int) {
  * Multiwarden: what the vault screens add to Bitwarden's lists.
  *
  * @property itemSort The order of the items.
+ * @property arePremiumNoticesHidden Whether "Hide Premium notices" is on.
  */
 @Parcelize
 data class MultiwardenListOptions(
     val itemSort: MultiwardenItemSort = MultiwardenItemSort.NAME,
+    val arePremiumNoticesHidden: Boolean = false,
 ) : Parcelable
 
 /**

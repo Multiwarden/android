@@ -46,6 +46,7 @@ import com.x8bit.bitwarden.data.vault.repository.model.DownloadAttachmentResult
 import com.x8bit.bitwarden.data.vault.repository.model.RestoreCipherResult
 import com.x8bit.bitwarden.data.vault.repository.model.UnarchiveCipherResult
 import com.x8bit.bitwarden.multiwarden.MultiwardenActiveAccount
+import com.x8bit.bitwarden.multiwarden.MultiwardenArchive
 import com.x8bit.bitwarden.ui.platform.feature.vaultunlocked.VaultUnlockedGraph
 import com.x8bit.bitwarden.ui.platform.model.SnackbarRelay
 import com.x8bit.bitwarden.ui.vault.feature.item.model.TotpCodeItemData
@@ -1954,10 +1955,12 @@ data class VaultItemState(
      * Helper to determine if the UI should display the archive button.
      */
     val displayArchiveButton: Boolean
-        get() = viewState.asContentOrNull()
-            ?.common
-            ?.currentCipher
-            ?.isActive == true
+        // Multiwarden: not without Premium when its notices are hidden.
+        get() = MultiwardenArchive.isOffered(isPremium = hasPremium) &&
+            viewState.asContentOrNull()
+                ?.common
+                ?.currentCipher
+                ?.isActive == true
 
     /**
      * Helper to determine if the UI should display the unarchive button.

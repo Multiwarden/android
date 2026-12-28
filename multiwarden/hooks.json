@@ -224,8 +224,8 @@
     "references": 10
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/VaultAddEditViewModel.kt": {
-    "markers": 11,
-    "references": 40
+    "markers": 12,
+    "references": 44
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/addedit/handlers/VaultAddEditCommonHandlers.kt": {
     "markers": 1,
@@ -240,28 +240,40 @@
     "references": 15
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/item/VaultItemViewModel.kt": {
-    "markers": 5,
-    "references": 15
+    "markers": 6,
+    "references": 19
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingScreen.kt": {
     "markers": 4,
     "references": 32
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModel.kt": {
-    "markers": 32,
-    "references": 124
+    "markers": 33,
+    "references": 133
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/util/CipherListViewExtensions.kt": {
+    "markers": 1,
+    "references": 4
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultContent.kt": {
+    "markers": 1,
+    "references": 4
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultScreen.kt": {
     "markers": 4,
     "references": 31
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/VaultViewModel.kt": {
-    "markers": 22,
-    "references": 101
+    "markers": 24,
+    "references": 110
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/util/UserStateExtensions.kt": {
     "markers": 2,
     "references": 5
+  },
+  "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/vault/util/VaultDataExtensions.kt": {
+    "markers": 1,
+    "references": 8
   },
   "app/src/main/kotlin/com/x8bit/bitwarden/ui/vault/feature/verificationcode/VerificationCodeViewModel.kt": {
     "markers": 3,
@@ -330,6 +342,10 @@
   "app/src/test/kotlin/com/x8bit/bitwarden/ui/tools/feature/send/SendViewModelTest.kt": {
     "markers": 2,
     "references": 12
+  },
+  "app/src/test/kotlin/com/x8bit/bitwarden/ui/vault/feature/item/VaultItemViewModelTest.kt": {
+    "markers": 1,
+    "references": 5
   },
   "app/src/test/kotlin/com/x8bit/bitwarden/ui/vault/feature/itemlisting/VaultItemListingViewModelTest.kt": {
     "markers": 3,

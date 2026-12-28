@@ -1251,7 +1251,7 @@ class VaultViewModel @Inject constructor(
 
             // Multiwarden: the order of the items and whether its shortcuts are shown.
             is VaultAction.Internal.MultiwardenListOptionsReceive -> {
-                mutableStateFlow.update { it.copy(multiwardenListOptions = action.listOptions) }
+                handleMultiwardenListOptionsReceive(action)
             }
 
             // Multiwarden: the combined vault's setting and availability.
@@ -1653,6 +1653,24 @@ class VaultViewModel @Inject constructor(
         // from isPremium when the viewState is built. Recompute when isPremium transitions
         // so the row reflects the new entitlement immediately after upgrade.
         if (previousIsPremium != nextIsPremium) {
+            updateViewState(
+                vaultData = multiwardenCombinedVault.vaultDataStateFlow.value,
+                validTotpIds = state.validTotpIds,
+            )
+        }
+    }
+
+    /**
+     * Multiwarden: the menus of the items and the archive's row depend on the Premium notices.
+     */
+    private fun handleMultiwardenListOptionsReceive(
+        action: VaultAction.Internal.MultiwardenListOptionsReceive,
+    ) {
+        val werePremiumNoticesHidden = state.multiwardenListOptions.arePremiumNoticesHidden
+        mutableStateFlow.update { it.copy(multiwardenListOptions = action.listOptions) }
+        if (werePremiumNoticesHidden != action.listOptions.arePremiumNoticesHidden &&
+            state.viewState is VaultState.ViewState.Content
+        ) {
             updateViewState(
                 vaultData = multiwardenCombinedVault.vaultDataStateFlow.value,
                 validTotpIds = state.validTotpIds,
@@ -2226,6 +2244,8 @@ data class VaultState(
             val showBankAccountGroup: Boolean,
             val showLicenseGroup: Boolean,
             val showPassportGroup: Boolean,
+            // Multiwarden: see MultiwardenArchive.
+            val isMultiwardenArchiveShown: Boolean = true,
         ) : ViewState() {
             override val hasFab: Boolean get() = true
             override val isPullToRefreshEnabled: Boolean get() = true
